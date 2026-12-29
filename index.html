@@ -704,6 +704,27 @@ img,svg,video,canvas,table{max-width:100%}
 h1::before,h1::after,h2::before,h2::after,h3::before,h3::after{max-width:100%}
 .source-box a,.detail a{overflow-wrap:anywhere}
 </style>
+
+<style id="flora-garden-scene-css">
+.garden-scene{position:relative;overflow:hidden;border:2px solid #1d3b26;border-radius:24px;background:linear-gradient(#dff3e4 0 42%,#bfe3b8 42% 100%);padding:12px;margin:14px 0;max-width:100%;box-sizing:border-box}
+.garden-scene *{box-sizing:border-box}
+.gs-title{font-weight:800;margin:2px 0 8px}
+.gs-zone{border:2px dashed rgba(29,59,38,.45);border-radius:18px;padding:8px;background:rgba(255,255,255,.45);margin:8px 0}
+.gs-zone b{display:block;margin-bottom:6px}
+.gs-art{height:170px;border-radius:14px;background-size:cover;background-position:center}
+.gs-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gs-row .gs-art{height:120px}
+.gs-decor{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gs-decor .gs-art{height:105px}
+.gs-controls{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.gs-controls label{font-size:.92rem;font-weight:700}
+.gs-controls select{width:100%;max-width:100%;padding:10px;border-radius:12px;border:2px solid #1d3b26;background:#fff}
+.gs-status{background:#fff;border-radius:12px;padding:9px 11px;margin-top:9px}
+.filter-panel .filters{display:none}
+.filter-panel.open .filters{display:grid}
+.filter-toggle{cursor:pointer}
+html,body{overflow-x:clip!important;max-width:100%}
+</style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="leaf-icon" viewBox="0 0 64 64"><path d="M53 7C35 9 17 21 12.5 40c-1.4 6-.4 11 2 14C13 39 25 23 43 14.5 29 27 19 41 16.5 54.5c2.4.8 6.4.4 11-1.5C46 46 55 29 53 7Z" fill="#2e7d32" stroke="#14532d" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 53C24 38 35 25 48 14M24 42c5 0 9-1 13-4M20 48c4 1 8 1 12-1M31 32c4 0 8-1 11-4" fill="none" stroke="#d9f99d" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
 
@@ -1225,7 +1246,21 @@ h1::before,h1::after,h2::before,h2::after,h3::before,h3::after{max-width:100%}
 <section >
   <div class="kicker">Dein Garten, deine Ordnung</div>
   <h2>Richte deinen Garten ein. <span>Wie ein Album, wie eine Bibliothek.</span></h2>
-  <p class="lead">Jedes Beet ist ein Sammelalbum: Du entscheidest selbst, welche Karten nebeneinander stehen, und gestaltest deinen Garten mit Deko, Accessoires und Gewächshäusern, die du durch Sammeln freischaltest.</p>
+  <p class="lead">Jedes Beet ist ein Sammelalbum: Du entscheidest selbst, welche Karten nebeneinander stehen, und gestaltest deinen Garten mit Deko, Accessoires und Gewächshäusern, die du durch Sammeln freischaltest.</p><div class="garden-scene" id="garden-scene" aria-label="Garten-Szene mit Gewächshaus, Beeten und Deko">
+<div class="gs-title">🌿 Deine Garten-Szene</div>
+<p class="muted">Beete platzierst du hier als Sammelalben. Das Gewächshaus hat seinen eigenen Ort für Orchideen und Seltenheiten. Deko steht sichtbar im Garten, nicht nur im Shop.</p>
+<div class="gs-zone"><b>🏡 Gewächshaus-Bereich · nur für Orchideen &amp; Seltenheiten</b><div class="gs-art art-gh-victorian" id="gs-greenhouse" role="img" aria-label="Platziertes Gewächshaus"></div></div>
+<div class="gs-zone"><b>🌻 Deine Beete · Karten hier anordnen</b><div class="gs-row"><div class="gs-art art-bed-wood" id="gs-bed" role="img" aria-label="Platziertes Beet"></div><div class="gs-art art-bed-picket" role="img" aria-label="Zweites Beet"></div></div></div>
+<div class="gs-zone"><b>✨ Sichtbare Deko im Garten</b><div class="gs-decor"><div class="gs-art art-decor-arch" id="gs-decor" role="img" aria-label="Platzierte Deko"></div><div class="gs-art art-decor-fountain" role="img" aria-label="Blütenbrunnen im Garten"></div></div></div>
+<div class="gs-controls">
+<label>Gewächshaus platzieren<select id="gs-gh-select" onchange="placeGarden('greenhouse',this)"><option value="art-gh-victorian">Viktorianisches Orchideenhaus</option><option value="art-gh-tropical">Tropen-Glashaus</option><option value="art-gh-alpine">Alpen-Holzhaus</option><option value="art-gh-dome">Farn-Glaskuppel</option><option value="art-gh-mint">Minz-Rosenhaus</option></select></label>
+<label>Beet platzieren<select id="gs-bed-select" onchange="placeGarden('bed',this)"><option value="art-bed-wood">Holz-Hochbeet</option><option value="art-bed-stone">Stein-Kräuterbeet</option><option value="art-bed-picket">Tulpen-Zaunbeet</option><option value="art-bed-terracotta">Terrakotta-Stufenbeet</option></select></label>
+<label>Deko sichtbar stellen<select id="gs-decor-select" onchange="placeGarden('decor',this)"><option value="art-decor-arch">Rosenbogen-Bank</option><option value="art-decor-fountain">Blütenbrunnen</option><option value="art-decor-terrarium">Terrarium-Laterne</option><option value="art-decor-lantern">Kristall-Spross-Laterne</option></select></label>
+</div><div class="gs-status" id="gs-status">Im Garten platziert: Viktorianisches Orchideenhaus · Holz-Hochbeet · Rosenbogen-Bank</div></div>
+<script>
+function placeGarden(kind,sel){var id=kind==='greenhouse'?'gs-greenhouse':kind==='bed'?'gs-bed':'gs-decor';var el=document.getElementById(id);if(!el)return;el.className='gs-art '+sel.value;try{localStorage.setItem('flora-garden-'+kind,sel.value)}catch(e){}var g=document.getElementById('gs-gh-select'),b=document.getElementById('gs-bed-select'),d=document.getElementById('gs-decor-select');document.getElementById('gs-status').textContent='Im Garten platziert: '+g.options[g.selectedIndex].text+' · '+b.options[b.selectedIndex].text+' · '+d.options[d.selectedIndex].text;}
+(function(){['greenhouse','bed','decor'].forEach(function(k){try{var v=localStorage.getItem('flora-garden-'+k);var sel=document.getElementById(k==='greenhouse'?'gs-gh-select':k==='bed'?'gs-bed-select':'gs-decor-select');if(v&&sel){sel.value=v;placeGarden(k,sel)}}catch(e){}})})();
+</script>
   <div class="features">
     <div class="feature"><div class="icon">🌻</div><h3>Beete als Sammelalben</h3>
       <p>Karten selbst anordnen und tauschen – vom Sonnenbeet bis zum Blütenbeet. Neue Beete schaltest du mit deinen Funden frei.</p></div>

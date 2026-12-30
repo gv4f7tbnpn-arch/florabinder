@@ -6283,9 +6283,65 @@ setTimeout(add,700);
 .fg-back{border:2px solid #c9a86a;background:#fff6df;color:#23402c;border-radius:999px;padding:7px 14px;font:inherit;font-weight:900}
 .fg-inside-head h3{margin:0;font-size:19px;line-height:1.15}
 .fg-inside-head small{display:block;color:#d8e6c8;font-size:12.5px;font-weight:700}
-.fg-side{display:flex;gap:0;margin:0 14px 10px;background:rgba(255,248,234,.16);border:2px solid rgba(255,248,234,.5);border-radius:999px;padding:3px}
-.fg-side button{flex:1;border:0;background:none;color:#fff8ea;font:inherit;font-weight:900;padding:9px 6px;border-radius:999px}
-.fg-side button.on{background:#fff6df;color:#23402c;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Innen-Uebersicht 2026-12-30: zwei Regale links/rechts in Perspektive,
+   platzierte Pflanzen sichtbar, KEIN Toggle oben. Nur Regal antippen
+   zoomt frontal aufs gewaehlte Regal; zurueck geht es zur Uebersicht. */
+.fg-room-inner{position:absolute;inset:0;transition:transform .58s cubic-bezier(.22,.9,.28,1),opacity .58s ease;will-change:transform}
+.fg-room.fg-zooming .fg-room-inner{transform:scale(2.35);opacity:.22}
+.fg-overview{position:absolute;inset:0;perspective:900px;animation:fg-overview-in .5s cubic-bezier(.22,.9,.28,1) both}
+@keyframes fg-overview-in{from{opacity:.35;transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
+.fg-shelf-pick{position:absolute;top:14%;bottom:10%;width:47%;border:0;background:none;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fg-shelf-pick.left{left:1.5%;transform:rotateY(16deg);transform-origin:left center}
+.fg-shelf-pick.right{right:1.5%;transform:rotateY(-16deg);transform-origin:right center}
+.fg-pick-unit{position:absolute;inset:0;display:block;pointer-events:none;transition:filter .2s ease}
+.fg-shelf-pick:active .fg-pick-unit,.fg-shelf-pick:focus-visible .fg-pick-unit{filter:brightness(1.08)}
+.fg-mini{position:absolute;width:44px;transform:translate(-50%,calc(-100% + 7px));pointer-events:none}
+.fg-pick-sign{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);font-size:11.5px;padding:3px 10px;z-index:5;pointer-events:none}
+.fg-inside-hint{margin:12px;background:linear-gradient(#96683c,#75502a 55%,#5f3f1f);color:#fff3da;border-radius:20px;padding:17px 14px;text-align:center;font-weight:900;font-size:15px;box-shadow:inset 0 2px 0 rgba(255,230,190,.5),0 8px 20px rgba(60,40,10,.25)}
+.fg-frontal{animation:fg-frontal-in .5s cubic-bezier(.22,.9,.28,1) both}
+@keyframes fg-frontal-in{from{opacity:.3;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
+.fg-room.fg-leaving .fg-shelf-unit{transition:transform .34s ease,opacity .34s ease;transform:scale(.87) translateY(12px);opacity:.2}
+/* Schild exakt zentriert unter dem Topf am Brett (vorher versetzt) */
+.fg-slot [data-placed-plant]{position:absolute;inset:0;display:block}
+.fg-slot .fg-sign{top:auto;bottom:-25px}
+/* Satisfying Ablegen: Topf federt aufs Brett, Ziel pulsiert */
+.fg-pop .fg-potplant{animation:fg-pop .55s cubic-bezier(.2,1.4,.4,1) both;transform-origin:50% 100%}
+@keyframes fg-pop{0%{transform:translateX(-50%) translateY(-18px) scale(.72)}55%{transform:translateX(-50%) translateY(2px) scale(1.1,.92)}78%{transform:translateX(-50%) translateY(-3px) scale(.98,1.04)}100%{transform:translateX(-50%) scale(1)}}
+.fg-slot.target{animation:fg-target .7s ease-in-out infinite alternate}
+@keyframes fg-target{from{background:rgba(255,240,190,.14)}to{background:rgba(255,240,190,.4)}}
+@media (prefers-reduced-motion:reduce){.fg-overview,.fg-frontal,.fg-pop .fg-potplant,.fg-slot.target{animation:none!important}.fg-room-inner{transition:none!important}}
+/* Versetzte Reihen + Snap-Vorschau 2026-12-30 */
+.fg-slot{touch-action:none}
+.fg-item{touch-action:pan-x}
+.fg-slot[data-row="0"]{z-index:1}.fg-slot[data-row="1"]{z-index:2}.fg-slot[data-row="2"]{z-index:3}
+.fg-slot[data-row="0"] .fg-potplant{width:min(68px,17.5vw)}
+.fg-slot[data-row="1"] .fg-potplant{width:min(76px,19.5vw)}
+.fg-slot[data-row="2"] .fg-potplant{width:min(84px,21.5vw)}
+.fg-mini[data-row="0"]{width:34px}.fg-mini[data-row="1"]{width:38px}.fg-mini[data-row="2"]{width:42px}
+.fg-drag-source [data-placed-plant]{opacity:.26;filter:grayscale(.4)}
+.fg-gap-ring,.fg-snap-ring{position:absolute;left:50%;bottom:-15px;width:78px;height:19px;transform:translateX(-50%);border:3px dashed rgba(255,224,138,.95);border-radius:50%;background:radial-gradient(ellipse,rgba(255,240,190,.4),rgba(255,240,190,0) 70%);z-index:6;pointer-events:none;animation:fg-ring-pulse .65s ease-in-out infinite alternate}
+.fg-gap-ring{border-color:rgba(255,248,234,.75);background:radial-gradient(ellipse,rgba(30,45,28,.32),rgba(30,45,28,0) 70%)}
+@keyframes fg-ring-pulse{from{transform:translateX(-50%) scale(.92);opacity:.75}to{transform:translateX(-50%) scale(1.06);opacity:1}}
+.fg-slot.fg-swap-target{outline-color:#ffb37a;background:rgba(255,179,122,.22)}
+.fg-slot.fg-swap-target [data-placed-plant]{opacity:.5}
+.fg-ghost-el{transition:opacity .18s ease,filter .18s ease}
+.fg-ghost-el.fg-snapped{opacity:.9;transform:translate(-50%,-88%) scale(1) rotate(0deg);filter:drop-shadow(0 6px 8px rgba(30,40,20,.35))}
+@media (prefers-reduced-motion:reduce){.fg-gap-ring,.fg-snap-ring{animation:none!important}}
+/* QC-Fix Schild/Sway/Snap/Uebersicht 2026-12-30 */
+body .fg-slot .fg-sign{top:auto;bottom:-25px;z-index:6}
+.fg-slot .fg-potplant.fg-sway{animation:fg-sway-slot 5.5s ease-in-out infinite alternate;transform-origin:50% 92%}
+@keyframes fg-sway-slot{from{transform:translateX(-50%) rotate(-1.1deg)}to{transform:translateX(-50%) rotate(1.1deg)}}
+body .fg-slot.target{outline:none;background:radial-gradient(ellipse 96px 28px at 50% calc(100% - 4px),rgba(255,240,190,.6),rgba(255,240,190,0) 70%) no-repeat}
+body .fg-snap-ring,body .fg-gap-ring{bottom:-11px;width:106px;height:24px;z-index:7}
+.fg-ghost-el.fg-snapped{opacity:.84;filter:drop-shadow(0 6px 8px rgba(30,40,20,.35)) brightness(1.05)}
+.fg-pick-wrap{position:absolute;top:14%;bottom:10%;width:47%}
+.fg-pick-wrap.left{left:1.5%}.fg-pick-wrap.right{right:1.5%}
+.fg-pick-wrap:before{content:"";position:absolute;left:6%;right:6%;bottom:-8px;height:20px;border-radius:50%;background:radial-gradient(ellipse,rgba(30,45,25,.42),rgba(30,45,25,0) 70%);pointer-events:none}
+.fg-pick-wrap .fg-shelf-pick{inset:0;width:auto}
+.fg-pick-wrap .fg-pick-sign{bottom:-34px}
+@media (prefers-reduced-motion:reduce){.fg-slot .fg-potplant.fg-sway{animation:none!important}}
+
+
 .fg-room{position:relative;flex:1;min-height:0;margin:0 12px;border-radius:22px;overflow:hidden;box-shadow:inset 0 0 0 3px rgba(255,250,240,.5),0 12px 30px rgba(0,0,0,.4)}
 .fg-room-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
 .fg-glass{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.16) 42%,rgba(255,255,255,.03) 52%,transparent 64%),linear-gradient(0deg,rgba(30,50,30,.14),transparent 34%);mix-blend-mode:screen}
@@ -6320,7 +6376,7 @@ setTimeout(add,700);
 .fg-primary{background:var(--fg-green)!important;color:#fff!important}
 .fg-ghost{background:#eadfc6!important;color:#5d3d14!important}
 .fg-danger{background:#f3d9d2!important;color:#7c2d1e!important}
-.fg-ghost-el{position:fixed;z-index:2000;width:84px;pointer-events:none;transform:translate(-50%,-88%);filter:drop-shadow(0 14px 14px rgba(30,40,20,.45))}
+.fg-ghost-el{position:fixed;z-index:2000;width:84px;pointer-events:none;transform:translate(-50%,-88%) scale(1.07) rotate(-2deg);filter:drop-shadow(0 14px 14px rgba(30,40,20,.45))}
 .fg-shop-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:10px 0 18px}
 .fg-shop-card{border:2px solid #d8c49a;background:linear-gradient(#fffdf6,#f7ecd4);border-radius:20px;padding:12px 10px;text-align:center;box-shadow:0 4px 12px rgba(60,40,10,.1)}
 .fg-shop-card img{width:100%;height:128px;object-fit:contain;pointer-events:none}
@@ -6358,7 +6414,7 @@ var T=DE?{
  menuGarden:"Deine Pflanzen im Topf – in den Garten ziehen",
  menuInside:"Deine Pflanzen im Topf – aufs Regal ziehen",
  houses:"Alle Gewächshäuser",housesSub:"Favoriten und Familienhäuser. Jedes Haus sieht innen aus wie außen: Kugel bleibt Kuppel, Dach bleibt Dach.",
- back:"Garten",left:"Linkes Regal",right:"Rechtes Regal",
+ back:"Garten",overview:"Übersicht",tapShelf:"Tippe ein Regal an, um es frontal zu sehen",left:"Linkes Regal",right:"Rechtes Regal",
  potFor:"Topf für",potText:"Wähle den Topf direkt an dieser Pflanze. Er bleibt an ihr, im Garten und im Regal.",
  remove:"Aus dem Regal nehmen",removeGarden:"Aus dem Garten nehmen",close:"Fertig",
  buy:"Freischalten",notEnough:"Dir fehlen noch {n} Blätter. Blätter gibt es fürs Beobachten – Pflanzenkarten sind nie kaufbar.",
@@ -6381,7 +6437,7 @@ var T=DE?{
  menuGarden:"Your potted plants – drag them into the garden",
  menuInside:"Your potted plants – drag them onto the shelf",
  houses:"All greenhouses",housesSub:"Favorites and family houses. Every house looks inside as it does outside: sphere stays dome, roof stays roof.",
- back:"Garden",left:"Left shelf",right:"Right shelf",
+ back:"Garden",overview:"Overview",tapShelf:"Tap a shelf to see it up close",left:"Left shelf",right:"Right shelf",
  potFor:"Pot for",potText:"Choose the pot right at this plant. It stays with it, in the garden and on the shelf.",
  remove:"Take off the shelf",removeGarden:"Take out of the garden",close:"Done",
  buy:"Unlock",notEnough:"You still need {n} Leaves. Leaves come from observing – plant cards are never for sale.",
@@ -6538,7 +6594,7 @@ function fountainStart(){if(fountain.on)return;
 function fountainStop(){if(!fountain.on)return;fountain.on=false;clearInterval(fountain.timer);
  if(fountain.gain&&fountain.ctx)fountain.gain.gain.linearRampToValueAtTime(0,fountain.ctx.currentTime+.6);}
 /* Garten aufbauen */
-var gardenSection=null,worldEl=null,selectedPlant=null,insideHouse=null,insideSide="links";
+var gardenSection=null,worldEl=null,selectedPlant=null,insideHouse=null,insideSide="links",insideView="overview",insideBusy=false,lastPop=null;
 function houseById(id){return HOUSES.filter(function(h){return h.id===id;})[0];}
 function plantById(id){return PLANTS.filter(function(p){return p.id===id;})[0];}
 function ownedHouse(id){return state.ownedHouses.indexOf(id)>=0;}
@@ -6652,7 +6708,8 @@ function placeGarden(i,pid){state.garden[i]={plant:pid,pot:potOf(pid)};save();
 function refreshMenus(){var slot=document.getElementById("fg-menu-slot");
  if(slot){slot.innerHTML=menuHTML("garden");bindMenu(slot,"garden");}
  var im=document.getElementById("fg-inside-menu");
- if(im){im.innerHTML=menuHTML("inside");bindMenu(im,"inside");}}
+ if(im){if(insideHouse&&insideView!=="shelf"){im.innerHTML='<div class="fg-inside-hint">'+T.tapShelf+'</div>';}
+  else{im.innerHTML=menuHTML("inside");bindMenu(im,"inside");}}}
 function bindGarden(){var slot=document.getElementById("fg-menu-slot");
  if(slot)bindMenu(slot,"garden");}
 function bindMenu(root,context){root.querySelectorAll(".fg-item").forEach(function(b){
@@ -6667,18 +6724,15 @@ function ensureInside(){if(document.getElementById("fg-inside"))return;
  var d=document.createElement("div");d.className="fg-inside";d.id="fg-inside";d.setAttribute("role","dialog");
  d.innerHTML='<div class="fg-inside-head"><button type="button" class="fg-back" id="fg-back">'+T.back+'</button>'+
  '<div><h3 id="fg-inside-title"></h3><small id="fg-inside-sub"></small></div></div>'+
- '<div class="fg-side"><button type="button" data-side="links" id="fg-side-l"></button><button type="button" data-side="rechts" id="fg-side-r"></button></div>'+
- '<div class="fg-room" id="fg-room"><img class="fg-room-bg" id="fg-room-bg" alt=""><div class="fg-glass"></div><div id="fg-shelves"></div><div id="fg-room-deco"></div></div>'+
+ '<div class="fg-room" id="fg-room"><div class="fg-room-inner" id="fg-room-inner"><img class="fg-room-bg" id="fg-room-bg" alt=""><div class="fg-glass"></div><div id="fg-shelves"></div><div id="fg-room-deco"></div></div></div>'+
  '<div id="fg-inside-menu"></div>';
  document.body.appendChild(d);
- document.getElementById("fg-back").addEventListener("click",closeInside);
- d.querySelectorAll(".fg-side button").forEach(function(b){
-  b.addEventListener("click",function(){insideSide=b.dataset.side;sfx("leaves");renderInside();});});}
+ document.getElementById("fg-back").addEventListener("click",backInside);}
 function shelfState(hid){state.houses[hid]=state.houses[hid]||{links:{},rechts:{}};
  state.houses[hid].links=state.houses[hid].links||{};
  state.houses[hid].rechts=state.houses[hid].rechts||{};return state.houses[hid];}
 function countSide(hid,side){return Object.keys(shelfState(hid)[side]).length;}
-function openInside(hid){ensureInside();insideHouse=hid;insideSide="links";selectedPlant=null;
+function openInside(hid){ensureInside();insideHouse=hid;insideSide="links";insideView="overview";insideBusy=false;lastPop=null;selectedPlant=null;
  var h=houseById(hid);
  document.getElementById("fg-inside-title").textContent=name(h);
  document.getElementById("fg-inside-sub").textContent=(h.cat==="fav"?T.favorites:(h.cat==="theme"?T.theme:T.family+" "+h.cat))+" · "+(DE?h.dde:h.den);
@@ -6686,25 +6740,58 @@ function openInside(hid){ensureInside();insideHouse=hid;insideSide="links";selec
  document.getElementById("fg-inside").classList.add("open");
  document.body.style.overflow="hidden";sfx("door");renderInside();refreshMenus();}
 function closeInside(){var d=document.getElementById("fg-inside");
- if(d)d.classList.remove("open");document.body.style.overflow="";insideHouse=null;selectedPlant=null;refreshMenus();}
+ if(d)d.classList.remove("open");document.body.style.overflow="";insideHouse=null;insideView="overview";insideBusy=false;selectedPlant=null;refreshMenus();}
+function reducedMotion(){try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){return false;}}
+/* Zurueck: frontal -> Uebersicht (beide Regale), Uebersicht -> Garten */
+function backInside(){if(insideBusy)return;
+ if(insideView!=="shelf"){closeInside();return;}
+ insideBusy=true;var room=document.getElementById("fg-room");
+ if(room)room.classList.add("fg-leaving");sfx("leaves");
+ setTimeout(function(){insideView="overview";insideBusy=false;selectedPlant=null;
+  if(room)room.classList.remove("fg-leaving");renderInside();refreshMenus();},reducedMotion()?30:350);}
+/* Nur Regal antippen: Perspektiven-Zoom frontal aufs gewaehlte Regal */
+function pickShelf(side){if(insideBusy||insideView!=="overview")return;
+ insideBusy=true;insideSide=side;selectedPlant=null;
+ var room=document.getElementById("fg-room"),inner=document.getElementById("fg-room-inner");
+ if(inner)inner.style.transformOrigin=side==="links"?"25% 55%":"75% 55%";
+ if(room)room.classList.add("fg-zooming");sfx("leaves");
+ setTimeout(function(){insideView="shelf";insideBusy=false;
+  if(room)room.classList.remove("fg-zooming");
+  if(inner)inner.style.transformOrigin="";
+  renderInside();refreshMenus();},reducedMotion()?30:600);}
+function renderRoomDeco(){var deco=document.getElementById("fg-room-deco");if(!deco)return;
+ if(insideView==="overview"){deco.innerHTML="";return;}
+ var owned=DECO.filter(function(d){return (d.id==="laterne"||d.id==="terrarium")&&state.ownedDeco.indexOf(d.id)>=0;});
+ deco.innerHTML=owned.slice(0,2).map(function(d,i){
+  var pos=i===0?"left:1%":"right:1%";
+  return '<img class="fg-room-deco" alt="" src="'+img("deko-"+d.id)+'" style="'+pos+';width:44px">';}).join("");}
 function renderInside(){if(!insideHouse)return;
- var l=document.getElementById("fg-side-l"),r=document.getElementById("fg-side-r");
- l.textContent=T.left+" · "+countSide(insideHouse,"links")+"/6";
- r.textContent=T.right+" · "+countSide(insideHouse,"rechts")+"/6";
- l.classList.toggle("on",insideSide==="links");r.classList.toggle("on",insideSide==="rechts");
+ var back=document.getElementById("fg-back");
+ if(back)back.textContent=insideView==="shelf"?T.overview:T.back;
  var shelves=document.getElementById("fg-shelves");
- var rows=[33,57.5,85.5],cols=[27,73],html='<div class="fg-shelf-unit"><img class="fg-shelf-img" alt="" src="'+img("regal-holz")+'">';
+ var rows=[33,57.5,85.5],colsByRow=[[25,69],[33,77],[25,69]]; /* Reihen versetzt, keine Ueberschneidung */
+ if(insideView==="overview"){
+  /* Beide Regale links/rechts, platzierte Pflanzen im Topf sichtbar.
+     Nur das Regal ist antippbar, Pflanzen selbst nicht. */
+  var ohtml='<div class="fg-overview" style="transform-origin:'+(insideSide==="links"?"25% 55%":"75% 55%")+'">';
+  ["links","rechts"].forEach(function(side){
+   ohtml+='<div class="fg-pick-wrap '+(side==="links"?"left":"right")+'"><button type="button" class="fg-shelf-pick '+(side==="links"?"left":"right")+'" data-pick="'+side+'" aria-label="'+(side==="links"?T.left:T.right)+'"><span class="fg-pick-unit"><img class="fg-shelf-img" alt="" src="'+img("regal-holz")+'">';
+   rows.forEach(function(y,row){colsByRow[row].forEach(function(x,col){var idx=row*2+col;
+    var pl=shelfState(insideHouse)[side][idx];
+    if(pl)ohtml+='<span class="fg-mini" data-row="'+row+'" data-mini-plant="'+pl.plant+'" data-side="'+side+'" style="left:'+x+'%;top:'+y+'%">'+potPlantHTML(pl.plant,pl.pot,false)+'</span>';});});
+   ohtml+='</span></button><span class="fg-sign fg-pick-sign">'+(side==="links"?T.left:T.right)+" · "+countSide(insideHouse,side)+'/6</span></div>';});
+  ohtml+='</div>';shelves.innerHTML=ohtml;renderRoomDeco();
+  shelves.querySelectorAll("[data-pick]").forEach(function(b){
+   b.addEventListener("click",function(){pickShelf(b.dataset.pick);});});
+  return;}
+ var html='<div class="fg-shelf-unit fg-frontal"><img class="fg-shelf-img" alt="" src="'+img("regal-holz")+'">';
  rows.forEach(function(y,row){html+='<div class="fg-shelf" style="top:'+y+'%">';
-  cols.forEach(function(x,col){var idx=row*2+col;var pl=shelfState(insideHouse)[insideSide][idx];
-   html+='<button type="button" class="fg-slot" data-slot="'+idx+'" style="left:'+x+'%" aria-label="'+(insideSide==="links"?T.left:T.right)+' '+(idx+1)+'">'+
+  colsByRow[row].forEach(function(x,col){var idx=row*2+col;var pl=shelfState(insideHouse)[insideSide][idx];
+   html+='<button type="button" class="fg-slot'+(lastPop===idx?" fg-pop":"")+'" data-row="'+row+'" data-slot="'+idx+'" style="left:'+x+'%" aria-label="'+(insideSide==="links"?T.left:T.right)+' '+(idx+1)+'">'+
    (pl?'<span data-placed-plant="'+pl.plant+'" data-slot-idx="'+idx+'">'+potPlantHTML(pl.plant,pl.pot,true)+'<span class="fg-sign">'+esc(name(plantById(pl.plant)))+'</span></span>':"")+
    '</button>';});
   html+='</div>';});html+='</div>';
- shelves.innerHTML=html;
- var deco=document.getElementById("fg-room-deco");
- var owned=DECO.filter(function(d){return (d.id==="laterne"||d.id==="terrarium")&&state.ownedDeco.indexOf(d.id)>=0;});
- deco.innerHTML=owned.slice(0,2).map(function(d,i){
-  return '<img class="fg-room-deco" alt="" src="'+img("deko-"+d.id)+'" style="'+(i===0?"left:3%":"right:3%")+'">';}).join("");
+ shelves.innerHTML=html;renderRoomDeco();lastPop=null;
  shelves.querySelectorAll(".fg-slot").forEach(function(b){
   b.addEventListener("click",function(){var idx=+b.dataset.slot;
    var pl=shelfState(insideHouse)[insideSide][idx];
@@ -6712,7 +6799,7 @@ function renderInside(){if(!insideHouse)return;
    if(pl)plantSheet(pl.plant,{context:"inside",slot:idx});});});
  bindPlacedDrag(shelves,"inside");}
 function placeShelf(idx,pid){shelfState(insideHouse)[insideSide][idx]={plant:pid,pot:potOf(pid)};
- save();selectedPlant=null;sfx("drop");
+ save();selectedPlant=null;lastPop=idx;sfx("drop");
  toastMsg(T.placed.replace("{name}",name(plantById(pid))));renderInside();refreshMenus();}
 /* Blätter: Pflanze + Topf-Wahl direkt an der Pflanze */
 function ensureSheet(){if(document.getElementById("fg-sheet"))return;
@@ -6777,30 +6864,59 @@ function bindPlacedDrag(root,context){
    spot:el.dataset.spotIdx!=null?+el.dataset.spotIdx:null,
    slot:el.dataset.slotIdx!=null?+el.dataset.slotIdx:null,placed:true});});}
 function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target=null,pid=null;
+ var gx=0,gy=0,tx=0,ty=0,raf=0,gap=null;
+ function loop(){if(!ghost)return;gx+=(tx-gx)*.34;gy+=(ty-gy)*.34;
+  ghost.style.left=gx+"px";ghost.style.top=gy+"px";raf=requestAnimationFrame(loop);}
+ function clearSnap(){if(target){target.classList.remove("target");target.classList.remove("fg-swap-target");
+   var r=target.querySelector(".fg-snap-ring");if(r)r.remove();target=null;}
+  if(ghost)ghost.classList.remove("fg-snapped");}
+ function setSnap(best){if(target===best)return;clearSnap();target=best;if(!target)return;
+  target.classList.add("target");
+  if(info.context==="inside"){var idx=+target.dataset.slot;
+   var occ=shelfState(insideHouse)[insideSide][idx];
+   if(occ&&!(info.placed&&info.slot===idx))target.classList.add("fg-swap-target");
+   var ring=document.createElement("span");ring.className="fg-snap-ring";target.appendChild(ring);}
+  if(ghost&&info.context==="inside")ghost.classList.add("fg-snapped");}
  el.addEventListener("pointerdown",function(e){if(el.disabled)return;
-  sx=e.clientX;sy=e.clientY;dragging=false;pid=e.pointerId;dragMoved=false;});
+  sx=e.clientX;sy=e.clientY;dragging=false;pid=e.pointerId;dragMoved=false;
+  try{el.setPointerCapture(e.pointerId);}catch(err){}});
  el.addEventListener("pointermove",function(e){if(pid!==e.pointerId)return;
   var dx=e.clientX-sx,dy=e.clientY-sy;
   if(!dragging){var need=info.placed?7:12;
    if(Math.abs(dy)<need||(info.menu&&Math.abs(dx)>Math.abs(dy)))return;
    dragging=true;dragMoved=true;closeSheet();sfx("drag");
    ghost=document.createElement("div");ghost.className="fg-ghost-el";
-   ghost.innerHTML=potPlantHTML(info.plant);document.body.appendChild(ghost);}
-  if(ghost){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";}
+   ghost.innerHTML=potPlantHTML(info.plant);document.body.appendChild(ghost);
+   gx=tx=e.clientX;gy=ty=e.clientY;ghost.style.left=gx+"px";ghost.style.top=gy+"px";
+   raf=requestAnimationFrame(loop);
+   if(info.placed&&info.context==="inside"){el.classList.add("fg-drag-source");
+    gap=document.createElement("span");gap.className="fg-gap-ring";el.appendChild(gap);}}
   e.preventDefault();
   var sel=info.context==="inside"?".fg-slot":".fg-spot";
-  var best=null,bd=1e9;
+  var best=null,bs=1e18,bd=1e18;
   document.querySelectorAll(sel).forEach(function(t){var r=t.getBoundingClientRect();
    var cx=r.left+r.width/2,cy=r.top+r.height/2;
    var dist=Math.hypot(e.clientX-cx,e.clientY-cy);
-   if(dist<bd&&dist<120){bd=dist;best=t;}});
-  if(target&&target!==best)target.classList.remove("target");
-  target=best;if(target)target.classList.add("target");});
+   var outX=Math.max(r.left-e.clientX,0,e.clientX-r.right);
+   var outY=Math.max(r.top-e.clientY,0,e.clientY-r.bottom);
+   var score=Math.hypot(outX,outY)+dist*.35;
+   if(score<bs){bs=score;bd=dist;best=t;}});
+  var inArea=false;
+  if(info.context==="inside"){var room=document.getElementById("fg-room");
+   if(room){var rr=room.getBoundingClientRect();
+    inArea=e.clientX>rr.left-56&&e.clientX<rr.right+56&&e.clientY>rr.top-56&&e.clientY<rr.bottom+56;}}
+  /* Automatisch naechster Platz im Bereich: Snap statt freiem Ablegen */
+  if(best&&(inArea||bd<(info.context==="inside"?180:120)))setSnap(best);else clearSnap();
+  if(target&&info.context==="inside"){var tr=target.getBoundingClientRect();
+   tx=tr.left+tr.width/2;ty=tr.bottom-1;}
+  else{tx=e.clientX;ty=e.clientY;}});
  function end(e){if(pid!==e.pointerId)return;pid=null;
+  var dropTarget=(dragging&&target)?target:null;
+  cancelAnimationFrame(raf);clearSnap();
   if(ghost)ghost.remove();ghost=null;
-  if(target)target.classList.remove("target");
-  if(dragging&&target){dropOn(info,target);}
-  dragging=false;target=null;
+  if(gap)gap.remove();gap=null;el.classList.remove("fg-drag-source");
+  if(dropTarget)dropOn(info,dropTarget);
+  dragging=false;
   setTimeout(function(){dragMoved=false;},60);}
  el.addEventListener("pointerup",end);
  el.addEventListener("pointercancel",end);}
@@ -6810,7 +6926,7 @@ function dropOn(info,target){
   if(info.placed&&info.slot!=null){if(info.slot===idx)return;
    if(occ){side[info.slot]=occ;side[idx]={plant:info.plant,pot:potOf(info.plant)};toastMsg(T.swapped);}
    else{delete side[info.slot];side[idx]={plant:info.plant,pot:potOf(info.plant)};}
-   save();sfx("drop");renderInside();return;}
+    save();lastPop=idx;sfx("drop");renderInside();return;}
   if(!occ)placeShelf(idx,info.plant);return;}
  var i=+target.dataset.spot;var occG=state.garden[i];
  if(info.placed&&info.spot!=null){if(info.spot===i)return;
@@ -6907,7 +7023,7 @@ function init(){cleanTexts();buildGarden();buildShop();
  window.floraGardenState=function(){return{houses:HOUSES.length,spots:SPOTS.length,
   ownedHouses:state.ownedHouses.slice(),gardenPlaced:Object.keys(state.garden).length,
   stats:collectionStats(),
-  fountain:fountain.on,inside:insideHouse,side:insideSide};};
+  fountain:fountain.on,inside:insideHouse,side:insideSide,view:insideView};};
  window.floraOpenHouseInside=function(hid){if(typeof hid==="string")openInside(hid);};
  window.floraGardenBuyHouse=function(id){var h=houseById(id);if(h&&!ownedHouse(id))buySheet("house",h);};}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);

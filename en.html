@@ -4230,4 +4230,137 @@ body[data-style="bot"] .oh-top-btn{background:linear-gradient(180deg,#f7efdd,#e9
  sync();
 })();
 </script>
+<style id="flora-fehleranalyse-css">
+/* Einstellungen/Detail deckend Vollbild statt durchsichtigem Muster */
+.detail,#settings{position:fixed!important;inset:0!important;top:0!important;left:0!important;
+ right:0!important;bottom:0!important;z-index:90!important;opacity:1!important;
+ background:linear-gradient(180deg,#f2fbf0,#fff8ec)!important;background-color:#f6fbef!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+ padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 30px)!important;
+ box-sizing:border-box;scrollbar-width:none}
+.detail::-webkit-scrollbar,#settings::-webkit-scrollbar{display:none}
+body[data-style="bot"] .detail,body[data-style="bot"] #settings{
+ background:linear-gradient(180deg,#fdfaf0,#f7f1e1)!important;background-color:#fdfaf0!important}
+.detail:not(.open),#settings:not(.open){display:none!important}
+.detail.open,#settings.open{display:block!important}
+/* Kopfleiste als Grid: Logo | Blaetter | Zahnrad, darunter Stats eigene Zeile */
+.flora-head-fixed{display:grid!important;
+ grid-template-columns:minmax(0,1fr) auto 42px!important;
+ grid-template-areas:"logo pts gear" "stats stats stats"!important;
+ align-items:center!important;column-gap:8px!important;row-gap:5px!important;
+ min-height:0!important;box-sizing:border-box!important;
+ padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 9px!important}
+.flora-head-fixed>img{grid-area:logo!important;width:min(172px,44vw)!important;
+ height:64px!important;max-width:44vw!important;object-fit:contain!important;
+ object-position:left center!important;margin:0!important}
+.flora-head-fixed .pts{grid-area:pts!important;margin:0!important;white-space:nowrap!important;
+ display:inline-flex!important;align-items:center!important;gap:5px!important;
+ font-size:13.5px!important;line-height:1.15!important;padding:7px 11px!important}
+.flora-head-fixed .pts .leaf-ico{width:16px!important;height:16px!important;flex:0 0 auto}
+.flora-head-fixed .gear{grid-area:gear!important;width:42px!important;height:42px!important;
+ margin:0!important;padding:0!important;border:2px solid #17301f!important;border-radius:50%!important;
+ background:#fffdf6!important;color:#17301f!important;display:grid!important;place-items:center!important;
+ cursor:pointer;box-shadow:0 2px 0 rgba(23,48,31,.22)!important;flex:0 0 auto}
+.flora-head-fixed .gear svg{width:23px;height:23px;display:block;pointer-events:none}
+body[data-style="bot"] .flora-head-fixed .gear{background:#fbf6ea!important;border-color:#8a6a2f!important;color:#4a3510!important}
+.flora-head-fixed #stats-top,.flora-head-fixed .stats-top{grid-area:stats!important;
+ position:static!important;justify-self:end!important;margin:0!important;
+ max-width:100%!important;box-sizing:border-box!important;padding:3px 9px!important}
+.flora-head-fixed .stats-top .st img{width:14px!important;height:14px!important}
+@media(max-width:359px){.flora-head-fixed>img{width:min(150px,42vw)!important;height:58px!important}
+ .flora-head-fixed .pts{font-size:12.5px!important;padding:6px 9px!important}}
+/* Tab-Labels duerfen nicht abgeschnitten werden */
+.tabbar button,.tabs button{font-size:11px!important;letter-spacing:-.02em!important;
+ padding-left:1px!important;padding-right:1px!important;min-width:0!important}
+html[lang="en"] .tabs button,html[lang="en"] .tabbar button{font-size:10px!important;letter-spacing:-.03em!important}
+/* Shop-Grids ohne horizontalen Ueberlauf */
+.shop2-grid,.su-grid2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.su-packs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.frame-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.shop2-card,.su-card,.su-pack,.frame-thumb{min-width:0!important;max-width:100%!important;box-sizing:border-box}
+.shop2-art,.su-art,.frame-thumb img{max-width:100%!important}
+.frame-thumb small{display:block;overflow-wrap:anywhere;word-break:break-word;hyphens:auto;line-height:1.15}
+</style>
+<script id="flora-fehleranalyse-js">
+/* Zahnrad-Icon (eigenes SVG, kein Emoji), EN-Settings-Overlay, Kopf-Grid */
+(function(){
+ var de=(document.documentElement.lang||'de').toLowerCase().indexOf('de')===0;
+ var GEAR='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+  +'<g fill="currentColor">'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3"/>'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3" transform="rotate(45 12 12)"/>'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3" transform="rotate(90 12 12)"/>'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3" transform="rotate(135 12 12)"/>'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3" transform="rotate(180 12 12)"/>'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3" transform="rotate(225 12 12)"/>'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3" transform="rotate(270 12 12)"/>'
+  +'<rect x="10.7" y="2.4" width="2.6" height="4.8" rx="1.3" transform="rotate(315 12 12)"/>'
+  +'</g><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/>'
+  +'<circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>';
+ function ensureSettings(){
+  var s=document.getElementById('settings');
+  if(!s){
+   s=document.createElement('div');
+   s.className='detail';s.id='settings';s.setAttribute('role','dialog');
+   s.setAttribute('aria-modal','true');
+   s.setAttribute('aria-label',de?'Einstellungen':'Settings');
+   s.innerHTML='<button class="back" type="button" id="flora-settings-back">'
+    +(de?'‹ Zurück':'‹ Back')+'</button>'
+    +'<h2 style="font-size:26px;margin:16px 0 4px">'+(de?'Einstellungen':'Settings')+'</h2>'
+    +'<p class="muted">'+(de?'Kartenstil, Konto und Tutorial.':'Card style, account and tutorial.')+'</p>'
+    +(de?'':'<div class="set-box"><h3>Card style</h3>'
+      +'<button type="button" class="set-btn" id="style-comic">Watercolor</button>'
+      +'<button type="button" class="set-btn" id="style-bot">Botanical</button>'
+      +'<p class="muted">Watercolor is standard. Botanical illustration is part of Premium and changes the typeface of the whole app.</p></div>'
+      +'<div class="set-box"><h3>Account</h3>'
+      +'<p class="muted">You can start in guest mode without an account. Basic, Premium and purchases run through Apple or Google. An optional Apple or Google sign-in only helps with backup and changing devices.</p></div>'
+      +'<div class="set-box"><h3>Language</h3>'
+      +'<a class="set-btn" href="index.html" style="display:inline-block;text-decoration:none;color:inherit">Deutsch</a></div>');
+   var screen=document.querySelector('.screen')||document.body;
+   screen.appendChild(s);
+   s.querySelector('#flora-settings-back').addEventListener('click',function(){
+    s.classList.remove('open');});
+   ['comic','bot'].forEach(function(k){
+    var b=s.querySelector('#style-'+k);
+    if(b)b.addEventListener('click',function(){
+     if(typeof window.setStyle==='function'){try{window.setStyle(k);}catch(e){document.body.dataset.style=k;}}
+     else document.body.dataset.style=k;
+     s.querySelectorAll('#style-comic,#style-bot').forEach(function(x){
+      x.classList.toggle('primary',x.id==='style-'+k);});
+    });});
+  }
+  /* vorhandene komplette Einstellungs-Box ins Overlay holen (EN: lag im Impressum) */
+  var box=document.getElementById('settings-complete');
+  if(box&&box.parentNode!==s)s.appendChild(box);
+  var consent=document.getElementById('consent-change');
+  if(consent&&consent.parentNode!==s)s.appendChild(consent);
+  return s;
+ }
+ window.openSettings=function(){ensureSettings().classList.add('open');};
+ window.closeSettings=function(){
+  var s=document.getElementById('settings');if(s)s.classList.remove('open');};
+ var head=null;
+ document.querySelectorAll('.apphead,.head').forEach(function(h){
+  if(!head&&h.querySelector('img')&&h.querySelector('.pts'))head=h;});
+ if(head){
+  head.classList.add('flora-head-fixed');
+  var gear=head.querySelector('.gear');
+  if(!gear){
+   gear=document.createElement('button');
+   gear.type='button';gear.className='gear';
+   gear.setAttribute('aria-label',de?'Einstellungen öffnen':'Open settings');
+   var pts=head.querySelector('.pts');
+   if(pts&&pts.nextSibling)head.insertBefore(gear,pts.nextSibling);
+   else head.appendChild(gear);
+  }
+  if(!gear.querySelector('svg'))gear.innerHTML=GEAR;
+  if(!gear.getAttribute('aria-label'))
+   gear.setAttribute('aria-label',de?'Einstellungen öffnen':'Open settings');
+  gear.addEventListener('click',function(){window.openSettings();});
+  var stats=document.getElementById('stats-top');
+  if(stats&&stats.parentNode!==head)head.appendChild(stats);
+  ensureSettings();
+ }
+})();
+</script>
 </body></html>

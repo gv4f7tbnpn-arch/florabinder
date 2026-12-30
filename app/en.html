@@ -4625,4 +4625,228 @@ html[lang="en"] .tabs button,html[lang="en"] .tabbar button{font-size:10px!impor
  }
 })();
 </script>
+<style id="flora-reparatur-css">
+/* --- Gleiche Schrift-Skalierung: Pillen exakt gleich gross --- */
+.style-switch{display:flex!important;gap:8px!important}
+.style-switch button,#style-comic,#style-bot,
+.flora-lang-toggle button,.flora-lang-pill button{
+ font-size:15px!important;line-height:1.2!important;font-weight:700!important;
+ min-height:44px!important;padding:10px 14px!important;flex:1 1 0!important;
+ text-align:center!important;box-sizing:border-box!important}
+.flora-lang-toggle{display:flex!important;gap:8px!important;width:100%!important;box-sizing:border-box}
+.flora-lang-box a{color:inherit!important;text-decoration:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+.flora-lang-pill button{min-height:36px!important;padding:7px 13px!important;flex:none!important}
+/* Sprach-Pille: App gar nicht (Sprache in Einstellungen oben), Warteliste oben fest ohne Inhalt zu verdecken */
+.flora-lang-pill{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important;
+ right:10px!important;z-index:60!important;display:flex!important;gap:4px!important;
+ background:rgba(255,253,246,.96)!important;border:2px solid #17301f!important;
+ border-radius:999px!important;padding:3px!important;box-shadow:0 2px 0 rgba(23,48,31,.2)}
+body:has(#settings) .flora-lang-pill{display:none!important}
+/* --- Einstellungen einheitliche Skala, minimal --- */
+#settings h2{font-size:26px!important;line-height:1.15!important}
+#settings h3{font-size:17px!important;line-height:1.25!important;margin:20px 0 8px!important}
+#settings p,#settings .muted,#settings li{font-size:15px!important;line-height:1.45!important}
+#settings .set-box{margin:0 0 14px!important;padding:14px!important;box-sizing:border-box}
+#settings .set-box h3{margin-top:0!important}
+#settings button,#settings .set-btn{font-size:15px!important;line-height:1.25!important}
+#settings .flora-lang-box{border:2px solid #17301f;border-radius:16px;background:#fffdf6}
+body[data-style="bot"] #settings .flora-lang-box{border-color:#8a6a2f;background:#fbf6ea}
+/* Recht nur als Dropdown, geschlossen */
+.flora-legal{border:2px solid rgba(23,48,31,.35);border-radius:14px;background:#fffdf6;
+ margin:0 0 10px!important;overflow:hidden}
+.flora-legal>summary{cursor:pointer;list-style:none;padding:14px 16px!important;
+ font-size:16px!important;font-weight:800!important;line-height:1.25!important;
+ display:flex;justify-content:space-between;align-items:center;gap:10px}
+.flora-legal>summary::-webkit-details-marker{display:none}
+.flora-legal>summary::after{content:"⌄";font-size:20px;line-height:1;flex:0 0 auto}
+.flora-legal[open]>summary::after{content:"⌃"}
+.flora-legal>.flora-legal-body{padding:0 16px 16px!important;max-height:52vh;overflow-y:auto}
+.flora-legal .source-box,.flora-legal .privacy-simple{margin:0!important;padding:0!important;
+ border:0!important;background:transparent!important;box-shadow:none!important}
+/* --- Herausforderungen: duenner Balken statt gruener Riesenflaeche --- */
+.quest{display:flex!important;align-items:flex-start!important;gap:12px!important;font-size:15px!important;line-height:1.35!important;padding:12px 14px!important;
+ box-sizing:border-box!important;overflow:hidden!important}
+.quest>span{flex:1 1 auto!important;min-width:0!important}
+.quest>b{flex:0 0 auto!important;white-space:nowrap!important}
+.quest .badge-progress,.badge-progress{display:block!important;height:9px!important;
+ min-height:9px!important;max-height:9px!important;border-radius:999px!important;
+ overflow:hidden!important;margin:8px 0 4px!important;width:100%!important}
+.badge-progress>i{display:block!important;height:100%!important;max-height:9px!important;
+ border-radius:999px!important}
+.quest small{display:block!important;margin-top:2px!important}
+/* --- Deko: keine Farb-Zwillinge sichtbar --- */
+[data-flora-dupe="1"]{display:none!important}
+.reserve-chip .shop2-art{filter:none!important}
+</style>
+<script id="flora-reparatur-js">
+(function(){
+ function init(){
+ var de=(document.documentElement.lang||'de').toLowerCase().indexOf('de')===0;
+ function txt(e){return (e&&e.innerText||'').trim();}
+ function byText(list,re){return list.filter(function(e){return re.test(txt(e));});}
+
+ /* 1) Schrift-Erklaerung raus (Ueberraschung), sichtbare Texte */
+ document.querySelectorAll('#bot-font-note,#bot-font-proposals,.bot-font-proposals,.bot-preview,.bot-bonus')
+  .forEach(function(e){e.remove();});
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  if(!n.parentElement||/SCRIPT|STYLE/.test(n.parentElement.tagName))return;
+  if(/Cormorant|Lora kursiv|Plex Mono|Botanik-Schrift 2A|Botanical font 2A/.test(n.nodeValue)){
+   n.nodeValue=de?'Premium: Bild und Schrift frei mischen.':'Premium: mix image and typeface freely.';
+  }
+ });
+
+ /* 2) Deko unique: je Bildklasse nur das erste Stueck, korrekt benannt + Preisstufe */
+ var DECO={
+  'art-decor-lantern':de?['Kristall-Spross-Laterne','700 Blätter']:['Crystal Sprout Lantern','700 Leaves'],
+  'art-decor-terrarium':de?['Terrarium-Laterne','1.500 Blätter']:['Terrarium Lantern','1,500 Leaves'],
+  'art-decor-arch':de?['Rosenbogen-Bank','1.500 Blätter']:['Rose Arch Bench','1,500 Leaves'],
+  'art-decor-fountain':de?['Brunnen','3.000 Blätter']:['Fountain','3,000 Leaves']};
+ var seen={};
+ document.querySelectorAll('.reserve-chip').forEach(function(chip){
+  var art=chip.querySelector('.shop2-art');if(!art)return;
+  var cls=[...art.classList].find(function(c){return DECO[c];});
+  if(!cls)return;
+  art.style.filter='none';
+  if(seen[cls]){chip.dataset.floraDupe='1';chip.setAttribute('aria-hidden','true');return;}
+  seen[cls]=1;
+  var b=chip.querySelector('b'),sm=chip.querySelector('small');
+  if(b)b.textContent=DECO[cls][0];
+  if(sm)sm.textContent=DECO[cls][1];
+ });
+
+ /* 3) Warteliste: Recht-Akkordeon geschlossen starten */
+ document.querySelectorAll('.acc,.accordion,details').forEach(function(a){
+  if(/Impressum|Nutzungsbedingungen|Legal notice|Terms of use/.test(txt(a))){
+   a.classList.remove('open');if(a.tagName==='DETAILS')a.removeAttribute('open');
+   var body=a.querySelector('.acc-body,.acc-content');
+   if(body&&a.classList.contains('acc'))body.style.display='none';
+  }
+ });
+
+ /* 4) Einstellungen neu ordnen */
+ var s=document.getElementById('settings');
+ if(!s)return;
+ var kids=[...s.children];
+ var back=kids.find(function(e){return e.classList.contains('back');});
+ var h2=kids.find(function(e){return e.tagName==='H2';});
+ var intro=kids.find(function(e){return e.tagName==='P'&&e.classList.contains('muted');});
+ if(intro)intro.textContent=de?'Sprache, Kartenstil, Ton und Rechtliches.':'Language, card style, sound and legal.';
+ var complete=document.getElementById('settings-complete');
+ /* Sprach-Box finden (in complete oder als set-box) */
+ var langBox=null;
+ if(complete)langBox=[...complete.children].find(function(e){
+   return /^(Sprache|Language)\b/.test(txt(e))&&/Deutsch/.test(txt(e));});
+ if(!langBox)langBox=kids.find(function(e){
+   return e.classList.contains('set-box')&&/^(Language|Sprache)\b/.test(txt(e));});
+ if(!langBox){
+  langBox=document.createElement('div');langBox.className='set-box';
+  langBox.innerHTML='<h3>'+(de?'Sprache':'Language')+'</h3>'
+   +'<div class="flora-lang-toggle"><a class="set-btn" href="index.html">Deutsch</a>'
+   +'<a class="set-btn" href="en.html">English</a></div>';
+ }
+ langBox.classList.add('flora-lang-box');
+ /* Doppelte Sprach-Box in complete entfernen */
+ if(complete)[...complete.children].forEach(function(e){
+  if(e!==langBox&&/^(Sprache|Language)\b/.test(txt(e))&&/Deutsch/.test(txt(e)))e.remove();});
+ /* Kartenstil-Block */
+ var styleH3=kids.find(function(e){return e.tagName==='H3'&&/Kartenstil/.test(txt(e));});
+ var styleSwitch=s.querySelector('.style-switch');
+ var styleBox=kids.find(function(e){return e.classList.contains('set-box')&&/Card style/.test(txt(e));});
+ if(styleBox){var m=styleBox.querySelector('.muted');
+  if(m)m.textContent='Watercolor is standard. Botanical illustration is part of Premium.';}
+ var mix=document.getElementById('flora-mix-panel');
+ if(mix){[...mix.querySelectorAll('p')].forEach(function(p){
+   if(/Cormorant|Lora|Plex|Schrift 2A|font 2A/.test(txt(p)))p.remove();});}
+ /* Konto/Tutorial kurz (DE flach, EN set-box) */
+ var accountH3=kids.find(function(e){return e.tagName==='H3'&&/^Konto/.test(txt(e));});
+ var accountP=accountH3?accountH3.nextElementSibling:null;
+ var tutH3=kids.find(function(e){return e.tagName==='H3'&&/^Tutorial/.test(txt(e));});
+ var tutP=tutH3?tutH3.nextElementSibling:null;
+ var tutBtn=tutP?tutP.nextElementSibling:null;
+ var accountBox=kids.find(function(e){return e.classList.contains('set-box')&&/^Account/.test(txt(e));});
+ /* complete-Boxen ordnen: Ton, Barrierefreiheit, Datenschutz, Fehlerbericht, Support */
+ if(complete){
+  var order=[/^(Ton|Sound)\b/,/^(Barrierefreiheit|Accessibility)\b/,
+             /^(Datenschutz|Privacy)\b/,/^(Fehlerbericht|Error report)\b/,/^Support\b/];
+  var boxes=[...complete.children];
+  order.forEach(function(re){
+   var b=boxes.find(function(e){return re.test(txt(e));});
+   if(b)complete.appendChild(b);});
+  boxes.forEach(function(e){if(e.parentNode===complete&&!/^(Ton|Sound|Barrierefreiheit|Accessibility|Datenschutz|Privacy|Fehlerbericht|Error report|Support)\b/.test(txt(e)))complete.appendChild(e);});
+ }
+ /* Rechtstexte als geschlossene Dropdowns */
+ function legalWrap(title,nodes){
+  var d=document.createElement('details');d.className='flora-legal';
+  var sum=document.createElement('summary');sum.textContent=title;d.appendChild(sum);
+  var body=document.createElement('div');body.className='flora-legal-body';
+  nodes.forEach(function(n){if(n)body.appendChild(n);});
+  d.appendChild(body);return d;
+ }
+ var legal=[];
+ var datenH3=kids.find(function(e){return e.tagName==='H3'&&/Daten & Lizenzen|Data & licences|Data & licenses/.test(txt(e));});
+ if(datenH3)legal.push(legalWrap(de?'Daten & Lizenzen':'Data & licences',[datenH3.nextElementSibling]));
+ var privSimple=s.querySelector('.privacy-simple');
+ if(privSimple)legal.push(legalWrap(de?'Datenschutz einfach erklärt':'Privacy in plain words',[privSimple]));
+ var impH3=kids.find(function(e){return e.tagName==='H3'&&/Impressum/.test(txt(e));});
+ if(impH3)legal.push(legalWrap(de?'Impressum & Datenschutz':'Legal notice & privacy',[impH3.nextElementSibling]));
+ var termsH3=kids.find(function(e){return e.tagName==='H3'&&/Nutzungsbedingungen|Terms of use/.test(txt(e));});
+ if(termsH3)legal.push(legalWrap(de?'Nutzungsbedingungen':'Terms of use',[termsH3.nextElementSibling]));
+ [datenH3,impH3,termsH3].forEach(function(e){if(e)e.remove();});
+ /* Uebrige lange Erklaer-Absaetze in Einstellungen entfernen (Dubletten) */
+ kids.forEach(function(e){
+  if(e.tagName==='P'&&e!==intro&&e!==accountP&&e!==tutP&&
+     /Aquarell ist Standard|Karte und die geprüften|botanische Illustration gehört/.test(txt(e)))e.remove();});
+ var consent=document.getElementById('consent-change');
+ var legalHead=document.createElement('h3');
+ legalHead.textContent=de?'Rechtliches':'Legal';
+ /* Ziel-Reihenfolge: Sprache oben, Gebraucht, Recht unten */
+ [back,h2,intro,langBox,styleH3,styleSwitch,styleBox,mix,
+  accountH3,accountP,accountBox,tutH3,tutP,tutBtn,complete,consent]
+  .forEach(function(e){if(e)s.appendChild(e);});
+ if(legal.length){s.appendChild(legalHead);legal.forEach(function(d){s.appendChild(d);});}
+
+ /* Aufraeumen: doppelte Sprach-Boxen/-Buttons, offene/doppelte Rechtstexte.
+    Spaetere Skripte fuegen Sprach-Umschalter erst nach uns ein -> zweiter Lauf. */
+ function cleanup(){
+  var st=document.getElementById('settings');if(!st)return;
+  var lb=st.querySelector('.flora-lang-box');
+  [...st.children].forEach(function(e){
+   if(e!==lb&&e.classList.contains('set-box')&&/^(Sprache|Language)\b/.test(txt(e)))e.remove();});
+  if(lb){var seenBtn={};
+   lb.querySelectorAll('button,a').forEach(function(b){
+    var t=txt(b);if(seenBtn[t])b.remove();else{seenBtn[t]=1;b.dataset.floraLang='1';}});
+   lb.querySelectorAll('.flora-lang-toggle').forEach(function(g,i){
+    if(i>0)g.remove();});}
+  var legals=[...st.querySelectorAll('.flora-legal')];
+  [...st.children].forEach(function(e){
+   if(e.classList.contains('source-box')||e.classList.contains('privacy-simple')){
+    var already=legals.some(function(d){return d.innerText.indexOf(txt(e).slice(0,80))>-1;});
+    if(already)e.remove();
+    else{var d=legalWrap(txt(e).slice(0,42),[e]);st.appendChild(d);legals.push(d);}}});
+  st.querySelectorAll('.flora-legal>summary').forEach(function(sm){if(/^Nutzungsbedingunge/.test(sm.innerText))sm.textContent='Nutzungsbedingungen';});
+  var bySum={};
+  [...st.querySelectorAll('.flora-legal')].forEach(function(d){
+   var key=(d.querySelector('summary')?.innerText||'').slice(0,18);
+   if(bySum[key]){
+    var keep=bySum[key].innerText.length>=d.innerText.length?bySum[key]:d;
+    var drop=keep===d?bySum[key]:d;drop.remove();bySum[key]=keep;
+    keep.querySelector('summary').textContent=/^Nutzungsbedingungen/.test(key)?'Nutzungsbedingungen':key;
+   }else bySum[key]=d;});
+ if(lb&&!lb.querySelector('button,a')){
+   lb.innerHTML='<h3>'+(de?'Sprache':'Language')+'</h3><div class="flora-lang-toggle">'
+    +'<a class="set-btn" href="index.html">Deutsch</a><a class="set-btn" href="en.html">English</a></div>';}
+ }
+ cleanup();setTimeout(cleanup,900);setTimeout(cleanup,2200);
+ var _ct=null;
+ new MutationObserver(function(){clearTimeout(_ct);_ct=setTimeout(cleanup,350);})
+  .observe(s,{childList:true,subtree:true});
+ document.addEventListener('click',function(){setTimeout(cleanup,120);setTimeout(cleanup,600);},true);
+ s.dataset.floraReparatur='1';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+ else init();
+})();
+</script>
 </body></html>

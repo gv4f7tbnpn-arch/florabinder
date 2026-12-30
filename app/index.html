@@ -650,6 +650,37 @@ h1::before,h1::after,h2::before,h2::after,h3::before,h3::after{max-width:100%}
 .filter-toggle{cursor:pointer}
 html,body{overflow-x:clip!important;max-width:100%}
 </style>
+
+
+
+<style id="flora-garden-world-css">
+.garden-scene{background:radial-gradient(circle at 82% 8%,rgba(255,238,160,.95) 0 34px,rgba(255,238,160,0) 72px),linear-gradient(#dff5e7 0 30%,#cdeec4 30% 62%,#a9d99a 62% 100%)!important;padding:14px 12px 16px!important}
+.garden-world{position:relative;margin-top:10px}
+.garden-path{position:absolute;left:47%;top:34%;width:13%;height:64%;transform:translateX(-50%) perspective(180px) rotateX(42deg);background:linear-gradient(rgba(238,220,178,.95),rgba(222,196,143,.95));border-radius:50% 50% 18px 18px;opacity:.9;pointer-events:none}
+.garden-row{position:relative;display:grid;gap:10px;align-items:end;margin:10px 0}
+.garden-row.houses-back{grid-template-columns:repeat(3,1fr)}
+.garden-row.houses-front{grid-template-columns:1fr 1.15fr 1fr;margin-top:-4px}
+.garden-row.beds{grid-template-columns:1fr 1fr}
+.garden-row.decor-row{grid-template-columns:repeat(3,1fr);margin-top:2px}
+.garden-object{position:relative;margin:0;min-width:0;text-align:center;filter:drop-shadow(0 7px 5px rgba(29,59,38,.18))}
+.garden-object .gs-art{height:112px;border-radius:16px;background-size:cover;background-position:center;border:2px solid rgba(255,255,255,.75)}
+.garden-row.houses-front .gs-art{height:126px}
+.garden-row.beds .gs-art{height:104px}
+.garden-row.decor-row .gs-art{height:76px}
+.garden-object figcaption{margin:5px auto 0;max-width:100%;padding:3px 7px;border-radius:999px;background:rgba(255,255,246,.92);font-size:.72rem;line-height:1.15;font-weight:800;color:#17301f}
+.garden-object.drop-ready{outline:3px dashed #43a047;outline-offset:3px;border-radius:18px}
+.garden-object.drop-over{transform:scale(1.035)}
+.plant-pop{position:absolute;left:50%;bottom:34px;z-index:5;transform:translate(-50%,18px) scale(.2);opacity:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:1px}
+.plant-pop .pop-glyph{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(255,255,246,.96);border:3px solid #43a047;font-size:34px;box-shadow:0 10px 18px rgba(23,48,31,.28)}
+.plant-pop .pop-name{padding:2px 8px;border-radius:999px;background:#17301f;color:#fff;font-size:.72rem;font-weight:800;white-space:nowrap}
+.plant-pop.show{animation:floraPlantPop 1.15s cubic-bezier(.2,1.7,.35,1) forwards}
+@keyframes floraPlantPop{0%{opacity:0;transform:translate(-50%,26px) scale(.15) rotate(-8deg)}45%{opacity:1;transform:translate(-50%,-22px) scale(1.18) rotate(4deg)}70%{opacity:1;transform:translate(-50%,-8px) scale(.96)}100%{opacity:1;transform:translate(-50%,-14px) scale(1)}}
+.book-bed{position:relative}
+.book-bed .plant-pop{bottom:58px}
+.garden-hint{position:relative;margin:10px 0 0;padding:9px 11px;border-radius:14px;background:rgba(255,255,246,.9);font-weight:700;text-align:center}
+@media(max-width:430px){.garden-object .gs-art{height:92px}.garden-row.houses-front .gs-art{height:104px}.garden-row.beds .gs-art{height:88px}.garden-row.decor-row .gs-art{height:62px}.garden-object figcaption{font-size:.64rem;padding:3px 4px}}
+@media(prefers-reduced-motion:reduce){.plant-pop.show{animation:none;opacity:1;transform:translate(-50%,-14px) scale(1)}}
+</style>
 </head>
 <body data-style="comic"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="leaf-icon" viewBox="0 0 64 64"><path d="M53 7C35 9 17 21 12.5 40c-1.4 6-.4 11 2 14C13 39 25 23 43 14.5 29 27 19 41 16.5 54.5c2.4.8 6.4.4 11-1.5C46 46 55 29 53 7Z" fill="#2e7d32" stroke="#14532d" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 53C24 38 35 25 48 14M24 42c5 0 9-1 13-4M20 48c4 1 8 1 12-1M31 32c4 0 8-1 11-4" fill="none" stroke="#d9f99d" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
 
@@ -858,22 +889,15 @@ html,body{overflow-x:clip!important;max-width:100%}
       <!-- GARTEN -->
       <section class="view active" id="view-garten">
         <h2>Mein Garten</h2>
-        <p class="muted">Deine Beete sind Sammelalben. Tippe eine Karte an oder ordne sie, wie du magst.</p><div class="garden-scene" id="garden-scene" aria-label="Garten-Szene mit Gewächshaus, Beeten und Deko">
-<div class="gs-title">🌿 Deine Garten-Szene</div>
-<p class="muted">Beete platzierst du hier als Sammelalben. Das Gewächshaus hat seinen eigenen Ort für Orchideen und Seltenheiten. Deko steht sichtbar im Garten, nicht nur im Shop.</p>
-<div class="gs-zone"><b>🏡 Gewächshaus-Bereich · nur für Orchideen &amp; Seltenheiten</b><div class="gs-art art-gh-victorian" id="gs-greenhouse" role="img" aria-label="Platziertes Gewächshaus"></div></div>
-<div class="gs-zone"><b>🌻 Deine Beete · Karten hier anordnen</b><div class="gs-row"><div class="gs-art art-bed-wood" id="gs-bed" role="img" aria-label="Platziertes Beet"></div><div class="gs-art art-bed-picket" role="img" aria-label="Zweites Beet"></div></div></div>
-<div class="gs-zone"><b>✨ Sichtbare Deko im Garten</b><div class="gs-decor"><div class="gs-art art-decor-arch" id="gs-decor" role="img" aria-label="Platzierte Deko"></div><div class="gs-art art-decor-fountain" role="img" aria-label="Blütenbrunnen im Garten"></div></div></div>
-<div class="gs-controls">
-<label>Gewächshaus platzieren<select id="gs-gh-select" onchange="placeGarden('greenhouse',this)"><option value="art-gh-victorian">Viktorianisches Orchideenhaus</option><option value="art-gh-tropical">Tropen-Glashaus</option><option value="art-gh-alpine">Alpen-Holzhaus</option><option value="art-gh-dome">Farn-Glaskuppel</option><option value="art-gh-mint">Minz-Rosenhaus</option></select></label>
-<label>Beet platzieren<select id="gs-bed-select" onchange="placeGarden('bed',this)"><option value="art-bed-wood">Holz-Hochbeet</option><option value="art-bed-stone">Stein-Kräuterbeet</option><option value="art-bed-picket">Tulpen-Zaunbeet</option><option value="art-bed-terracotta">Terrakotta-Stufenbeet</option></select></label>
-<label>Deko sichtbar stellen<select id="gs-decor-select" onchange="placeGarden('decor',this)"><option value="art-decor-arch">Rosenbogen-Bank</option><option value="art-decor-fountain">Blütenbrunnen</option><option value="art-decor-terrarium">Terrarium-Laterne</option><option value="art-decor-lantern">Kristall-Spross-Laterne</option></select></label>
-</div><div class="gs-status" id="gs-status">Im Garten platziert: Viktorianisches Orchideenhaus · Holz-Hochbeet · Rosenbogen-Bank</div></div><section class="bookly" id="bookly-de"><h3>📚 Deine Beete wie ein Regal</h3><p class="muted">Ziehe Karten in ein Beet, tippe eine Karte und dann ein Beet an, oder sortiere alles nach Familie. Mehrere Beete stehen sichtbar und organisiert nebeneinander – wie Bücher im Regal.</p><div class="book-controls"><button type="button" class="btn book-sort">Nach Familie sortieren</button><button type="button" class="btn ghost book-add">+ Neues Beet</button></div><p class="book-status" role="status"></p><div class="book-beds"><div class="book-bed" data-bed="sonnen"><div class="book-bed-head"><b>🌻 Sonnenbeet</b><span class="book-count"></span></div><small class="muted">Korbblütler</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Sonnenblume" style="--card:#f6c945;--tilt:-1.6deg" aria-label="Sonnenblume · Korbblütler"><span class="book-glyph">🌻</span><b>Sonnenblume</b><small>Korbblütler</small></button><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Gänseblümchen" style="--card:#fdf3d8;--tilt:0.0deg" aria-label="Gänseblümchen · Korbblütler"><span class="book-glyph">🌼</span><b>Gänseblümchen</b><small>Korbblütler</small></button><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Löwenzahn" style="--card:#ffe066;--tilt:1.6deg" aria-label="Löwenzahn · Korbblütler"><span class="book-glyph">🌼</span><b>Löwenzahn</b><small>Korbblütler</small></button></div><div class="book-plank"></div></div><div class="gs-art art-bed-wood book-bed-art" role="img" aria-label="🌻 Sonnenbeet"></div></div><div class="book-bed" data-bed="orchideen"><div class="book-bed-head"><b>🏡 Orchideenbeet</b><span class="book-count"></span></div><small class="muted">Orchideengewächse · Gewächshaus</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Orchideengewächse" data-name="Orchidee" style="--card:#e7a6d7;--tilt:-1.6deg" aria-label="Orchidee · Orchideengewächse"><span class="book-glyph">🌸</span><b>Orchidee</b><small>Orchideengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Orchideengewächse" data-name="Vanille" style="--card:#d9c7a7;--tilt:0.0deg" aria-label="Vanille · Orchideengewächse"><span class="book-glyph">🌿</span><b>Vanille</b><small>Orchideengewächse</small></button></div><div class="book-plank"></div></div><div class="gs-art art-gh-victorian book-bed-art" role="img" aria-label="🏡 Orchideenbeet"></div></div><div class="book-bed" data-bed="alpen"><div class="book-bed-head"><b>🏔 Alpenbeet</b><span class="book-count"></span></div><small class="muted">Gebirgspflanzen</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Edelweiß" style="--card:#eef2e4;--tilt:1.6deg" aria-label="Edelweiß · Korbblütler"><span class="book-glyph">✿</span><b>Edelweiß</b><small>Korbblütler</small></button><button type="button" class="book-card" draggable="true" data-family="Enziangewächse" data-name="Enzian" style="--card:#7aa7e8;--tilt:-1.6deg" aria-label="Enzian · Enziangewächse"><span class="book-glyph">💙</span><b>Enzian</b><small>Enziangewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Heidekrautgewächse" data-name="Alpenrose" style="--card:#e88bb0;--tilt:0.0deg" aria-label="Alpenrose · Heidekrautgewächse"><span class="book-glyph">🌺</span><b>Alpenrose</b><small>Heidekrautgewächse</small></button></div><div class="book-plank"></div></div><div class="gs-art art-bed-stone book-bed-art" role="img" aria-label="🏔 Alpenbeet"></div></div><div class="book-bed" data-bed="blueten"><div class="book-bed-head"><b>🌸 Blütenbeet</b><span class="book-count"></span></div><small class="muted">Rosengewächse & mehr</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Rosengewächse" data-name="Rose" style="--card:#e86a7a;--tilt:1.6deg" aria-label="Rose · Rosengewächse"><span class="book-glyph">🌹</span><b>Rose</b><small>Rosengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Rosengewächse" data-name="Apfelblüte" style="--card:#f7d7e0;--tilt:-1.6deg" aria-label="Apfelblüte · Rosengewächse"><span class="book-glyph">🌸</span><b>Apfelblüte</b><small>Rosengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Liliengewächse" data-name="Tulpe" style="--card:#f2a65a;--tilt:0.0deg" aria-label="Tulpe · Liliengewächse"><span class="book-glyph">🌷</span><b>Tulpe</b><small>Liliengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Lippenblütler" data-name="Lavendel" style="--card:#b39ddb;--tilt:1.6deg" aria-label="Lavendel · Lippenblütler"><span class="book-glyph">💜</span><b>Lavendel</b><small>Lippenblütler</small></button></div><div class="book-plank"></div></div><div class="gs-art art-bed-picket book-bed-art" role="img" aria-label="🌸 Blütenbeet"></div></div></div></section>
-<script>
-function placeGarden(kind,sel){var id=kind==='greenhouse'?'gs-greenhouse':kind==='bed'?'gs-bed':'gs-decor';var el=document.getElementById(id);if(!el)return;el.className='gs-art '+sel.value;try{localStorage.setItem('flora-garden-'+kind,sel.value)}catch(e){}var g=document.getElementById('gs-gh-select'),b=document.getElementById('gs-bed-select'),d=document.getElementById('gs-decor-select');document.getElementById('gs-status').textContent='Im Garten platziert: '+g.options[g.selectedIndex].text+' · '+b.options[b.selectedIndex].text+' · '+d.options[d.selectedIndex].text;}
-(function(){['greenhouse','bed','decor'].forEach(function(k){try{var v=localStorage.getItem('flora-garden-'+k);var sel=document.getElementById(k==='greenhouse'?'gs-gh-select':k==='bed'?'gs-bed-select':'gs-decor-select');if(v&&sel){sel.value=v;placeGarden(k,sel)}}catch(e){}})})();
-</script>
-        <h3>Sonnenbeet · 12 Karten</h3>
+        <p class="muted">Deine Beete sind Sammelalben. Tippe eine Karte an oder ordne sie, wie du magst.</p><div class="garden-scene" id="garden-scene" aria-label="Dein Garten mit allen Gewächshäusern, Beeten und Deko nebeneinander">
+<div class="gs-title">🌿 Dein Garten</div><p class="muted">Alle deine Häuser, Beete und Deko stehen hier nebeneinander in deinem Garten. Ziehe eine Karte in ein Beet oder Gewächshaus – die Pflanze ploppt darin heraus.</p>
+<div class="garden-world"><div class="garden-path" aria-hidden="true"></div>
+<div class="garden-row houses-back"><figure class="garden-object" data-drop-bed="orchideen"><div class="gs-art art-gh-victorian" role="img" aria-label="Viktorianisches Orchideenhaus"></div><figcaption>Viktorianisches Orchideenhaus</figcaption></figure><figure class="garden-object" data-drop-bed="orchideen"><div class="gs-art art-gh-tropical" role="img" aria-label="Tropen-Glashaus"></div><figcaption>Tropen-Glashaus</figcaption></figure><figure class="garden-object" data-drop-bed="orchideen"><div class="gs-art art-gh-alpine" role="img" aria-label="Alpen-Holzhaus"></div><figcaption>Alpen-Holzhaus</figcaption></figure></div>
+<div class="garden-row houses-front"><figure class="garden-object" data-drop-bed="orchideen"><div class="gs-art art-gh-dome" role="img" aria-label="Farn-Glaskuppel"></div><figcaption>Farn-Glaskuppel</figcaption></figure><figure class="garden-object"><div class="gs-art art-decor-fountain" role="img" aria-label="Blütenbrunnen"></div><figcaption>Blütenbrunnen</figcaption></figure><figure class="garden-object" data-drop-bed="orchideen"><div class="gs-art art-gh-mint" role="img" aria-label="Minz-Rosenhaus"></div><figcaption>Minz-Rosenhaus</figcaption></figure></div>
+<div class="garden-row beds"><figure class="garden-object" data-drop-bed="sonnen"><div class="gs-art art-bed-wood" role="img" aria-label="Holz-Hochbeet"></div><figcaption>Holz-Hochbeet</figcaption></figure><figure class="garden-object" data-drop-bed="alpen"><div class="gs-art art-bed-stone" role="img" aria-label="Stein-Kräuterbeet"></div><figcaption>Stein-Kräuterbeet</figcaption></figure><figure class="garden-object" data-drop-bed="blueten"><div class="gs-art art-bed-picket" role="img" aria-label="Tulpen-Zaunbeet"></div><figcaption>Tulpen-Zaunbeet</figcaption></figure><figure class="garden-object" data-drop-bed="sonnen"><div class="gs-art art-bed-terracotta" role="img" aria-label="Terrakotta-Stufenbeet"></div><figcaption>Terrakotta-Stufenbeet</figcaption></figure></div>
+<div class="garden-row decor-row"><figure class="garden-object"><div class="gs-art art-decor-arch" role="img" aria-label="Rosenbogen-Bank"></div><figcaption>Rosenbogen-Bank</figcaption></figure><figure class="garden-object"><div class="gs-art art-decor-terrarium" role="img" aria-label="Terrarium-Laterne"></div><figcaption>Terrarium-Laterne</figcaption></figure><figure class="garden-object"><div class="gs-art art-decor-lantern" role="img" aria-label="Kristall-Spross-Laterne"></div><figcaption>Kristall-Spross-Laterne</figcaption></figure></div>
+</div><p class="garden-hint">🌱 Karte antippen oder ziehen, dann in ein Beet oder Gewächshaus legen.</p></div><section class="bookly" id="bookly-de"><h3>📚 Deine Beete wie ein Regal</h3><p class="muted">Ziehe Karten in ein Beet, tippe eine Karte und dann ein Beet an, oder sortiere alles nach Familie. Mehrere Beete stehen sichtbar und organisiert nebeneinander – wie Bücher im Regal.</p><div class="book-controls"><button type="button" class="btn book-sort">Nach Familie sortieren</button><button type="button" class="btn ghost book-add">+ Neues Beet</button></div><p class="book-status" role="status"></p><div class="book-beds"><div class="book-bed" data-bed="sonnen"><div class="book-bed-head"><b>🌻 Sonnenbeet</b><span class="book-count"></span></div><small class="muted">Korbblütler</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Sonnenblume" style="--card:#f6c945;--tilt:-1.6deg" aria-label="Sonnenblume · Korbblütler"><span class="book-glyph">🌻</span><b>Sonnenblume</b><small>Korbblütler</small></button><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Gänseblümchen" style="--card:#fdf3d8;--tilt:0.0deg" aria-label="Gänseblümchen · Korbblütler"><span class="book-glyph">🌼</span><b>Gänseblümchen</b><small>Korbblütler</small></button><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Löwenzahn" style="--card:#ffe066;--tilt:1.6deg" aria-label="Löwenzahn · Korbblütler"><span class="book-glyph">🌼</span><b>Löwenzahn</b><small>Korbblütler</small></button></div><div class="book-plank"></div></div><div class="gs-art art-bed-wood book-bed-art" role="img" aria-label="🌻 Sonnenbeet"></div></div><div class="book-bed" data-bed="orchideen"><div class="book-bed-head"><b>🏡 Orchideenbeet</b><span class="book-count"></span></div><small class="muted">Orchideengewächse · Gewächshaus</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Orchideengewächse" data-name="Orchidee" style="--card:#e7a6d7;--tilt:-1.6deg" aria-label="Orchidee · Orchideengewächse"><span class="book-glyph">🌸</span><b>Orchidee</b><small>Orchideengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Orchideengewächse" data-name="Vanille" style="--card:#d9c7a7;--tilt:0.0deg" aria-label="Vanille · Orchideengewächse"><span class="book-glyph">🌿</span><b>Vanille</b><small>Orchideengewächse</small></button></div><div class="book-plank"></div></div><div class="gs-art art-gh-victorian book-bed-art" role="img" aria-label="🏡 Orchideenbeet"></div></div><div class="book-bed" data-bed="alpen"><div class="book-bed-head"><b>🏔 Alpenbeet</b><span class="book-count"></span></div><small class="muted">Gebirgspflanzen</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Korbblütler" data-name="Edelweiß" style="--card:#eef2e4;--tilt:1.6deg" aria-label="Edelweiß · Korbblütler"><span class="book-glyph">✿</span><b>Edelweiß</b><small>Korbblütler</small></button><button type="button" class="book-card" draggable="true" data-family="Enziangewächse" data-name="Enzian" style="--card:#7aa7e8;--tilt:-1.6deg" aria-label="Enzian · Enziangewächse"><span class="book-glyph">💙</span><b>Enzian</b><small>Enziangewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Heidekrautgewächse" data-name="Alpenrose" style="--card:#e88bb0;--tilt:0.0deg" aria-label="Alpenrose · Heidekrautgewächse"><span class="book-glyph">🌺</span><b>Alpenrose</b><small>Heidekrautgewächse</small></button></div><div class="book-plank"></div></div><div class="gs-art art-bed-stone book-bed-art" role="img" aria-label="🏔 Alpenbeet"></div></div><div class="book-bed" data-bed="blueten"><div class="book-bed-head"><b>🌸 Blütenbeet</b><span class="book-count"></span></div><small class="muted">Rosengewächse & mehr</small><div class="book-shelf"><div class="book-cards"><button type="button" class="book-card" draggable="true" data-family="Rosengewächse" data-name="Rose" style="--card:#e86a7a;--tilt:1.6deg" aria-label="Rose · Rosengewächse"><span class="book-glyph">🌹</span><b>Rose</b><small>Rosengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Rosengewächse" data-name="Apfelblüte" style="--card:#f7d7e0;--tilt:-1.6deg" aria-label="Apfelblüte · Rosengewächse"><span class="book-glyph">🌸</span><b>Apfelblüte</b><small>Rosengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Liliengewächse" data-name="Tulpe" style="--card:#f2a65a;--tilt:0.0deg" aria-label="Tulpe · Liliengewächse"><span class="book-glyph">🌷</span><b>Tulpe</b><small>Liliengewächse</small></button><button type="button" class="book-card" draggable="true" data-family="Lippenblütler" data-name="Lavendel" style="--card:#b39ddb;--tilt:1.6deg" aria-label="Lavendel · Lippenblütler"><span class="book-glyph">💜</span><b>Lavendel</b><small>Lippenblütler</small></button></div><div class="book-plank"></div></div><div class="gs-art art-bed-picket book-bed-art" role="img" aria-label="🌸 Blütenbeet"></div></div></div></section>
+<h3>Sonnenbeet · 12 Karten</h3>
         <div class="grid" id="garden-grid"></div>
         <div class="beet">🔓 Nächstes Beet: Blütenbeet ab 20 Karten<br>🌸 Noch 8 Karten fehlen</div>
       </section>
@@ -1537,6 +1561,64 @@ document.querySelectorAll('.bookly').forEach(function(root){
    div.scrollIntoView({behavior:'smooth',block:'nearest'});});
  restore(); counts();
 });
+})();
+</script>
+
+
+
+<script id="flora-plant-pop-js">
+(function(){
+ var dragged=null, selected=null;
+ var de=document.documentElement.lang&&document.documentElement.lang.toLowerCase().indexOf('de')===0;
+ function glyph(card){var g=card.querySelector('.book-glyph');return g?g.textContent.trim():'🌿';}
+ function pop(host,card){
+   if(!host||!card)return;
+   var old=host.querySelector(':scope > .plant-pop'); if(old)old.remove();
+   var p=document.createElement('div');p.className='plant-pop';p.setAttribute('aria-live','polite');
+   p.innerHTML='<span class="pop-glyph"></span><span class="pop-name"></span>';
+   p.querySelector('.pop-glyph').textContent=glyph(card);
+   p.querySelector('.pop-name').textContent=card.dataset.name||'';
+   host.appendChild(p);
+   requestAnimationFrame(function(){p.classList.add('show');});
+ }
+ function counts(){
+   document.querySelectorAll('.book-bed').forEach(function(bed){
+     var n=bed.querySelectorAll('.book-card').length, c=bed.querySelector('.book-count');
+     if(c)c.textContent=n+(de?' Karten':' cards');
+   });
+ }
+ function moveTo(card,bedId,host){
+   if(!card||!bedId)return;
+   var bed=document.querySelector('.book-bed[data-bed="'+bedId+'"]');
+   var shelf=bed&&bed.querySelector('.book-cards');
+   if(shelf&&card.parentNode!==shelf)shelf.appendChild(card);
+   card.classList.remove('book-selected'); selected=null;
+   document.querySelectorAll('.garden-object').forEach(function(o){o.classList.remove('drop-ready','drop-over');});
+   counts(); pop(host||bed,card); if(bed&&host!==bed)pop(bed,card);
+   var st=document.querySelector('.book-status');
+   if(st)st.textContent=de?(card.dataset.name+' ploppt im Beet heraus! 🌿'):(card.dataset.name+' pops out in the bed! 🌿');
+ }
+ document.addEventListener('dragstart',function(e){
+   var card=e.target.closest&&e.target.closest('.book-card'); if(card)dragged=card;
+ },true);
+ document.addEventListener('click',function(e){
+   var card=e.target.closest&&e.target.closest('.book-card');
+   if(card){selected=card;document.querySelectorAll('.garden-object[data-drop-bed]').forEach(function(o){o.classList.add('drop-ready');});return;}
+   var obj=e.target.closest&&e.target.closest('.garden-object[data-drop-bed]');
+   if(obj&&selected){moveTo(selected,obj.dataset.dropBed,obj);}
+ },true);
+ document.querySelectorAll('.garden-object[data-drop-bed]').forEach(function(obj){
+   obj.addEventListener('dragover',function(e){e.preventDefault();obj.classList.add('drop-over');});
+   obj.addEventListener('dragleave',function(){obj.classList.remove('drop-over');});
+   obj.addEventListener('drop',function(e){e.preventDefault();obj.classList.remove('drop-over');if(dragged)moveTo(dragged,obj.dataset.dropBed,obj);dragged=null;});
+ });
+ document.querySelectorAll('.book-bed').forEach(function(bed){
+   bed.addEventListener('drop',function(){if(dragged)setTimeout(function(){pop(bed,dragged);counts();},30);});
+   bed.addEventListener('click',function(e){
+     if(selected&&!e.target.closest('.book-card'))setTimeout(function(){pop(bed,selected);counts();},30);
+   });
+ });
+ counts();
 })();
 </script>
 </body>

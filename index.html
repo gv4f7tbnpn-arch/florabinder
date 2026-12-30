@@ -754,6 +754,20 @@ html,body{overflow-x:clip!important;max-width:100%}
 @media(max-width:430px){.garden-object .gs-art{height:92px}.garden-row.houses-front .gs-art{height:104px}.garden-row.beds .gs-art{height:88px}.garden-row.decor-row .gs-art{height:62px}.garden-object figcaption{font-size:.64rem;padding:3px 4px}}
 @media(prefers-reduced-motion:reduce){.plant-pop.show{animation:none;opacity:1;transform:translate(-50%,-14px) scale(1)}}
 </style>
+
+<style id="flora-loc-split-css">
+.loc-box{border:2px solid rgba(29,59,38,.35);border-radius:16px;padding:10px 12px;margin:10px 0;background:rgba(255,255,255,.55)}
+.loc-find{border-color:#2e7d32;background:rgba(232,247,232,.75)}
+.loc-origin{border-color:#c77800;background:rgba(255,246,230,.75)}
+.loc-box h3{margin:2px 0 6px}
+.worldmap.findmap .origin-dot{fill:#1b8a3c;stroke:#fff;stroke-width:2}
+.worldmap.findmap .origin-pulse{fill:rgba(27,138,60,.25);stroke:#1b8a3c}
+.worldmap.findmap .origin-label{fill:#14532d;font-weight:800}
+.loc-manual-row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+.loc-manual-row input{flex:1 1 150px;min-width:0;padding:10px 12px;border-radius:12px;border:2px solid #1d3b26;font:inherit;background:#fff}
+.loc-manual-row button{padding:10px 14px;border-radius:12px;border:2px solid #1d3b26;background:#8ee63f;font:inherit;font-weight:800;cursor:pointer}
+.loc-note{background:#fff;border-radius:10px;padding:8px 10px;font-weight:700}
+</style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="leaf-icon" viewBox="0 0 64 64"><path d="M53 7C35 9 17 21 12.5 40c-1.4 6-.4 11 2 14C13 39 25 23 43 14.5 29 27 19 41 16.5 54.5c2.4.8 6.4.4 11-1.5C46 46 55 29 53 7Z" fill="#2e7d32" stroke="#14532d" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 53C24 38 35 25 48 14M24 42c5 0 9-1 13-4M20 48c4 1 8 1 12-1M31 32c4 0 8-1 11-4" fill="none" stroke="#d9f99d" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
 
@@ -1627,37 +1641,71 @@ function currentSpecies(){
  var t=(document.getElementById('detail-card')||{}).innerText||'';
  return species.find(function(sp){return sp.keys.some(function(k){return t.indexOf(k)>=0})})||species[0];
 }
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var GAZ={'wien':[48.2,16.4],'vienna':[48.2,16.4],'graz':[47.1,15.4],'linz':[48.3,14.3],'salzburg':[47.8,13.0],'innsbruck':[47.3,11.4],'klagenfurt':[46.6,14.3],'st. pölten':[48.2,15.6],'st pölten':[48.2,15.6],'eisenstadt':[47.8,16.5],'bregenz':[47.5,9.7],'münchen':[48.1,11.6],'munich':[48.1,11.6],'berlin':[52.5,13.4],'hamburg':[53.6,10.0],'köln':[50.9,6.9],'cologne':[50.9,6.9],'frankfurt':[50.1,8.7],'stuttgart':[48.8,9.2],'zürich':[47.4,8.5],'zurich':[47.4,8.5],'bern':[46.9,7.4],'prag':[50.1,14.4],'prague':[50.1,14.4],'budapest':[47.5,19.0],'bratislava':[48.1,17.1],'ljubljana':[46.1,14.5],'zagreb':[45.8,16.0],'österreich':[47.6,14.1],'austria':[47.6,14.1],'deutschland':[51.1,10.4],'germany':[51.1,10.4],'schweiz':[46.8,8.2],'switzerland':[46.8,8.2],'italien':[42.8,12.8],'italy':[42.8,12.8],'frankreich':[46.6,2.5],'france':[46.6,2.5],'spanien':[40.2,-3.6],'spain':[40.2,-3.6],'niederlande':[52.2,5.3],'netherlands':[52.2,5.3],'polen':[51.9,19.1],'poland':[51.9,19.1],'tschechien':[49.8,15.5],'ungarn':[47.2,19.5],'hungary':[47.2,19.5],'kroatien':[45.3,16.4],'slowenien':[46.1,14.8],'slowakei':[48.7,19.7],'europa':[50,15],'europe':[50,15],'nordamerika':[45,-100],'north america':[45,-100],'usa':[39,-98],'kanada':[57,-102],'canada':[57,-102],'mexiko':[23,-102],'mexico':[23,-102],'asien':[35,95],'asia':[35,95],'japan':[37,138],'china':[33,108],'indien':[22,79],'india':[22,79],'australien':[25,134],'australia':[-25,134],'afrika':[5,20],'africa':[5,20],'südamerika':[-12,-60],'south america':[-12,-60],'brasilien':[-10,-53],'brazil':[-10,-53]};
+function findCoords(text){
+ if(!text)return null;
+ var m=String(text).match(/(-?\d+(?:[.,]\d+)?)\s*°?\s*,\s*(-?\d+(?:[.,]\d+)?)/);
+ if(m){var la=parseFloat(m[1].replace(',','.')),lo=parseFloat(m[2].replace(',','.'));
+   if(isFinite(la)&&isFinite(lo))return[Math.max(-85,Math.min(85,la)),Math.max(-180,Math.min(180,lo))];}
+ var t=String(text).toLowerCase(),best=null,bestLen=0;
+ Object.keys(GAZ).forEach(function(k){if(t.indexOf(k)>=0&&k.length>bestLen){best=GAZ[k];bestLen=k.length}});
+ return best;
+}
+function pinMap(coords,label,cls){
+ if(!coords)return '';
+ var x=Math.max(34,Math.min(326,coords[1]+180)),y=Math.max(16,Math.min(164,90-coords[0]));
+ var svg=worldMap({filter:'none',x:x,y:y,origin:esc(label)});
+ return svg.replace('class="worldmap"','class="worldmap '+cls+'"');
+}
 function fundHTML(sp){
  var saved=null; try{saved=JSON.parse(localStorage.getItem('flora-find-'+sp.keys[0])||'null')}catch(e){}
  var now=new Date(); var when=saved&&saved.when?saved.when:now.toLocaleString(lang==='de'?'de-AT':'en-GB');
- var where=saved&&saved.where?saved.where:T.none;
- return '<div class="loc-panel" id="loc-panel"><h3>'+T.fund+'</h3>'
- +'<p><b>'+T.when+':</b> '+when+'<br><b>'+T.where+':</b> <span id="loc-where">'+where+'</span></p><p>'+T.priv+'</p>'
+ var where=saved&&saved.where?saved.where:'';
+ var coords=(saved&&saved.coords)?saved.coords:findCoords(where);
+ var de=lang==='de';
+ var findMap=where?pinMap(coords,where,'findmap'):'';
+ var noPin=(where&&!coords)?'<p><small>'+(de?'Region gespeichert. Für diesen Ort gibt es noch keinen Karten-Pin – die Herkunftskarte unten bleibt davon getrennt.':'Region saved. No map pin for this place yet – the origin map below stays separate.')+'</small></p>':'';
+ return '<div class="loc-panel" id="loc-panel">'
+ +'<div class="loc-box loc-find"><h3>📍 '+(de?'Mein Fund – dein Fundort':'My find – where you found it')+'</h3>'
+ +'<p><b>'+T.when+':</b> '+esc(when)+'<br><b>'+T.where+':</b> <span id="loc-where">'+esc(where||T.none)+'</span></p>'
+ +(findMap?findMap+'<p><small>'+(de?'Grüner Pin: hier hast du die Pflanze gefunden (grob, nur für dich).':'Green pin: where you found the plant (coarse, only for you).')+'</small></p>':'')
+ +noPin+'<p>'+T.priv+'</p>'
  +'<label class="loc-consent"><input type="checkbox" id="loc-consent"> <span>'+T.consent+'</span></label>'
- +'<div class="loc-actions"><button type="button" id="loc-save">'+T.save+'</button><button type="button" class="ghost" id="loc-manual">'+T.manual+'</button><button type="button" class="ghost" id="loc-del">'+T.del+'</button></div>'
- +'<h3 style="margin-top:18px">'+T.origin+': '+sp.origin+'</h3>'+worldMap(sp)+'<p class="native-places"><b>'+(lang==='de'?'Heimisch: ':'Native to: ')+'</b>'+sp.places+'</p><p><small>'+T.powo+'</small></p></div>';
+ +'<div class="loc-manual-row"><input type="text" id="loc-region" placeholder="'+(de?'Region eintragen, z. B. Wien':'Enter region, e.g. Vienna')+'" value="'+esc(where&&!/°/.test(where)?where:'')+'" autocomplete="off">'
+ +'<button type="button" id="loc-manual-save">'+(de?'Region speichern':'Save region')+'</button></div>'
+ +'<div class="loc-actions"><button type="button" id="loc-save">'+T.save+'</button><button type="button" class="ghost" id="loc-del">'+T.del+'</button></div>'
+ +'<p class="loc-note">'+(de?'Fundort ≠ Herkunft: Du kannst eine Sonnenblume in Wien finden – heimisch ist sie trotzdem in Nordamerika.':'Find location ≠ origin: you can find a sunflower in Vienna – it is still native to North America.')+'</p></div>'
+ +'<div class="loc-box loc-origin"><h3>🌍 '+T.origin+' '+(de?'der Art':'of the species')+': '+esc(sp.origin)+'</h3>'+worldMap(sp)
+ +'<p class="native-places"><b>'+(de?'Heimisch: ':'Native to: ')+'</b>'+esc(sp.places)+'</p><p><small>'+T.powo+'</small></p></div></div>';
+}
+function refreshPanel(sp){
+ var old=document.getElementById('loc-panel'); if(!old)return;
+ var tmp=document.createElement('div'); tmp.innerHTML=fundHTML(sp);
+ var neu=tmp.firstChild; neu.dataset.sp=sp.keys[0];
+ old.replaceWith(neu); bind(sp);
 }
 function bind(sp){
  var save=document.getElementById('loc-save'); if(!save)return;
+ function store(where,coords){
+  var rec={when:new Date().toLocaleString(lang==='de'?'de-AT':'en-GB'),where:where,coords:coords||findCoords(where)};
+  try{localStorage.setItem('flora-find-'+sp.keys[0],JSON.stringify(rec))}catch(e){}
+  refreshPanel(sp);
+ }
  save.onclick=function(){
   if(!document.getElementById('loc-consent').checked){alert(T.consent);return}
   if(!navigator.geolocation){alert(T.denied);return}
   navigator.geolocation.getCurrentPosition(function(pos){
    var lat=Math.round(pos.coords.latitude*10)/10, lon=Math.round(pos.coords.longitude*10)/10;
-   var where='ca. '+lat.toFixed(1)+'°, '+lon.toFixed(1)+'°';
-   var rec={when:new Date().toLocaleString(lang==='de'?'de-AT':'en-GB'),where:where};
-   try{localStorage.setItem('flora-find-'+sp.keys[0],JSON.stringify(rec))}catch(e){}
-   document.getElementById('loc-where').textContent=where;
+   store('ca. '+lat.toFixed(1)+'°, '+lon.toFixed(1)+'°',[lat,lon]);
   },function(){alert(T.denied)},{enableHighAccuracy:false,timeout:8000,maximumAge:600000});
  };
- document.getElementById('loc-manual').onclick=function(){
-  if(!document.getElementById('loc-consent').checked){alert(T.consent);return}
-  var v=prompt(T.manual+' (z. B. Wien, Österreich)',''); if(!v)return;
-  var rec={when:new Date().toLocaleString(lang==='de'?'de-AT':'en-GB'),where:v};
-  try{localStorage.setItem('flora-find-'+sp.keys[0],JSON.stringify(rec))}catch(e){}
-  document.getElementById('loc-where').textContent=v;
- };
- document.getElementById('loc-del').onclick=function(){try{localStorage.removeItem('flora-find-'+sp.keys[0])}catch(e){} document.getElementById('loc-where').textContent=T.none;};
+ var ms=document.getElementById('loc-manual-save'), inp=document.getElementById('loc-region');
+ function manual(){var v=(inp.value||'').trim(); if(!v){inp.focus();return} store(v,findCoords(v));}
+ if(ms)ms.onclick=manual;
+ if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();manual();}});
+ document.getElementById('loc-del').onclick=function(){
+  try{localStorage.removeItem('flora-find-'+sp.keys[0])}catch(e){} refreshPanel(sp);};
 }
 function ensurePanel(){
  var dc=document.getElementById('detail-card'); if(!dc||!dc.innerText.trim())return;
@@ -1755,4 +1803,619 @@ if(!document.querySelector('.privacy-simple')){
  counts();
 })();
 </script>
+
+<!-- flora-3d-regal-v1 START -->
+<style id="flora-3d-regal-css">
+.garden-scene{perspective:900px;overflow:hidden}
+.garden-scene .gs-title{font-size:1.15rem}
+.garden-3d-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:24px}
+.garden-3d-sky .cloud{position:absolute;width:74px;height:24px;border-radius:999px;background:rgba(255,255,255,.85);filter:blur(1px);animation:floraCloud 16s linear infinite}
+.garden-3d-sky .cloud::before,.garden-3d-sky .cloud::after{content:"";position:absolute;border-radius:50%;background:inherit}
+.garden-3d-sky .cloud::before{width:34px;height:34px;left:10px;top:-16px}
+.garden-3d-sky .cloud::after{width:26px;height:26px;right:10px;top:-11px}
+.garden-3d-sky .c1{top:118px;left:-90px}.garden-3d-sky .c2{top:158px;left:-90px;animation-delay:-8s;transform:scale(.75)}
+@keyframes floraCloud{to{transform:translateX(560px)}}
+.garden-track-wrap{position:relative;z-index:2}
+.garden-track{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:26px 12% 8px;touch-action:pan-x pan-y;
+ transform-style:preserve-3d;overscroll-behavior-x:contain}
+.garden-track::-webkit-scrollbar{display:none}
+.garden-track .garden-object{flex:0 0 76%;max-width:300px;scroll-snap-align:center;position:relative;
+ transform-style:preserve-3d;will-change:transform;transition:box-shadow .25s}
+.garden-track .garden-object .gs-art{height:190px!important;border-radius:20px;border:3px solid rgba(255,255,255,.9);
+ box-shadow:0 22px 26px rgba(20,50,28,.35),inset 0 -26px 30px rgba(20,50,28,.18)}
+.garden-track .garden-object figcaption{font-size:.86rem;padding:6px 12px;box-shadow:0 8px 14px rgba(20,50,28,.25)}
+.garden-track .garden-object.is-center .gs-art{box-shadow:0 30px 34px rgba(20,50,28,.42),0 0 0 3px rgba(142,230,63,.65)}
+.owned-badge{position:absolute;top:8px;left:8px;z-index:6;background:#17301f;color:#c9f7a8;border:2px solid #8ee63f;
+ border-radius:999px;padding:3px 10px;font-size:.72rem;font-weight:800;box-shadow:0 6px 12px rgba(0,0,0,.25)}
+.owned-plants{position:absolute;left:8px;right:8px;bottom:42px;z-index:5;display:flex;gap:5px;justify-content:center;flex-wrap:wrap;pointer-events:none}
+.owned-plants .op{background:rgba(255,255,246,.95);border:2px solid #2e7d32;border-radius:999px;padding:2px 8px;
+ font-size:.72rem;font-weight:800;color:#17301f;box-shadow:0 6px 10px rgba(20,50,28,.3);animation:floraSway 3.2s ease-in-out infinite alternate}
+@keyframes floraSway{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(2deg) translateY(-3px)}}
+.garden-shelf{height:16px;margin:2px 4px 0;border-radius:6px;position:relative;z-index:1;
+ background:linear-gradient(#b07a45,#7c4f26);box-shadow:0 12px 16px rgba(60,35,10,.4),inset 0 3px 0 rgba(255,255,255,.35);
+ transform:perspective(500px) rotateX(38deg);transform-origin:top}
+.garden-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;position:relative;z-index:3}
+.garden-nav button{width:46px;height:46px;border-radius:50%;border:2px solid #1d3b26;background:#fffdf6;font-size:1.25rem;font-weight:900;cursor:pointer;box-shadow:0 6px 12px rgba(20,50,28,.25)}
+.garden-nav button:active{transform:scale(.94)}
+.garden-dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1}
+.garden-dots i{width:8px;height:8px;border-radius:50%;background:rgba(29,59,38,.3)}
+.garden-dots i.on{background:#2e7d32;transform:scale(1.45)}
+.garden-now{text-align:center;font-weight:800;margin-top:6px;position:relative;z-index:3}
+.plant-pop{transform:translate(-50%,22px) rotateX(70deg) scale(.2)!important;transform-style:preserve-3d}
+.plant-pop.show{animation:floraPop3d .85s cubic-bezier(.2,1.6,.35,1) forwards!important}
+@keyframes floraPop3d{0%{opacity:0;transform:translate(-50%,26px) rotateX(75deg) scale(.15)}
+ 55%{opacity:1;transform:translate(-50%,-26px) rotateX(-14deg) scale(1.22)}
+ 78%{transform:translate(-50%,-12px) rotateX(6deg) scale(.96)}
+ 100%{opacity:1;transform:translate(-50%,-16px) rotateX(0) scale(1)}}
+.pop-leaf{position:absolute;z-index:7;pointer-events:none;font-size:15px;animation:floraLeaf .95s ease-out forwards}
+@keyframes floraLeaf{to{transform:translate(var(--dx),-64px) rotate(260deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.garden-3d-sky .cloud,.owned-plants .op{animation:none}
+ .plant-pop.show{animation:none!important;opacity:1;transform:translate(-50%,-14px) scale(1)!important}}
+</style>
+<script id="flora-3d-regal-js">
+(function(){
+ var de=(document.documentElement.lang||'de').toLowerCase().indexOf('de')===0;
+ document.querySelectorAll('.garden-scene').forEach(function(scene){
+  if(scene.dataset.regal)return; scene.dataset.regal='1';
+  var world=scene.querySelector('.garden-world'); if(!world)return;
+  var objects=[].slice.call(world.querySelectorAll('.garden-object'));
+  if(!objects.length)return;
+  var sky=document.createElement('div'); sky.className='garden-3d-sky'; sky.setAttribute('aria-hidden','true');
+  sky.innerHTML='<span class="cloud c1"></span><span class="cloud c2"></span>';
+  scene.insertBefore(sky,scene.firstChild);
+  var wrap=document.createElement('div'); wrap.className='garden-track-wrap';
+  var track=document.createElement('div'); track.className='garden-track';
+  track.setAttribute('aria-label',de?'Gartenregal: seitlich scrollen zum nächsten Haus oder Beet':'Garden shelf: scroll sideways to the next house or bed');
+  wrap.appendChild(track);
+  var shelf=document.createElement('div'); shelf.className='garden-shelf'; wrap.appendChild(shelf);
+  var nav=document.createElement('div'); nav.className='garden-nav';
+  nav.innerHTML='<button type="button" class="g-prev" aria-label="'+(de?'Vorheriges Haus oder Beet':'Previous house or bed')+'">‹</button>'
+   +'<div class="garden-dots" aria-hidden="true"></div>'
+   +'<button type="button" class="g-next" aria-label="'+(de?'Nächstes Haus oder Beet':'Next house or bed')+'">›</button>';
+  wrap.appendChild(nav);
+  var now=document.createElement('p'); now.className='garden-now'; wrap.appendChild(now);
+  world.replaceWith(wrap);
+  var dots=nav.querySelector('.garden-dots');
+  var savedPlants={}; try{savedPlants=JSON.parse(localStorage.getItem('flora-garden-plants')||'{}')}catch(e){}
+  objects.forEach(function(obj,i){
+   var cap=obj.querySelector('figcaption'); var name=cap?cap.textContent.trim():'';
+   obj.dataset.gardenName=name;
+   var badge=document.createElement('span'); badge.className='owned-badge';
+   badge.textContent=de?'✓ Besitz':'✓ Owned'; obj.appendChild(badge);
+   var shelfPlants=document.createElement('div'); shelfPlants.className='owned-plants';
+   (savedPlants[name]||[]).forEach(function(p){
+     var s=document.createElement('span'); s.className='op'; s.textContent=p; shelfPlants.appendChild(s);});
+   obj.appendChild(shelfPlants);
+   track.appendChild(obj);
+   var d=document.createElement('i'); dots.appendChild(d);
+  });
+  var hint=scene.querySelector('.garden-hint');
+  if(hint)hint.textContent=de?'↔ Seitlich scrollen: nächstes Haus oder Beet. Karte antippen oder reinziehen – die Pflanze ploppt darin heraus und bleibt in deiner Sammlung. 🌿'
+    :'↔ Scroll sideways: next house or bed. Tap or drag a card in – the plant pops out inside and stays in your collection. 🌿';
+  var title=scene.querySelector('.gs-title');
+  if(title)title.textContent=de?'🌿 Dein Gartenregal':'🌿 Your garden shelf';
+  var intro=scene.querySelector('p.muted');
+  if(intro)intro.textContent=de?'Deine Häuser, Beete und Deko stehen wie in einem Regal nebeneinander – seitlich scrollen zum nächsten. Ziehe eine Karte hinein: die Pflanze ploppt darin heraus.'
+    :'Your houses, beds and decor stand side by side like on a shelf – scroll sideways to the next one. Drag a card in: the plant pops out inside.';
+  function layout(){
+   var mid=track.scrollLeft+track.clientWidth/2, best=0,bestDist=1e9;
+   objects.forEach(function(obj,i){
+     var c=obj.offsetLeft+obj.offsetWidth/2, rel=(c-mid)/Math.max(1,obj.offsetWidth);
+     var cl=Math.max(-1.4,Math.min(1.4,rel));
+     obj.style.transform='perspective(760px) rotateY('+(-cl*26)+'deg) translateZ('+(-Math.abs(cl)*70)+'px) scale('+(1-Math.min(.16,Math.abs(cl)*.13))+')';
+     obj.style.opacity=String(1-Math.min(.35,Math.abs(cl)*.3));
+     var dist=Math.abs(c-mid); if(dist<bestDist){bestDist=dist;best=i;}
+   });
+   objects.forEach(function(o,i){o.classList.toggle('is-center',i===best);});
+   [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===best);});
+   var nm=objects[best].dataset.gardenName||'';
+   now.textContent=(best+1)+' / '+objects.length+' · '+nm+(de?' · ✓ dein Besitz':' · ✓ owned');
+   scene.dataset.currentGarden=nm;
+  }
+  var ticking=false;
+  track.addEventListener('scroll',function(){if(!ticking){ticking=true;
+    requestAnimationFrame(function(){layout();ticking=false;});}},{passive:true});
+  function go(dir){
+   var mid=track.scrollLeft+track.clientWidth/2,best=0,bd=1e9;
+   objects.forEach(function(o,i){var d=Math.abs(o.offsetLeft+o.offsetWidth/2-mid);if(d<bd){bd=d;best=i;}});
+   var n=Math.max(0,Math.min(objects.length-1,best+dir));
+   objects[n].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+  }
+  nav.querySelector('.g-prev').addEventListener('click',function(){go(-1);});
+  nav.querySelector('.g-next').addEventListener('click',function(){go(1);});
+  /* Pflanze bleibt sichtbar im Haus/Beet + Blätter-Partikel beim Pop */
+  var mo=new MutationObserver(function(muts){
+   muts.forEach(function(m){[].forEach.call(m.addedNodes,function(node){
+     if(node.nodeType!==1||!node.classList||!node.classList.contains('plant-pop'))return;
+     var host=node.parentElement; if(!host||!host.classList.contains('garden-object'))return;
+     var label=(node.textContent||'').trim(); if(!label)return;
+     var box=host.querySelector('.owned-plants');
+     if(box&&![].some.call(box.children,function(c){return c.textContent===label})){
+       var s=document.createElement('span');s.className='op';s.textContent=label;box.appendChild(s);
+       try{var all=JSON.parse(localStorage.getItem('flora-garden-plants')||'{}');
+         var key=host.dataset.gardenName||''; all[key]=all[key]||[];
+         if(all[key].indexOf(label)<0)all[key].push(label);
+         localStorage.setItem('flora-garden-plants',JSON.stringify(all));}catch(e){}
+     }
+     for(var i=0;i<7;i++){var leaf=document.createElement('span');leaf.className='pop-leaf';
+       leaf.textContent=i%2?'🍃':'🌿';leaf.style.left=(38+Math.random()*24)+'%';leaf.style.bottom='86px';
+       leaf.style.setProperty('--dx',((Math.random()*110)-55)+'px');host.appendChild(leaf);
+       (function(el){setTimeout(function(){el.remove();},1000);})(leaf);}
+   });});
+  });
+  mo.observe(track,{childList:true,subtree:true});
+  requestAnimationFrame(layout); setTimeout(layout,350);
+ });
+})();
+</script>
+<!-- flora-3d-regal-v1 END -->
+
+
+<!-- flora-innen-v1 START -->
+<style id="flora-innen-css">
+.inside-btn{position:absolute;right:8px;top:8px;z-index:6;border:2px solid #1d3b26;border-radius:999px;
+ background:rgba(255,253,246,.96);padding:4px 11px;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer;
+ box-shadow:0 6px 12px rgba(20,50,28,.3)}
+.inside-btn:active{transform:scale(.95)}
+.inside-overlay{position:fixed;inset:0;z-index:999;background:rgba(12,32,18,.62);display:none;
+ align-items:flex-end;justify-content:center;padding:0}
+.inside-overlay.open{display:flex}
+.inside-sheet{background:linear-gradient(#f4fbf0,#e6f4dc);width:min(560px,100%);max-height:94dvh;overflow-y:auto;
+ border-radius:26px 26px 0 0;border:3px solid #1d3b26;border-bottom:0;padding:14px 14px 26px;box-sizing:border-box;
+ animation:floraSheetUp .45s cubic-bezier(.2,1.3,.35,1)}
+@keyframes floraSheetUp{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
+.inside-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.inside-head h3{margin:2px 0;font-size:1.6rem}
+.inside-close{width:42px;height:42px;border-radius:50%;border:2px solid #1d3b26;background:#fff;font-size:1.1rem;font-weight:900;cursor:pointer;flex:0 0 auto}
+.inside-scene{position:relative;height:min(52dvh,380px);min-height:300px;border-radius:20px;overflow:hidden;border:3px solid rgba(255,255,255,.9);
+ background-size:cover;background-position:center;box-shadow:0 24px 30px rgba(20,50,28,.4);margin:10px 0}
+.inside-scene::after{content:"";position:absolute;inset:0;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,255,220,.35) 45%,transparent 60%);
+ background-size:250% 100%;animation:floraGlass 5s ease-in-out infinite}
+@keyframes floraGlass{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+.inside-rays{position:absolute;inset:-20% -10%;pointer-events:none;opacity:.5;
+ background:repeating-linear-gradient(105deg,transparent 0 46px,rgba(255,240,170,.55) 46px 62px,transparent 62px 110px);
+ animation:floraRays 7s ease-in-out infinite alternate}
+@keyframes floraRays{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.inside-plants{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-around;align-items:flex-end;z-index:2}
+.inside-plants span{font-size:78px;filter:drop-shadow(0 10px 8px rgba(20,50,28,.45));
+ transform-origin:bottom center;animation:floraGrowSway 3.4s ease-in-out infinite alternate}
+.inside-plants span:nth-child(2){font-size:104px;animation-delay:-1.2s}
+.inside-plants span:nth-child(3){animation-delay:-2.1s}
+.inside-plants span:nth-child(4){font-size:64px;animation-delay:-.6s}
+@keyframes floraGrowSway{from{transform:rotate(-3deg) scale(.96)}to{transform:rotate(3deg) scale(1.05)}}
+.inside-pollen i{position:absolute;width:6px;height:6px;border-radius:50%;background:rgba(255,236,150,.95);
+ box-shadow:0 0 8px rgba(255,220,90,.9);animation:floraPollen 6s linear infinite;z-index:2}
+@keyframes floraPollen{from{transform:translateY(30px);opacity:0}25%{opacity:1}to{transform:translateY(-190px) translateX(26px);opacity:0}}
+.inside-value{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.inside-value span{background:#17301f;color:#c9f7a8;border-radius:999px;padding:5px 12px;font-weight:800;font-size:.82rem}
+.inside-value span.light{background:#fffdf6;color:#17301f;border:2px solid #1d3b26}
+.inside-sort{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.inside-sort button{border:2px solid #1d3b26;border-radius:999px;background:#fff;padding:8px 13px;font:inherit;font-weight:800;cursor:pointer}
+.inside-sort button:active{transform:scale(.96)}
+.inside-shelf{display:flex;gap:10px;overflow-x:auto;padding:14px 6px 6px;scroll-snap-type:x proximity;
+ -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.inside-shelf::-webkit-scrollbar{display:none}
+.inside-card{flex:0 0 152px;scroll-snap-align:start;background:#fffdf6;border:2px solid #1d3b26;border-radius:16px;
+ padding:10px 8px;text-align:center;box-shadow:4px 6px 0 rgba(23,48,31,.55);cursor:grab;transform:rotate(-1.2deg);
+ transition:transform .25s,box-shadow .25s}
+.inside-card:nth-child(even){transform:rotate(1.4deg) translateY(4px)}
+.inside-card:hover,.inside-card.sel{transform:translateY(-8px) rotate(0) scale(1.05);box-shadow:6px 14px 18px rgba(20,50,28,.35)}
+.inside-card.sel{outline:3px solid #43a047}
+.inside-card .ic-glyph{font-size:68px;display:block}
+.inside-card b{display:block;font-size:1.05rem;line-height:1.2;margin-top:4px}
+.inside-card small{opacity:.75;font-size:.72rem}
+.inside-plank{height:14px;border-radius:6px;background:linear-gradient(#b07a45,#7c4f26);
+ box-shadow:0 10px 14px rgba(60,35,10,.4),inset 0 3px 0 rgba(255,255,255,.35);margin:2px 2px 10px}
+.inside-empty{background:#fff;border:2px dashed rgba(29,59,38,.5);border-radius:14px;padding:14px;text-align:center;font-weight:700}
+.inside-decor{position:absolute;inset:auto 0 54px 0;display:flex;justify-content:space-between;padding:0 10px;z-index:3;pointer-events:none}
+.inside-decor .id-item{width:118px;height:118px;border-radius:20px;background-size:cover;background-position:center;
+ border:3px solid rgba(255,255,255,.92);box-shadow:0 20px 26px rgba(20,50,28,.45);animation:floraGrowSway 4s ease-in-out infinite alternate}
+.inside-decor .id-item:nth-child(2){width:138px;height:138px;animation-delay:-1.4s}
+.decor-picker{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.decor-picker button{border:2px solid #1d3b26;border-radius:999px;background:#fff;padding:9px 14px;font:inherit;font-weight:800;cursor:pointer}
+.decor-picker button.on{background:#8ee63f}
+@media(prefers-reduced-motion:reduce){.inside-plants span,.inside-rays,.inside-pollen i,.inside-scene::after{animation:none}}
+</style>
+<script id="flora-innen-js">
+(function(){
+ var de=(document.documentElement.lang||'de').toLowerCase().indexOf('de')===0;
+ var T=de?{inside:'Innen ansehen',owned:'✓ Dein Besitz',value:'Wert',leaves:'Blätter',
+   cardsIn:'Karten hier drinnen',sortFam:'Nach Familie',sortName:'Nach Name',sortRare:'Nach Seltenheit',
+   hint:'Karten antippen und tauschen oder ziehen – so sortierst du hier drinnen. Die Karte bleibt auch in deiner Sammlung.',
+   empty:'Noch leer hier drinnen. Ziehe eine Karte in dieses Haus oder Beet – die Pflanze ploppt darin heraus.',
+   premium:'Animiertes Interieur · Licht, Pollen & wachsende Pflanzen',close:'Schließen',decorate:'Innen einrichten – Deko groß platzieren'}
+  :{inside:'View inside',owned:'✓ Owned',value:'Value',leaves:'Leaves',
+   cardsIn:'Cards in here',sortFam:'By family',sortName:'By name',sortRare:'By rarity',
+   hint:'Tap cards to swap them or drag – that is how you sort in here. The card also stays in your collection.',
+   empty:'Still empty in here. Drag a card into this house or bed – the plant pops out inside.',
+   premium:'Animated interior · light, pollen & growing plants',close:'Close',decorate:'Decorate inside – place decor big'};
+ function priceOf(name){
+   if(/haus|glashaus|glaskuppel|house|dome/i.test(name))return 800;
+   if(/beet|bed/i.test(name))return 300;
+   return 1500;
+ }
+ function cardsFor(obj){
+   var bedId=obj.dataset.dropBed, out=[], seen={};
+   function add(name,glyph,family,rarity){
+     if(!name||seen[name])return; seen[name]=1;
+     out.push({name:name,glyph:glyph||'🌿',family:family||'',rarity:rarity||''});
+   }
+   if(bedId){
+     document.querySelectorAll('.book-bed[data-bed="'+bedId+'"] .book-card').forEach(function(c){
+       var g=c.querySelector('.book-glyph');
+       add(c.dataset.name,g?g.textContent.trim():'🌿',c.dataset.family,c.dataset.rarity||'');
+     });
+   }
+   obj.querySelectorAll('.owned-plants .op').forEach(function(s){
+     var txt=s.textContent.trim(); var m=txt.match(/^([^A-Za-zÄÖÜäöüß]+)\s*(.*)$/);
+     if(m&&m[2])add(m[2].trim(),m[1].trim(),'',''); else add(txt,'🌿','','');
+   });
+   try{var order=JSON.parse(localStorage.getItem('flora-innen-order-'+(obj.dataset.gardenName||''))||'null');
+     if(order)out.sort(function(a,b){var ia=order.indexOf(a.name),ib=order.indexOf(b.name);
+       return (ia<0?99:ia)-(ib<0?99:ib);});}catch(e){}
+   return out;
+ }
+ var overlay=document.createElement('div'); overlay.className='inside-overlay';
+ overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true');
+ document.body.appendChild(overlay);
+ function openInside(obj){
+   var name=obj.dataset.gardenName||'';
+   var art=obj.querySelector('.gs-art');
+   var bg=art?getComputedStyle(art).backgroundImage:'none';
+   var cards=cardsFor(obj);
+   var glyphs=cards.length?cards.slice(0,4).map(function(c){return c.glyph}):['🌱','🌿','🌸','🍃'];
+   while(glyphs.length<4)glyphs.push('🌿');
+   overlay.innerHTML='<div class="inside-sheet"><div class="inside-head"><div><h3>'+name+'</h3>'
+    +'<small>'+T.premium+'</small></div><button type="button" class="inside-close" aria-label="'+T.close+'">✕</button></div>'
+    +'<div class="inside-scene"><div class="inside-rays"></div><div class="inside-pollen">'
+    +'<i style="left:18%;bottom:20px"></i><i style="left:46%;bottom:8px;animation-delay:-2s"></i>'
+    +'<i style="left:72%;bottom:26px;animation-delay:-4s"></i><i style="left:86%;bottom:12px;animation-delay:-1s"></i></div>'
+    +'<div class="inside-decor"></div><div class="inside-plants">'+glyphs.map(function(g){return '<span>'+g+'</span>'}).join('')+'</div></div>'
+    +'<div class="inside-value"><span>'+T.owned+'</span><span class="light">'+T.value+': '+priceOf(name)+' '+T.leaves+'</span>'
+    +'<span class="light">'+cards.length+' '+T.cardsIn+'</span></div>'
+    +'<p>'+T.hint+'</p><h4 style="margin:12px 0 4px">🛋️ '+T.decorate+'</h4><div class="decor-picker"></div>'
+    +(cards.length?'<div class="inside-sort"><button type="button" data-sort="family">'+T.sortFam+'</button>'
+      +'<button type="button" data-sort="name">'+T.sortName+'</button>'
+      +'<button type="button" data-sort="rarity">'+T.sortRare+'</button></div>'
+      +'<div class="inside-shelf"></div><div class="inside-plank"></div>'
+      :'<div class="inside-empty">'+T.empty+'</div>')
+    +'</div>';
+   var scene=overlay.querySelector('.inside-scene');
+   if(bg&&bg!=='none')scene.style.backgroundImage=bg;
+   overlay.classList.add('open');
+   overlay.querySelector('.inside-close').addEventListener('click',closeInside);
+   (function(){
+     var picker=overlay.querySelector('.decor-picker'), stage=overlay.querySelector('.inside-decor');
+     var decorObjs=[].slice.call(document.querySelectorAll('.garden-track .garden-object')).filter(function(o){
+       return /brunnen|bogen|laterne|terrarium|fountain|arch|lantern/i.test(o.dataset.gardenName||'');});
+     var chosen=[]; try{chosen=JSON.parse(localStorage.getItem('flora-innen-deko-'+name)||'[]')}catch(e){}
+     function paint(){
+       stage.innerHTML='';
+       chosen.slice(0,3).forEach(function(nm){
+         var src=decorObjs.filter(function(o){return o.dataset.gardenName===nm})[0];
+         var art=src&&src.querySelector('.gs-art'); if(!art)return;
+         var d=document.createElement('div'); d.className='id-item'; d.title=nm;
+         d.style.backgroundImage=getComputedStyle(art).backgroundImage; stage.appendChild(d);
+       });
+       [].forEach.call(picker.children,function(b){
+         b.classList.toggle('on',chosen.indexOf(b.dataset.name)>=0);});
+     }
+     decorObjs.forEach(function(o){
+       var b=document.createElement('button'); b.type='button'; b.dataset.name=o.dataset.gardenName;
+       b.textContent='✨ '+o.dataset.gardenName;
+       b.addEventListener('click',function(){
+         var i=chosen.indexOf(b.dataset.name);
+         if(i>=0)chosen.splice(i,1); else {chosen.push(b.dataset.name); if(chosen.length>3)chosen.shift();}
+         try{localStorage.setItem('flora-innen-deko-'+name,JSON.stringify(chosen))}catch(e){}
+         paint();
+       });
+       picker.appendChild(b);
+     });
+     paint();
+   })();
+   var shelf=overlay.querySelector('.inside-shelf');
+   if(!shelf)return;
+   var selected=null,dragged=null;
+   function saveOrder(){
+     try{localStorage.setItem('flora-innen-order-'+name,JSON.stringify(
+       [].map.call(shelf.children,function(c){return c.dataset.name})));}catch(e){}
+   }
+   function render(list){
+     shelf.innerHTML='';
+     list.forEach(function(c){
+       var el=document.createElement('div'); el.className='inside-card'; el.draggable=true;
+       el.dataset.name=c.name; el.dataset.family=c.family||''; el.dataset.rarity=c.rarity||'';
+       el.innerHTML='<span class="ic-glyph"></span><b></b><small></small>';
+       el.querySelector('.ic-glyph').textContent=c.glyph;
+       el.querySelector('b').textContent=c.name;
+       el.querySelector('small').textContent=c.family||'';
+       el.addEventListener('click',function(){
+         if(!selected){selected=el;el.classList.add('sel');return;}
+         if(selected===el){selected=null;el.classList.remove('sel');return;}
+         var a=selected,b=el,pa=a.parentNode,na=a.nextSibling;
+         if(na===b){pa.insertBefore(b,a);}else{pa.insertBefore(a,b.nextSibling);pa.insertBefore(b,na);}
+         a.classList.remove('sel');selected=null;saveOrder();
+       });
+       el.addEventListener('dragstart',function(e){dragged=el;
+         try{e.dataTransfer.setData('text/plain',c.name);}catch(err){}});
+       el.addEventListener('dragover',function(e){e.preventDefault();});
+       el.addEventListener('drop',function(e){e.preventDefault();
+         if(dragged&&dragged!==el){shelf.insertBefore(dragged,el);saveOrder();}dragged=null;});
+       shelf.appendChild(el);
+     });
+   }
+   render(cards);
+   overlay.querySelectorAll('[data-sort]').forEach(function(btn){
+     btn.addEventListener('click',function(){
+       var key=btn.dataset.sort, list=cards.slice();
+       var rare={'':0,'Häufig':1,'Common':1,'Selten':2,'Rare':2,'Episch':3,'Epic':3,'Legendär':4,'Legendary':4};
+       list.sort(function(a,b){
+         if(key==='rarity')return (rare[b.rarity]||0)-(rare[a.rarity]||0)||a.name.localeCompare(b.name);
+         return String(a[key]||'').localeCompare(String(b[key]||''))||a.name.localeCompare(b.name);
+       });
+       cards=list; render(list); saveOrder();
+     });
+   });
+ }
+ function closeInside(){overlay.classList.remove('open');overlay.innerHTML='';}
+ overlay.addEventListener('click',function(e){if(e.target===overlay)closeInside();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeInside();});
+ function addButtons(){
+   document.querySelectorAll('.garden-track .garden-object').forEach(function(obj){
+     if(obj.querySelector('.inside-btn'))return;
+     var b=document.createElement('button'); b.type='button'; b.className='inside-btn';
+     b.textContent=de?'👀 Innen':'👀 Inside';
+     b.addEventListener('click',function(e){e.stopPropagation();openInside(obj);});
+     obj.appendChild(b);
+   });
+ }
+ addButtons(); setTimeout(addButtons,600);
+ window.floraOpenInside=openInside;
+})();
+</script>
+<!-- flora-innen-v1 END -->
+
+
+<!-- flora-schrift-zustimmung-v1 START -->
+<style id="flora-schrift-css">
+/* Eine Schrift, gleichmäßig durchgehend (Aquarell-Standard).
+   Botanik-Premium: die GESAMTE App wechselt auf die botanische Schrift. */
+body{font-family:var(--flora-hand)!important;font-size:17px;line-height:1.5}
+body:not([data-style="bot"]) *:not(svg):not(svg *):not(.welcome):not(.welcome-line)
+ :not(.bot-preview):not(.bot-preview *):not(.botanical-plate):not(.botanical-plate *)
+ :not(.style-card.bot):not(.style-card.bot *){
+ font-family:var(--flora-hand)!important;letter-spacing:.012em}
+body[data-style="bot"],body[data-style="bot"] *:not(svg):not(svg *){
+ font-family:var(--bot-type)!important;letter-spacing:.01em}
+body[data-style="bot"] h1,body[data-style="bot"] h2,body[data-style="bot"] h3{
+ letter-spacing:.02em;color:var(--bot-ink)}
+.consent-overlay{position:fixed;inset:0;z-index:1000;background:rgba(12,32,18,.66);display:none;
+ align-items:flex-end;justify-content:center}
+.consent-overlay.open{display:flex}
+.consent-sheet{background:linear-gradient(#fffdf6,#eef7e6);width:min(560px,100%);max-height:94dvh;overflow-y:auto;
+ border-radius:26px 26px 0 0;border:3px solid #1d3b26;border-bottom:0;padding:20px 18px 28px;box-sizing:border-box;
+ animation:floraSheetUp .45s cubic-bezier(.2,1.3,.35,1)}
+.consent-sheet h2{margin:4px 0 8px;font-size:1.7rem;line-height:1.15}
+.consent-row{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid rgba(29,59,38,.4);
+ border-radius:16px;padding:13px 14px;margin:10px 0;cursor:pointer}
+.consent-row input{width:26px;height:26px;flex:0 0 auto;accent-color:#2e7d32;margin-top:2px}
+.consent-row b{display:block;font-size:1.08rem}
+.consent-actions{display:grid;gap:9px;margin-top:14px}
+.consent-actions button{border:2px solid #1d3b26;border-radius:999px;padding:14px;font:inherit;
+ font-weight:800;font-size:1.05rem;cursor:pointer;background:#fff}
+.consent-actions .primary{background:#8ee63f}
+.consent-actions button:active{transform:scale(.98)}
+.consent-status{background:#eef8ec;border:2px solid rgba(29,59,38,.35);border-radius:12px;
+ padding:9px 12px;margin:8px 0;font-weight:700}
+.consent-change{border:2px solid #1d3b26;border-radius:999px;background:#fff;padding:9px 14px;
+ font:inherit;font-weight:800;cursor:pointer;margin:8px 0}
+</style>
+<script id="flora-zustimmung-js">
+(function(){
+ var de=(document.documentElement.lang||'de').toLowerCase().indexOf('de')===0;
+ var isApp=/\/app\//.test(location.pathname)||document.getElementById('plantnet-consent');
+ var T=de?{title:'🌿 Einmal zustimmen – dann nie wieder fragen',
+   intro:'Damit Florabinder bestimmen und deinen Fund merken kann, brauchen wir deine Zustimmung. Einmal hier, danach fragen wir nicht mehr bei jedem Foto. Ändern kannst du es jederzeit in den Einstellungen.',
+   plantnet:'Pflanzenbestimmung',plantnetX:'Dein Foto geht zur Bestimmung an Pl@ntNet. Nur das Foto, kein Name, kein genauer Standort.',
+   loc:'Fundort grob merken',locX:'Nur ungefähr (ca. 10 km), nur privat auf deinem Gerät, jederzeit löschbar. Kein Teilen.',
+   all:'✓ Alles zustimmen',only:'Nur Bestimmung zustimmen',later:'Später entscheiden',
+   statusOn:'✓ Zustimmung erteilt – wir fragen nicht mehr. Ändern in den Einstellungen.',
+   change:'Zustimmungen ändern'}
+  :{title:'🌿 Consent once – then we never ask again',
+   intro:'For Florabinder to identify plants and remember your find, we need your consent. Once here, then we will not ask for every photo. You can change it any time in settings.',
+   plantnet:'Plant identification',plantnetX:'Your photo goes to Pl@ntNet for identification. Only the photo, no name, no exact location.',
+   loc:'Remember coarse find location',locX:'Only approximate (about 10 km), only private on your device, deletable any time. No sharing.',
+   all:'✓ Agree to all',only:'Agree to identification only',later:'Decide later',
+   statusOn:'✓ Consent given – we will not ask again. Change it in settings.',
+   change:'Change consents'};
+ function load(){try{return JSON.parse(localStorage.getItem('flora-consent-v1')||'null')}catch(e){return null}}
+ function save(c){c.ts=new Date().toISOString();
+   try{localStorage.setItem('flora-consent-v1',JSON.stringify(c))}catch(e){} sync();}
+ function sync(){
+   var c=load()||{};
+   var pc=document.getElementById('plantnet-consent');
+   if(pc){pc.checked=!!c.plantnet;
+     var lab=pc.closest('label')||pc.parentElement;
+     if(lab&&c.plantnet){lab.style.display='none';
+       if(!document.getElementById('consent-status')){
+         var s=document.createElement('p');s.id='consent-status';s.className='consent-status';
+         s.textContent=T.statusOn; lab.parentNode.insertBefore(s,lab);}}}
+   var lc=document.getElementById('loc-consent');
+   if(lc){lc.checked=!!c.location;
+     var ll=lc.closest('label'); if(ll&&c.location)ll.style.display='none';}
+ }
+ var overlay=document.createElement('div');overlay.className='consent-overlay';
+ overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
+ document.body.appendChild(overlay);
+ function openConsent(){
+   var c=load()||{};
+   overlay.innerHTML='<div class="consent-sheet"><h2>'+T.title+'</h2><p>'+T.intro+'</p>'
+    +'<label class="consent-row"><input type="checkbox" id="cc-plantnet" '+(c.plantnet?'checked':'')+'>'
+    +'<span><b>📷 '+T.plantnet+'</b>'+T.plantnetX+'</span></label>'
+    +'<label class="consent-row"><input type="checkbox" id="cc-location" '+(c.location?'checked':'')+'>'
+    +'<span><b>📍 '+T.loc+'</b>'+T.locX+'</span></label>'
+    +'<div class="consent-actions"><button type="button" class="primary" id="cc-all">'+T.all+'</button>'
+    +'<button type="button" id="cc-only">'+T.only+'</button>'
+    +'<button type="button" id="cc-later">'+T.later+'</button></div></div>';
+   overlay.classList.add('open');
+   overlay.querySelector('#cc-all').addEventListener('click',function(){
+     save({plantnet:true,location:true});
+     overlay.classList.remove('open');});
+   overlay.querySelector('#cc-only').addEventListener('click',function(){
+     save({plantnet:true,location:false});overlay.classList.remove('open');});
+   overlay.querySelector('#cc-later').addEventListener('click',function(){
+     overlay.classList.remove('open');});
+ }
+ window.floraOpenConsent=openConsent;
+ /* Einstellungen: Zustimmungen ändern */
+ function addChangeBtn(){
+   if(document.getElementById('consent-change'))return;
+   var anchor=document.getElementById('settings')||
+     [].slice.call(document.querySelectorAll('h2,h3')).find(function(e){
+       return /Impressum|Datenschutz|Privacy|Legal|Einstellungen|Settings/i.test(e.innerText||'');});
+   if(!anchor)return;
+   var b=document.createElement('button');b.type='button';b.id='consent-change';
+   b.className='consent-change';b.textContent='🌿 '+T.change;
+   b.addEventListener('click',openConsent);
+   if(anchor.id==='settings')anchor.appendChild(b);
+   else anchor.parentNode.insertBefore(b,anchor);
+ }
+ sync(); addChangeBtn(); setTimeout(function(){sync();addChangeBtn();},700);
+ new MutationObserver(function(){sync();}).observe(document.body,{childList:true,subtree:true});
+ /* Anfang: einmal zeigen, nur in der App und nur ohne gespeicherte Zustimmung */
+ if(isApp&&!load()){
+   var tries=0,iv=setInterval(function(){tries++;
+     var tut=document.getElementById('tutorial');
+     if(!tut||!tut.classList.contains('open')||tries>40){clearInterval(iv);openConsent();}
+   },600);
+ }
+ /* Botanik-Vorteil sichtbar machen */
+ (function(){
+   if(document.getElementById('bot-font-note'))return;
+   var btn=document.getElementById('style-bot'); if(!btn)return;
+   var n=document.createElement('p');n.id='bot-font-note';n.className='consent-status';
+   n.textContent=de?'✨ Premium-Vorteil: Botanik ändert die Schrift der gesamten App – nicht nur die Karten.'
+     :'✨ Premium benefit: Botanical changes the font of the whole app – not just the cards.';
+   btn.parentNode.parentNode.insertBefore(n,btn.parentNode.nextSibling);
+ })();
+})();
+</script>
+<!-- flora-schrift-zustimmung-v1 END -->
+
+
+<!-- flora-monstera-v1 START -->
+<style id="flora-monstera-css">
+.monstera-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+ background:linear-gradient(160deg,#f2f9ec 0%,#e8f4df 45%,#f7fbf0 100%)}
+.monstera-bg svg{position:absolute;opacity:.13;filter:blur(.6px)}
+.monstera-bg .m1{width:340px;left:-92px;top:-70px;transform:rotate(-24deg)}
+.monstera-bg .m2{width:280px;right:-78px;top:16%;transform:rotate(38deg) scaleX(-1);opacity:.11}
+.monstera-bg .m3{width:310px;left:-130px;bottom:-90px;transform:rotate(18deg);opacity:.09}
+.monstera-bg .m4{width:220px;right:-80px;bottom:6%;transform:rotate(-32deg) scaleX(-1);opacity:.07}
+.monstera-bg .m5{width:170px;left:38%;top:-80px;transform:rotate(12deg);opacity:.06}
+body[data-style="bot"] .monstera-bg{background:linear-gradient(160deg,#fdfaf0,#f3ecd7 55%,#efe4c8)}
+body[data-style="bot"] .monstera-bg svg{opacity:.07}
+main,.wrap,.hero,header,footer,.screen{position:relative;z-index:1}
+/* Einstellungen/Detail/Tutorial: deckend, kein Durchscheinen, kein Überlappen */
+.detail,#settings,#tutorial{position:fixed!important;inset:0!important;top:0!important;z-index:80!important;
+ background-color:#f4fbf0!important;
+ background-image:linear-gradient(180deg,#f2fbf0,#fff8ec)!important;
+ opacity:1!important;overflow-y:auto!important;
+ padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 34px)!important}
+body[data-style="bot"] .detail,body[data-style="bot"] #settings,body[data-style="bot"] #tutorial{
+ background-color:#fdfaf0!important;background-image:linear-gradient(180deg,#fdfaf0,#f3ecd7)!important}
+.tabbar{z-index:50!important}
+</style>
+<script id="flora-monstera-js">
+(function(){
+ if(document.querySelector('.monstera-bg'))return;
+ function leaf(cls,fill){
+  return '<svg class="'+cls+'" viewBox="0 0 200 240" aria-hidden="true">'
+  +'<path fill="'+fill+'" d="M100 8 C150 18 182 58 180 108 C178 160 148 205 104 228 C100 230 96 230 92 227 '
+  +'C52 202 22 158 20 106 C18 56 52 16 100 8 Z"/>'
+  +'<path fill="rgba(255,255,255,.85)" d="M100 20 C97 80 97 160 100 222 L104 222 C101 160 101 80 104 20 Z"/>'
+  +'<path fill="rgba(255,255,255,.9)" d="M30 70 L86 92 L84 100 L28 84 Z M26 118 L84 126 L83 134 L28 132 Z '
+  +'M40 164 L86 152 L88 160 L46 176 Z M170 70 L114 92 L116 100 L172 84 Z M174 118 L116 126 L117 134 L172 132 Z '
+  +'M160 164 L114 152 L112 160 L154 176 Z"/>'
+  +'<ellipse cx="62" cy="96" rx="7" ry="16" fill="rgba(255,255,255,.9)" transform="rotate(24 62 96)"/>'
+  +'<ellipse cx="138" cy="96" rx="7" ry="16" fill="rgba(255,255,255,.9)" transform="rotate(-24 138 96)"/>'
+  +'<ellipse cx="70" cy="142" rx="6" ry="13" fill="rgba(255,255,255,.9)" transform="rotate(18 70 142)"/>'
+  +'<ellipse cx="130" cy="142" rx="6" ry="13" fill="rgba(255,255,255,.9)" transform="rotate(-18 130 142)"/>'
+  +'</svg>';
+ }
+ var bg=document.createElement('div');bg.className='monstera-bg';bg.setAttribute('aria-hidden','true');
+ bg.innerHTML=leaf('m1','#2e7d32')+leaf('m2','#43a047')+leaf('m3','#1b5e20')
+   +leaf('m4','#388e3c')+leaf('m5','#66bb6a');
+ document.body.insertBefore(bg,document.body.firstChild);
+})();
+</script>
+<!-- flora-monstera-v1 END -->
+
+
+<!-- flora-stats-oben-v1 START -->
+<style id="flora-stats-css">
+.stats-top{position:relative;z-index:2;display:flex;gap:8px;justify-content:space-between;
+ margin:10px 12px 4px;padding:10px 12px;border:2px solid #1d3b26;border-radius:18px;
+ background:linear-gradient(120deg,#17301f,#24512f);color:#eaffdf;
+ box-shadow:0 10px 18px rgba(20,50,28,.32)}
+.stats-top .st{flex:1;text-align:center;min-width:0}
+.stats-top .st b{display:block;font-size:1.35rem;line-height:1.05;color:#c9f7a8}
+.stats-top .st span{font-size:.82rem;opacity:.92;white-space:nowrap}
+.stats-top .st+.st{border-left:1.5px dashed rgba(201,247,168,.45)}
+</style>
+<script id="flora-stats-js">
+(function(){
+ if(document.getElementById('stats-top'))return;
+ var de=(document.documentElement.lang||'de').toLowerCase().indexOf('de')===0;
+ var isApp=/\/app\//.test(location.pathname)||document.getElementById('plantnet-consent');
+ /* Serie: Besuchstage in Folge, lokal */
+ var streak=1;
+ try{
+   var today=new Date(); today.setHours(0,0,0,0);
+   var saved=JSON.parse(localStorage.getItem('flora-streak')||'null');
+   if(saved&&saved.last){
+     var last=new Date(saved.last); last.setHours(0,0,0,0);
+     var diff=Math.round((today-last)/86400000);
+     streak=diff===0?(saved.days||1):diff===1?(saved.days||1)+1:1;
+   }
+   localStorage.setItem('flora-streak',JSON.stringify({last:today.toISOString(),days:streak}));
+ }catch(e){}
+ function counts(){
+   var names={},fams={};
+   document.querySelectorAll('.book-card').forEach(function(c){
+     if(c.dataset.name)names[c.dataset.name]=1;
+     if(c.dataset.family)fams[c.dataset.family]=1;});
+   if(!Object.keys(names).length){
+     document.querySelectorAll('.mini .name,.plant-card').forEach(function(c){
+       var n=(c.dataset&&c.dataset.name)||c.textContent.trim(); if(n)names[n]=1;
+       if(c.dataset&&c.dataset.family)fams[c.dataset.family]=1;});
+   }
+   return{arten:Object.keys(names).length,familien:Object.keys(fams).length};
+ }
+ var c=counts();
+ var arten=isApp&&c.arten?String(c.arten):'87.000+';
+ var familien=isApp&&c.familien?String(c.familien):(de?'alle':'all');
+ var bar=document.createElement('div');bar.id='stats-top';bar.className='stats-top';
+ bar.setAttribute('aria-label',de?'Deine Sammlung: Arten, Familien, Serie':'Your collection: species, families, streak');
+ bar.innerHTML='<div class="st"><b>🌿 '+arten+'</b><span>'+(de?'Arten':'Species')+'</span></div>'
+  +'<div class="st"><b>🌸 '+familien+'</b><span>'+(de?'Familien':'Families')+'</span></div>'
+  +'<div class="st"><b>🔥 '+streak+'</b><span>'+(de?(streak===1?'Tag Serie':'Tage Serie'):(streak===1?'day streak':'day streak'))+'</span></div>';
+ var logo=document.querySelector('.brand-logo-app');
+ var anchor=logo?logo.closest('div,header,section'):null;
+ if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(bar,anchor.nextSibling);
+ else{
+   var scene=document.querySelector('.garden-scene');
+   if(scene&&scene.parentNode)scene.parentNode.insertBefore(bar,scene);
+   else{
+     var hero=document.querySelector('.hero,main');
+     if(hero)hero.insertBefore(bar,hero.firstChild);
+     else document.body.insertBefore(bar,document.body.firstChild);
+   }
+ }
+})();
+</script>
+<!-- flora-stats-oben-v1 END -->
+
 </body></html>

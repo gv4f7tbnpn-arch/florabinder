@@ -1,0 +1,41 @@
+name: extract-arten
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract arten.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download arten-upload --pattern arten.zip --dir /tmp/dl
+          mkdir -p /tmp/x app/arten
+          unzip -q /tmp/dl/arten.zip -d /tmp/x
+          python3 - <<'PY'
+          import os, shutil, pathlib
+          src = pathlib.Path('/tmp/x')
+          files = [p for p in src.rglob('*') if p.is_file() and p.suffix.lower() == '.webp']
+          print('webp count:', len(files))
+          assert len(files) == 627, len(files)
+          for p in files:
+              rel = p.relative_to(src)
+              parts = rel.parts
+              if parts[:2] == ('app', 'arten'):
+                  rel = pathlib.Path(*parts[2:])
+              elif parts[:1] == ('arten',):
+                  rel = pathlib.Path(*parts[1:])
+              dest = pathlib.Path('app/arten') / rel
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(p, dest)
+          total = len([p for p in pathlib.Path('app/arten').rglob('*.webp')])
+          print('app/arten webp total:', total)
+          assert total == 627, total
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/arten
+          git commit -m "app/arten: 627 WebP hinzufuegen"
+          git push

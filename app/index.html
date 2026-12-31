@@ -695,7 +695,7 @@ if(t)return;t=setTimeout(function(){t=0;var r=pending;pending=[];try{cb(r,o);}ca
 this.observe=function(a,b){obs.observe(a,b);};
 this.disconnect=function(){obs.disconnect();if(t)clearTimeout(t);t=0;pending=[];};
 this.takeRecords=function(){return obs.takeRecords();};}
-Debounced.__floraPerf=1;window.MutationObserver=Debounced;})();</script></head>
+Debounced.__floraPerf=1;window.MutationObserver=Debounced;})();</script><style id="flora-ipad-wide-2026-12-31">@media(min-width:700px){.phone{max-width:min(96vw,1040px)!important;font-size:18px}.fg-house-grid{grid-template-columns:repeat(3,1fr)!important;gap:16px!important}.shop2-grid,.su-grid2{grid-template-columns:repeat(3,minmax(0,1fr))!important}.grid,.cards{grid-template-columns:repeat(4,1fr)!important}.tabbar button{font-size:15px!important;padding:10px 4px!important}.brand-logo-app,.head img{width:300px!important;height:110px!important;max-width:40vw!important}h2{font-size:34px!important}h3{font-size:24px!important}}</style></head>
 <body data-style="comic"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="leaf-icon" viewBox="0 0 64 64"><path d="M53 7C35 9 17 21 12.5 40c-1.4 6-.4 11 2 14C13 39 25 23 43 14.5 29 27 19 41 16.5 54.5c2.4.8 6.4.4 11-1.5C46 46 55 29 53 7Z" fill="#2e7d32" stroke="#14532d" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 53C24 38 35 25 48 14M24 42c5 0 9-1 13-4M20 48c4 1 8 1 12-1M31 32c4 0 8-1 11-4" fill="none" stroke="#d9f99d" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
 
 <!-- Aquarell-Bilder und botanische Tafeln: exakt wie Warteliste und Stil-Vorschau -->
@@ -1093,7 +1093,7 @@ body[data-style="bot"] .oh-slot .planted .pot-sign b{background:linear-gradient(
 <button type="button" class="su-cta ghost" onclick="window.protoPay&&protoPay('Season Pass für 9,99 €')">Season Pass wählen</button></div>
 </div>
 <div class="su-starter" id="starter-set">
-<div class="su-art art-bed-wood" role="img" aria-label="Holz-Hochbeet"></div>
+<div class="su-art art-gh-mint" role="img" aria-label="Gewächshaus und Deko"></div>
 <div><h3>Starter-Set · einmalig 9,99 €</h3>
 <p>5 Rahmen, 1 Gewächshaus, 2 Deko, 2 Töpfe plus 200 Blätter. Fixe, einfache Einsteiger-Stücke, einmal pro Konto, keine Pflanzenkarten.</p>
 <button type="button" class="su-cta" onclick="window.protoPay&&protoPay('Starter-Set für 9,99 €')">Starter-Set ansehen</button></div>
@@ -6137,6 +6137,98 @@ setTimeout(add,700);
 </script>
 <!-- flora-weltkarte-zoom-range-v2 END -->
 
+
+<style id="flora-regal-seitlich-css">
+/* Regal seitlich im Glashaus 2026-12-31: Regale stehen in Perspektive
+   an den Seitenwaenden, animiert, antippbar, keine Texte im Bild.
+   Darunter nur eine kleine dezente Info, schoen geschrieben, nicht fett.
+   Innenansicht: Gartenhaus-Hintergrund switcht mit, Regal real frontal.
+   Gaerten immersiv: Bild fuellt alles, Ecken/Dach nicht leer, rund. */
+.fg-inside-head{padding:10px 12px 6px}
+.fg-inside-head h3{font-size:18px}
+.fg-inside-head small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw;font-weight:600}
+.fg-room{margin:0 8px!important;border-radius:28px!important}
+.fg-room-bg{transform:scale(1.12);transform-origin:50% 42%}
+.fg-room[data-house="korbbluetler"] .fg-room-bg{transform:scale(1.24);transform-origin:50% 46%}
+.fg-room[data-house="kristall"] .fg-room-bg{transform:scale(1.30);transform-origin:50% 44%}
+.fg-room[data-house="kupfer"] .fg-room-bg{transform:scale(1.28);transform-origin:50% 44%}
+.fg-room[data-house="farnkugel"] .fg-room-bg{transform:scale(1.24);transform-origin:50% 44%}
+.fg-room[data-house="alpen"] .fg-room-bg,.fg-room[data-house="orchideen"] .fg-room-bg,
+.fg-room[data-house="rosen"] .fg-room-bg,.fg-room[data-house="tropen"] .fg-room-bg,
+.fg-room[data-house="tulpen"] .fg-room-bg,.fg-room[data-house="kraeuter"] .fg-room-bg,
+.fg-room[data-house="wueste"] .fg-room-bg{transform:scale(1.16);transform-origin:50% 44%}
+.fg-glass{background:
+ radial-gradient(ellipse 70% 34% at 50% -6%,rgba(255,246,200,.34),rgba(255,246,200,0) 70%),
+ radial-gradient(ellipse 46% 30% at 0% 0%,rgba(46,90,44,.34),rgba(46,90,44,0) 72%),
+ radial-gradient(ellipse 46% 30% at 100% 0%,rgba(46,90,44,.34),rgba(46,90,44,0) 72%),
+ linear-gradient(112deg,transparent 28%,rgba(255,255,255,.17) 42%,rgba(255,255,255,.03) 52%,transparent 66%),
+ linear-gradient(0deg,rgba(24,44,26,.26),transparent 30%),
+ radial-gradient(ellipse 120% 90% at 50% 46%,transparent 58%,rgba(20,38,22,.34) 100%);
+ animation:fg-light-breathe 7s ease-in-out infinite alternate}
+@keyframes fg-light-breathe{from{opacity:.82}to{opacity:1}}
+/* Stil switcht die ganze Szene mit (keine Stil-Mischung) */
+html[data-garden-style="comic"] .fg-room-bg,html[data-garden-style="comic"] .fg-shelf-img,
+html[data-garden-style="comic"] .fg-house-card img{filter:saturate(1.16) contrast(1.07)}
+html[data-garden-style="bot"] .fg-room-bg,html[data-garden-style="bot"] .fg-shelf-img,
+html[data-garden-style="bot"] .fg-house-card img{filter:sepia(.24) saturate(.92) contrast(1.03)}
+html[data-garden-style="aq"] .fg-room-bg,html[data-garden-style="aq"] .fg-shelf-img{filter:saturate(1.03)}
+/* Seitliche Regale an den Waenden */
+.fg-overview{perspective:720px}
+.fg-pick-wrap{top:16%!important;bottom:9%!important;width:58%!important}
+.fg-pick-wrap.left{left:-3%!important}.fg-pick-wrap.right{right:-3%!important}
+.fg-pick-wrap .fg-shelf-pick.left{transform-origin:left center;animation:fg-side-left 6.5s ease-in-out infinite alternate}
+.fg-pick-wrap .fg-shelf-pick.right{transform-origin:right center;animation:fg-side-right 6.5s ease-in-out infinite alternate}
+@keyframes fg-side-left{from{transform:rotateY(40deg) skewY(2.4deg)}to{transform:rotateY(36deg) skewY(2deg) translateY(-3px)}}
+@keyframes fg-side-right{from{transform:rotateY(-40deg) skewY(-2.4deg)}to{transform:rotateY(-36deg) skewY(-2deg) translateY(-3px)}}
+.fg-pick-unit .fg-shelf-img{filter:drop-shadow(10px 14px 14px rgba(30,20,5,.42)) brightness(1.02)}
+.fg-pick-wrap.right .fg-shelf-img{filter:drop-shadow(-10px 14px 14px rgba(30,20,5,.42)) brightness(1.02)}
+.fg-mini{width:46px!important}
+.fg-mini[data-row="0"]{width:38px!important}.fg-mini[data-row="1"]{width:43px!important}.fg-mini[data-row="2"]{width:48px!important}
+.fg-mini .fg-potplant{animation:fg-mini-sway 5.8s ease-in-out infinite alternate;transform-origin:50% 94%}
+@keyframes fg-mini-sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.fg-overview.fg-pulse .fg-pick-unit{filter:brightness(1.14)}
+/* Kleine dezente Info unter dem Bild, nicht fett, schoene Schrift */
+.fg-shelf-info{display:flex;justify-content:center;padding:8px 12px 2px}
+.fg-info-btn{border:0;background:none;color:#cfe0bd;font-family:"FloraBinder Welcome",var(--flora-hand),cursive!important;
+ font-size:20px!important;font-weight:400!important;letter-spacing:.02em;padding:4px 14px;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;opacity:.92}
+.fg-info-btn:active{opacity:1;color:#fff3da}
+/* Frontal: real frontal, gross, kein Drehen */
+.fg-shelf-unit{left:2%!important;right:2%!important;top:10%!important;bottom:4%!important}
+.fg-slot .fg-sign{font-size:11px;max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Pflanzenmenue kleiner, nichts abgeschnitten */
+.fg-inside .fg-menu{margin:8px 12px 12px}
+.fg-menu{padding:8px 10px 7px!important;border-radius:16px}
+.fg-menu h3{display:none!important}
+.fg-strip{display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px;overflow:visible!important}
+.fg-item{flex:none!important;width:auto!important;min-width:0;padding:5px 2px 3px;border-radius:30px 30px 12px 12px;touch-action:none!important}
+.fg-item .fg-potplant{width:46px!important;margin:0 auto}
+.fg-item span{font-size:11px;margin-top:2px;white-space:nowrap}
+.fg-item small{display:none}
+.fg-teaser{display:flex;align-items:center;justify-content:center;text-align:center}
+.fg-teaser-txt{font-size:11px;line-height:1.25;color:#f0d9a8;font-weight:700}
+.fg-menu-note{margin:6px 2px 0;text-align:center;color:#f3e3bd;font-family:"FloraBinder Welcome",var(--flora-hand),cursive!important;
+ font-size:17px!important;font-weight:400!important;line-height:1.25}
+/* Garten immersiv: fuellt ganzes Bild, runde Ecken, keine leeren Raender.
+   Festes Seitenverhaeltnis, damit Beet-Zonen in allen Stilen exakt sitzen. */
+.fg-scene{height:auto!important;aspect-ratio:366/400;max-height:440px;border-radius:28px!important}
+.fg-schreber-img{object-position:50% 50%}
+html[data-garden-style="comic"] .fg-schreber-img,
+html[data-garden-style="bot"] .fg-schreber-img{transform:scale(1.07)!important;transform-origin:50% 100%}
+.fg-schreber-img{transform:scale(1.07)!important;transform-origin:50% 100%}
+.fg-scene::after{display:none!important}
+.fg-scene::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:28px;
+ background:radial-gradient(ellipse 46% 26% at 0% 0%,rgba(40,80,40,.20),rgba(40,80,40,0) 72%),
+ radial-gradient(ellipse 46% 26% at 100% 0%,rgba(40,80,40,.20),rgba(40,80,40,0) 72%),
+ radial-gradient(ellipse 120% 92% at 50% 44%,transparent 62%,rgba(22,42,24,.26) 100%),
+ linear-gradient(0deg,rgba(22,42,24,.18),transparent 22%)}
+.fg-house-card img{border-radius:14px;background:linear-gradient(180deg,#dcefd2,#f3ecd2 62%,#cfe3b8)}
+@media (prefers-reduced-motion:reduce){
+ .fg-pick-wrap .fg-shelf-pick.left,.fg-pick-wrap .fg-shelf-pick.right,
+ .fg-mini .fg-potplant,.fg-glass{animation:none!important}
+ .fg-pick-wrap .fg-shelf-pick.left{transform:rotateY(45deg) skewY(2.4deg)}
+ .fg-pick-wrap .fg-shelf-pick.right{transform:rotateY(-45deg) skewY(-2.4deg)}}
+</style>
 <style id="flora-grossumbau-css">/* FloraBinder Großumbau 2026-12-30: Garten, Häuser, Regale, Shop.
    Keine Kartenform, keine permanenten Platzhalter-Schilder, keine Beet-Reste. */
 .fg-wrap{--fg-ink:#23402c;--fg-wood:#8a5a33;--fg-wood2:#a9743f;--fg-paper:#fffaf0;--fg-green:#2e6b3e}
@@ -6632,13 +6724,13 @@ var POTS=[
  {id:"kristall",de:"Kristall",en:"Crystal",price:700}
 ];
 var DECO=[
- {id:"laterne",de:"Kristall-Laterne",en:"Crystal Lantern",price:400,x:36,y:50.5,w:24,
+ {id:"laterne",de:"Kristall-Laterne",en:"Crystal Lantern",price:400,x:30,y:44,w:36,
   dde:"Warm leuchtend am Weg, fest auf dem Boden.",den:"Warmly glowing by the path, firmly grounded."},
  {id:"terrarium",de:"Terrarium-Laterne",en:"Terrarium Lantern",price:600,x:0,y:0,w:40,
   dde:"Kleines Glasgärtchen mit goldenem Dach.",den:"Little glass garden with a golden roof."},
- {id:"rosenbogen",de:"Rosenbogen-Bank",en:"Rose Arch Bench",price:800,x:11,y:50.5,w:52,
+ {id:"rosenbogen",de:"Rosenbogen-Bank",en:"Rose Arch Bench",price:800,x:13,y:47,w:52,
   dde:"Dein ruhiger Lieblingsplatz unter Rosen.",den:"Your quiet favorite place under roses."},
- {id:"brunnen",de:"Blütenbrunnen",en:"Flower Fountain",price:1200,x:84,y:50.5,w:50,
+ {id:"brunnen",de:"Blütenbrunnen",en:"Flower Fountain",price:1200,x:86,y:45,w:50,
   dde:"Plätschert angenehm in der Gartenmitte.",den:"Babbles pleasantly in the middle of the garden."}
 ];
 /* 20 freie Gartenplätze: zwei Reihen entlang Weg und Wiese, Abstand für Schilder.
@@ -6655,17 +6747,31 @@ var SPOTS=[];
    Zaunlinie hinten y=43.5, vorne y=96.5. Erdbeete als Polygone aus
    dem Szenenbild vermessen (Rasterpruefung): im Beet = ohne Topf in
    Erde, sonst Topf. Groesse/Schatten/Z folgen der Perspektive. */
-var FIELD={xMin:5,xMax:95,yMin:43.5,yMax:96.5,max:20};
-var BEDS=[
+var FIELD={xMin:4,xMax:96,yMin:36.5,yMax:96.5,max:20};
+/* Beet-Ecken im Szenenbild vermessen (alle drei Stile gleiche Komposition).
+   Abbildung aufs feste Szenenformat 366x400 mit object-fit:cover:
+   Aquarell 720x810 -> x gleich, y*1.0294-1.469.
+   Comic/Botanik 640x640 -> x*1.0929-4.645, y gleich.
+   Markierte Zonen und inBed() nutzen immer den aktuellen Stil. */
+var BEDS_IMG=[
  [[37,52.8],[93,52.8],[94,56.2],[35.5,56.2]],
  [[29.5,60.4],[95,60.4],[95.8,65.2],[27,65.2]],
  [[18,70.4],[95.8,70.4],[96.6,76.8],[15.5,76.8]],
  [[7,81.4],[96.8,81.4],[97.4,90.6],[4.5,90.6]]];
+function bedsNow(){var st=style();
+ /* Szene 1.07 um Unterkante skaliert: Zaun rueckt nach hinten/oben,
+    mehr Spielraum davor. Zonen rechnen dieselbe Abbildung mit. */
+ return BEDS_IMG.map(function(poly){return poly.map(function(q){
+  var x=st==="aq"?q[0]:q[0]*1.0929-4.645;
+  var y=st==="aq"?q[1]*1.0294-1.469:q[1];
+  return [Math.round((50+1.07*(x-50))*10)/10,
+          Math.round((100+1.07*(y-100))*10)/10];});});}
+var BEDS=BEDS_IMG;
 function clampN(v,a,b){return Math.max(a,Math.min(b,v));}
 function depthT(y){return clampN((y-FIELD.yMin)/(FIELD.yMax-FIELD.yMin),0,1);}
 function depthScale(y){return .5+Math.pow(depthT(y),1.12)*.82;}
 function depthZ(y){return 20+Math.round(depthT(y)*70);}
-function inBed(x,y){return BEDS.some(function(poly){var inside=false;
+function inBed(x,y){return bedsNow().some(function(poly){var inside=false;
  for(var i=0,j=poly.length-1;i<poly.length;j=i++){
   var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
   if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;}
@@ -6688,6 +6794,10 @@ function migrateGarden(){if(!state.garden)state.garden={};
   e.y=Math.round(c.y*10)/10;e.mode=inBed(e.x,e.y)?"bed":"pot";});}
 var lastPlacedKey=null;
 function name(o){return DE?o.de:o.en;}
+var SHORT_DE={sonnenblume:"Sonnenblume",orchidee:"Orchidee",edelweiss:"Edelweiß"};
+var SHORT_EN={sonnenblume:"Sunflower",orchidee:"Orchid",edelweiss:"Edelweiss"};
+function shortName(p){if(!p)return "";var m=DE?SHORT_DE:SHORT_EN;
+ return m[p.id]||name(p).replace(/^(Gewöhnliche|Alpen-|Phalaenopsis-)/,"").replace(/\s*\(Gattung\)/,"");}
 function euro(leaves){var v=leaves/200;return DE?v.toFixed(2).replace(".",","):v.toFixed(2);}
 function fmt(n){return n.toLocaleString(DE?"de-AT":"en-US");}
 function priceHTML(p){if(!p)return '<span class="fg-price free">'+T.free+'</span>';
@@ -6700,14 +6810,24 @@ function load(){try{state=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e
  if(state.houses)delete state.houses.favoriten;
  state.ownedDeco=state.ownedDeco||["brunnen","rosenbogen"];
  state.ownedPots=state.ownedPots||["terracotta-standard"];
+ /* TEST-FREISCHALTUNG 2026-12-31 (Constantin): Haeuser, Deko, Toepfe,
+    Abo/Stile fuer den Test offen. Kauf-Logik kommt spaeter getrennt
+    ins Final; Preise bleiben angezeigt, nur Besitz ist im Test an.
+    Zum Final diese drei Zeilen entfernen. */
+ state.ownedHouses=HOUSES.map(function(h){return h.id;});
+ state.ownedDeco=DECO.map(function(d){return d.id;});
+ state.ownedPots=POTS.map(function(p){return p.id;});
+ [["brunnen",84,50.5],["rosenbogen",11,50.5],["laterne",36,50.5]].forEach(function(o){
+  var q=state.decoPos&&state.decoPos[o[0]];
+  if(q&&q.x===o[1]&&q.y===o[2])delete state.decoPos[o[0]];});
  state.garden=state.garden||{};state.houses=state.houses||{};state.decoPos=state.decoPos||{};migrateGarden();
  state.plantPot=state.plantPot||{};state.firstFree=state.firstFree||false;
  return state;}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 load();
 function style(){var s="";try{s=localStorage.getItem("flora-style")||"";}catch(e){}
- if(s==="bot"||document.body.dataset.style==="bot")return "bot";
- if(s==="comic"||document.body.dataset.style==="comic")return "comic";return "aq";}
+ if(s==="bot"||s==="aq"||s==="comic")return s;
+ return document.body.dataset.style==="bot"?"bot":"aq";}
 function plantImg(pid){var p=plantById(pid);var a=FG_ASSETS["pflanze-"+style()+"-"+pid];if(a)return a;return "arten/garten-"+style()+"/"+((p&&p.img)||pid)+".webp";}
 function potLayer(pot,part){var st=style()==="bot"?"bot":"aq";
  var k="topf-"+st+"-"+pot+"-"+part;if(!A[k])k="topf-aq-"+pot+"-"+part;return img(k);}
@@ -6781,7 +6901,10 @@ function fixStatsBar(){var bar=document.getElementById("stats-top");if(!bar)retu
  var c=collectionStats(),bs=bar.querySelectorAll(".st b");
  if(bs[0])bs[0].textContent=String(c.species);
  if(bs[1])bs[1].textContent=String(c.families);}
-function menuHTML(context){return '<div class="fg-menu"><h3>'+esc(context==="inside"?T.menuInside:T.menuGarden)+'</h3><div class="fg-strip">'+PLANTS.filter(function(p){return p.collected;}).map(function(p){return '<button type="button" class="fg-item'+(selectedPlant===p.id?" selected":"")+'" data-plant="'+p.id+'" aria-label="'+esc(name(p))+'">'+potPlantHTML(p.id)+'<span>'+esc(name(p))+'</span><small>'+esc(DE?p.famDe:p.famEn)+'</small></button>';}).join("")+'<div class="fg-item fg-teaser" aria-hidden="true"><span class="fg-teaser-txt">'+(DE?"+101 Arten noch finden":"+101 species still to find")+"</span></div>"+'</div></div>';}function scrollSchreber(){var s=document.getElementById("fg-schreber");if(s)s.scrollIntoView({behavior:"smooth",block:"start"});}
+function menuHTML(context){var note=context==="inside"
+  ?(DE?"Pflanze aufs Regal ziehen · frei sortieren":"Drag a plant onto the shelf · sort freely")
+  :(DE?"Pflanze in den Garten ziehen · frei sortieren":"Drag a plant into the garden · sort freely");
+ return '<div class="fg-menu"><div class="fg-strip">'+PLANTS.filter(function(p){return p.collected;}).map(function(p){return '<button type="button" class="fg-item'+(selectedPlant===p.id?" selected":"")+'" data-plant="'+p.id+'" aria-label="'+esc(name(p))+'">'+potPlantHTML(p.id)+'<span>'+esc(shortName(p))+'</span></button>';}).join("")+'<div class="fg-item fg-teaser" aria-hidden="true"><span class="fg-teaser-txt">'+(DE?"+101<br>noch finden":"+101<br>to find")+'</span></div></div><p class="fg-menu-note">'+note+'</p></div>';}function scrollSchreber(){var s=document.getElementById("fg-schreber");if(s)s.scrollIntoView({behavior:"smooth",block:"start"});}
 function buildGarden(){var scene=document.querySelector(".garden-scene");
  gardenSection=scene?scene.closest("section"):document.getElementById("view-garten")||document.getElementById("garden");
  if(!gardenSection)return;
@@ -6799,7 +6922,7 @@ function buildGarden(){var scene=document.querySelector(".garden-scene");
  '<span class="fg-bird" style="top:9%"><svg viewBox="0 0 26 12"><path d="M1 8 Q7 2 13 8 Q19 2 25 8"/></svg></span>'+
  '<span class="fg-butterfly" style="left:20%;top:38%"><i></i><i></i></span>'+
  '<span class="fg-butterfly" style="left:74%;top:42%;animation-delay:-5s"><i></i><i></i></span></div>'+
- '<svg class="fg-field-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+'<polygon class="fg-guide-field" points="5,43.5 95,43.5 97,96.5 3,96.5"/>'+BEDS.map(function(p){return '<polygon class="fg-guide-bed" points="'+p.map(function(q){return q[0]+','+q[1];}).join(' ')+'"/>';}).join('')+'</svg><div id="fg-deco-layer"></div><div id="fg-spots-layer"></div></div>'+
+ '<svg class="fg-field-guide" id="fg-field-guide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+'<polygon class="fg-guide-field" points="3,36.5 97,36.5 98,96.5 2,96.5"/>'+bedsNow().map(function(p){return '<polygon class="fg-guide-bed" points="'+p.map(function(q){return q[0]+','+q[1];}).join(' ')+'"/>';}).join('')+'</svg><div id="fg-deco-layer"></div><div id="fg-spots-layer"></div></div>'+
  '<div id="fg-menu-slot">'+menuHTML("garden")+'</div>'+
  '<p class="fg-enter-stats">'+T.stats+'</p></div>';
  gardenSection.innerHTML="";gardenSection.appendChild(wrap);
@@ -6822,14 +6945,13 @@ function renderDeco(){var layer=document.getElementById("fg-deco-layer");if(!lay
   var owned=state.ownedDeco.indexOf(d.id)>=0;var pos=decoPosOf(d);
   return '<button type="button" class="fg-deco" data-deco="'+d.id+'" style="left:'+pos.x+'%;top:'+pos.y+'%;width:'+decoWidth(d,pos.y)+'px;z-index:'+(depthZ(pos.y)-1)+';--t:'+depthT(pos.y).toFixed(3)+';'+(owned?"":"opacity:.72;filter:grayscale(.35)")+'" aria-label="'+esc(name(d))+'">'+
   '<span class="fg-deco-pic"><i class="fg-ground"></i>'+(d.id==="brunnen"?'<i class="fg-ripple-deco"></i>':"")+'<img alt="" loading="eager" decoding="async" decoding="async" src="'+img("deko-"+d.id)+'">'+
-  (owned?"":'<span class="fg-price-tag">'+fmt(d.price)+' '+T.leaves+'</span>')+'</span></button>';}).join("");
+  '</span></button>';}).join("");
  layer.querySelectorAll(".fg-deco").forEach(function(b){
   var d=DECO.filter(function(x){return x.id===b.dataset.deco;})[0];
   var owned=state.ownedDeco.indexOf(d.id)>=0;
-  if(owned)bindDecoDrag(b,d);
+  bindDecoDrag(b,d);
   b.addEventListener("click",function(){
    if(b.dataset.dragged&&Date.now()-+b.dataset.dragged<350)return;
-   if(state.ownedDeco.indexOf(d.id)<0){buySheet("deco",d);return;}
    if(d.id==="brunnen"){var snd=document.getElementById("fg-sound");if(snd)snd.click();}
    infoSheet(name(d),DE?d.dde:d.den);});});}
 /* Deko frei ziehen, Tiefe live: hinten kleiner, vorne groesser */
@@ -6880,7 +7002,7 @@ function gardenPlantInner(pid,pot,x,y,idx){
  return '<span class="fg-depth-inner" data-mode="'+mode+'" style="--t:'+t.toFixed(3)+
   ';--sway:'+dur+'s;--delay:'+delay+'s">'+inner+
   '<span class="fg-ground-sign'+(x>72?" flip":"")+'" style="font-size:'+signFs+'px">'+
-  esc(name(plantById(pid)))+'</span></span>';}
+  esc(shortName(plantById(pid)))+'</span></span>';}
 function renderSpots(){var layer=document.getElementById("fg-spots-layer");if(!layer)return;
  migrateGarden();
  layer.innerHTML=gardenEntries().map(function(e,idx){
@@ -6928,12 +7050,15 @@ function placeGardenFree(pid,x,y,existingKey){
   x:Math.round(pos.x*10)/10,y:Math.round(pos.y*10)/10,mode:mode};
  lastPlacedKey=key;save();selectedPlant=null;sfx("drop");
  toastMsg((mode==="bed"?T.placedBed:T.placedPot)
-  .replace("{name}",name(plantById(pid))));
+  .replace("{name}",shortName(plantById(pid))));
  renderSpots();refreshMenus();return true;}
 function refreshMenus(){var scene=document.getElementById("fg-scene");if(scene)scene.classList.toggle("fg-choosing",!!selectedPlant);var slot=document.getElementById("fg-menu-slot");
  if(slot){slot.innerHTML=menuHTML("garden");bindMenu(slot,"garden");}
  var im=document.getElementById("fg-inside-menu");
- if(im){if(insideHouse&&insideView!=="shelf"){im.innerHTML='<div class="fg-inside-hint">'+T.tapShelf+'</div>';}
+ if(im){if(insideHouse&&insideView!=="shelf"){im.innerHTML='<div class="fg-shelf-info"><button type="button" class="fg-info-btn" id="fg-shelf-info">'+(DE?"Tippe ein Regal an":"Tap a shelf")+'</button></div>';
+    var ib=document.getElementById("fg-shelf-info");
+    if(ib)ib.addEventListener("click",function(){var o=document.querySelector(".fg-overview");
+     if(o){o.classList.add("fg-pulse");setTimeout(function(){o.classList.remove("fg-pulse");},650);}});}
   else{im.innerHTML=menuHTML("inside");bindMenu(im,"inside");}}}
 function bindGarden(){var slot=document.getElementById("fg-menu-slot");
  if(slot)bindMenu(slot,"garden");}
@@ -6960,7 +7085,8 @@ function countSide(hid,side){return Object.keys(shelfState(hid)[side]).length;}
 function openInside(hid){ensureInside();insideHouse=hid;insideSide="links";insideView="overview";insideBusy=false;lastPop=null;selectedPlant=null;
  var h=houseById(hid);
  document.getElementById("fg-inside-title").textContent=name(h);
- document.getElementById("fg-inside-sub").textContent=(h.cat==="theme"?T.theme:T.family+" "+h.cat)+" · "+(DE?h.dde:h.den);
+ document.getElementById("fg-inside-sub").textContent="";
+ document.getElementById("fg-room").dataset.house=hid;
  document.getElementById("fg-room-bg").src=img("innen-"+hid);
  document.getElementById("fg-inside").classList.add("open");
  document.body.style.overflow="hidden";sfx("door");renderInside();refreshMenus();}
@@ -7001,7 +7127,7 @@ function renderInside(){if(!insideHouse)return;var _pb=document.getElementById("
    rows.forEach(function(y,row){colsByRow[row].forEach(function(x,col){var idx=row*2+col;
     var pl=shelfState(insideHouse)[side][idx];
     if(pl)ohtml+='<span class="fg-mini" data-row="'+row+'" data-mini-plant="'+pl.plant+'" data-side="'+side+'" style="left:'+x+'%;top:'+y+'%">'+potPlantHTML(pl.plant,pl.pot,false)+'</span>';});});
-   ohtml+='</span></button><span class="fg-sign fg-pick-sign">'+(side==="links"?T.left:T.right)+" · "+countSide(insideHouse,side)+'/6</span></div>';});
+   ohtml+='</span></button></div>';});
   ohtml+='</div>';shelves.innerHTML=ohtml;renderRoomDeco();
   shelves.querySelectorAll("[data-pick]").forEach(function(b){
    b.addEventListener("click",function(){pickShelf(b.dataset.pick);});});
@@ -7010,7 +7136,7 @@ function renderInside(){if(!insideHouse)return;var _pb=document.getElementById("
  rows.forEach(function(y,row){html+='<div class="fg-shelf" style="top:'+y+'%">';
   colsByRow[row].forEach(function(x,col){var idx=row*2+col;var pl=shelfState(insideHouse)[insideSide][idx];
    html+='<button type="button" class="fg-slot'+(lastPop===idx?" fg-pop":"")+'" data-row="'+row+'" data-slot="'+idx+'" style="left:'+x+'%" aria-label="'+(insideSide==="links"?T.left:T.right)+' '+(idx+1)+'">'+
-   (pl?'<span data-placed-plant="'+pl.plant+'" data-slot-idx="'+idx+'">'+potPlantHTML(pl.plant,pl.pot,true)+'<span class="fg-sign">'+esc(name(plantById(pl.plant)))+'</span></span>':"")+
+   (pl?'<span data-placed-plant="'+pl.plant+'" data-slot-idx="'+idx+'">'+potPlantHTML(pl.plant,pl.pot,true)+'<span class="fg-sign">'+esc(shortName(plantById(pl.plant)))+'</span></span>':"")+
    '</button>';});
   html+='</div>';});html+='</div>';
  shelves.innerHTML=html;renderRoomDeco();lastPop=null;
@@ -7113,9 +7239,7 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
  el.addEventListener("pointermove",function(e){if(pid!==e.pointerId)return;
   var dx=e.clientX-sx,dy=e.clientY-sy;
   if(!dragging){var need=info.placed?7:12;
-   if(info.placed){if(Math.hypot(dx,dy)<need)return;}
-   else if(info.context==="garden"){if(dy>-8||Math.hypot(dx,dy)<need)return;}
-   else if(Math.abs(dy)<need||Math.abs(dx)>Math.abs(dy))return;
+   if(Math.hypot(dx,dy)<(info.placed?7:10))return;
    dragging=true;dragMoved=true;closeSheet();sfx("drag");
     ghost=document.createElement("div");ghost.className="fg-ghost-el";
     if(info.context==="garden"){ghost.classList.add("fg-ghost-depth","fg-scene-ghost");
@@ -7162,7 +7286,11 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
    return;}
   var sel=".fg-slot";
   var best=null,bs=1e18,bd=1e18;
-  document.querySelectorAll(sel).forEach(function(t){var r=t.getBoundingClientRect();
+  document.querySelectorAll(sel).forEach(function(t){
+   if(info.context==="inside"&&!info.placed){
+    var occ0=shelfState(insideHouse)[insideSide][+t.dataset.slot];
+    if(occ0)return;}
+   var r=t.getBoundingClientRect();
    var cx=r.left+r.width/2,cy=r.top+r.height/2;
    var dist=Math.hypot(e.clientX-cx,e.clientY-cy);
    var outX=Math.max(r.left-e.clientX,0,e.clientX-r.right);
@@ -7187,7 +7315,7 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
   if(gap)gap.remove();gap=null;el.classList.remove("fg-drag-source");
   if(dropTarget)dropOn(info,dropTarget);
   dragging=false;
-  setTimeout(function(){dragMoved=false;},60);}
+  setTimeout(function(){dragMoved=false;},420);}
  el.addEventListener("pointerup",end);
  el.addEventListener("pointercancel",end);}
 function dropOn(info,target){
@@ -7282,12 +7410,19 @@ function cleanTexts(){var repl=DE?[
 /* Stilwechsel: Pflanzen/Töpfe neu zeichnen, ein Bild je Pflanze */
 document.addEventListener("click",function(e){
  if(e.target.closest&&e.target.closest("#style-comic,#style-bot,[data-style]")){
-  setTimeout(function(){renderSpots();if(insideHouse)renderInside();refreshMenus();},350);}},true);
+  setTimeout(function(){var g=document.getElementById("fg-field-guide");
+   if(g)g.innerHTML='<polygon class="fg-guide-field" points="3,36.5 97,36.5 98,96.5 2,96.5"/>'+bedsNow().map(function(p){return '<polygon class="fg-guide-bed" points="'+p.map(function(q){return q[0]+','+q[1];}).join(' ')+'"/>';}).join('');
+   renderSpots();if(insideHouse)renderInside();refreshMenus();},350);}},true);
 /* Animationen pausieren, wenn Garten nicht sichtbar ist */
 document.addEventListener("visibilitychange",function(){
  document.body.classList.toggle("fg-paused",document.hidden);
  if(document.hidden)fountainStop();});
-function init(){cleanTexts();buildGarden();buildShop();
+function testAbo(){["abo-premium","abo-basic","abo-season"].forEach(function(id){
+   var c=document.getElementById(id);if(!c)return;
+   c.querySelectorAll(".su-cta").forEach(function(b){
+    b.textContent=DE?"Im Test aktiv":"Active in test";
+    b.disabled=true;b.removeAttribute("onclick");});});}
+function init(){cleanTexts();buildGarden();buildShop();testAbo();
  /* späte Alt-Skripte dürfen keine Beete zurückbringen: einmal nachprüfen */
  setTimeout(function(){cleanTexts();fixStatsBar();
   if(!document.getElementById("fg-wrap"))buildGarden();

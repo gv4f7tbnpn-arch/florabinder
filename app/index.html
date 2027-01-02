@@ -7137,7 +7137,39 @@ function bedsNow(){return BEDS_IMG;}
 var BEDS=BEDS_IMG;
 function clampN(v,a,b){return Math.max(a,Math.min(b,v));}
 function depthT(y){return clampN((y-FIELD.yMin)/(FIELD.yMax-FIELD.yMin),0,1);}
-function depthScale(y){return .34+Math.pow(depthT(y),1.35)*1.18;}
+function depthScale(y){return .52+Math.pow(depthT(y),1.25)*.73;}
+/* Realistische Groesse je Art: Baum gross, Strauch mittel-gross,
+   hohe Blume mittel, kleine Bodenpflanze klein. Nicht uebertrieben. */
+var FLORA_REAL_SIZE={
+ tree:["quercus-robur","betula-pendula","picea-abies","sorbus-aucuparia",
+  "carpinus-betulus","acer-pseudoplatanus","fraxinus-excelsior",
+  "fagus-sylvatica","acer-campestre","tilia-cordata",
+  "aesculus-hippocastanum","juglans-regia","salix-caprea"],
+ shrub:["rosa-canina","hydrangea-macrophylla","monstera-deliciosa",
+  "syringa-vulgaris","sambucus-nigra","corylus-avellana",
+  "crataegus-monogyna","prunus-spinosa","salvia-rosmarinus",
+  "fuchsia-magellanica","hedera-helix"],
+ tall:["sonnenblume","digitalis-purpurea","delphinium-elatum",
+  "alcea-rosea","verbascum-thapsus","heracleum-sphondylium",
+  "filipendula-ulmaria","symphyotrichum-novi-belgii",
+  "anthriscus-sylvestris","cirsium-vulgare","daucus-carota",
+  "alliaria-petiolata","lupinus-polyphyllus","iris-germanica",
+  "dahlia-pinnata","echinacea-purpurea","paeonia-officinalis",
+  "urtica-dioica","cichorium-intybus","sanguisorba-officinalis"],
+ small:["bellis-perennis","edelweiss","crocus-vernus","galanthus-nivalis",
+  "viola-odorata","viola-arvensis","primula-vulgaris","myosotis-sylvatica",
+  "fragaria-vesca","thymus-vulgaris","trifolium-repens","glechoma-hederacea",
+  "oxalis-acetosella","hepatica-nobilis","anemone-nemorosa",
+  "convallaria-majalis","galium-odoratum","plantago-major",
+  "plantago-lanceolata","lotus-corniculatus","potentilla-anserina",
+  "capsella-bursa-pastoris","tussilago-farfara","geranium-robertianum",
+  "taraxacum-officinale","galium-verum"]};
+function realSizeFactor(pid){
+ if(FLORA_REAL_SIZE.tree.indexOf(pid)>=0)return 1.42;
+ if(FLORA_REAL_SIZE.shrub.indexOf(pid)>=0)return 1.2;
+ if(FLORA_REAL_SIZE.tall.indexOf(pid)>=0)return 1.04;
+ if(FLORA_REAL_SIZE.small.indexOf(pid)>=0)return .68;
+ return .92;}
 function depthZ(y){return 20+Math.round(depthT(y)*70);}
 function inBed(x,y){return bedsNow().some(function(poly){var inside=false;
  for(var i=0,j=poly.length-1;i<poly.length;j=i++){
@@ -7623,7 +7655,7 @@ function gardenPlantInner(pid,pot,x,y,idx,showSign,mode){
  var dur=(6.4+((idx*37)%29)/10).toFixed(1);
  var delay=(-(((performance.now()/1000)+idx*1.37)%(2*dur))).toFixed(2);
  var inner=mode==="bed"?soilPlantHTML(pid):potPlantHTML(pid,pot,false);
- var signFs=(2.9+2.9*depthScale(y)).toFixed(1);var signOp=(.84+.16*t).toFixed(2);
+ var signFs=(7.5+2.5*t).toFixed(1);var signOp=(.84+.16*t).toFixed(2);
  return '<span class="fg-depth-inner" data-mode="'+mode+'" style="--t:'+t.toFixed(3)+
   ';--sway:'+dur+'s;--delay:'+delay+'s">'+inner+
   (showSign===false?"":'<span class="fg-ground-sign'+(x>72?" flip":"")+'" style="font-size:'+signFs+'px;opacity:'+signOp+'">'+
@@ -7633,7 +7665,7 @@ function renderSpots(){var layer=document.getElementById("fg-spots-layer");if(!l
  var entries=gardenEntries(),signOwner={};
  entries.forEach(function(e){signOwner[e.plant]=e.key;});
  layer.innerHTML=entries.map(function(e,idx){
-  var w=Math.round(56*depthScale(e.y));
+  var w=Math.round(42*depthScale(e.y)*realSizeFactor(e.plant));
   return '<button type="button" class="fg-free-plant'+(e.key===lastPlacedKey?" fg-just-placed":"")+
    '" data-key="'+e.key+'" data-plant="'+e.plant+'" data-mode="'+e.mode+'" style="left:'+e.x+'%;top:'+e.y+
    '%;width:'+w+'px;z-index:'+depthZ(e.y)+'" aria-label="'+esc(name(plantById(e.plant)))+'">'+
@@ -11517,10 +11549,10 @@ html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
 .su-badge,.su-pack button,.su-cta{background:#245c36!important;color:#fff!important;border-color:#245c36!important}
 .warn,.source-box{font-size:13px!important;line-height:1.35!important;padding:10px 12px!important}
 /* Pflanze + Schild lesbar, ohne Topf Staengel in Erde */
-.fg-free-plant{width:min(36vw,160px)!important;min-width:104px!important}
-.fg-free-plant.fg-size-t,.fg-bedplant.fg-size-t{width:min(46vw,200px)!important}
-.fg-free-plant.fg-size-w{width:min(33vw,146px)!important}
-.fg-free-plant.fg-size-m{width:min(28vw,122px)!important}
+.fg-free-plant{min-width:0!important}
+
+
+
 .fg-sign,.fg-ground-sign,.fg-pick-sign{font-size:12.5px!important;line-height:1.15!important;background:rgba(255,250,235,.97)!important;color:#173d24!important;border:1px solid #4d7a52!important;border-radius:7px!important;padding:3px 7px!important;white-space:nowrap}
 .fg-bedplant .bp-plant{bottom:-3%!important}
 .fg-bedplant .bp-soil{height:25%!important}
@@ -11885,7 +11917,7 @@ function fix(){
     setTimeout(function(){copy.textContent=DE?'Bericht kopieren':'Copy report';},2200);});},true);}
  document.querySelectorAll('.fg-free-plant').forEach(function(b){
   var top=parseFloat(b.style.top)||55;
-  var w=Math.round(Math.max(74,Math.min(148,64+(top-38)*1.55)));
+  var pid=b.dataset.plant||'';var fac=/quercus|betula|picea|sorbus|carpinus|acer|fraxinus|fagus|tilia|aesculus|juglans|salix/.test(pid)?1.35:/rosa-canina|hydrangea|monstera|syringa|sambucus|corylus|crataegus|prunus|rosmarinus|fuchsia|hedera/.test(pid)?1.15:/bellis|edelweiss|crocus|galanthus|viola|primula|myosotis|fragaria|thymus|trifolium-repens|glechoma|oxalis|hepatica|anemone|convallaria|plantago|lotus|potentilla|capsella|tussilago|taraxacum/.test(pid)?.68:/sonnenblume|digitalis|delphinium|alcea|verbascum|heracleum|filipendula|symphyotrichum|anthriscus|cirsium|daucus|alliaria|lupinus|iris|dahlia|echinacea|paeonia/.test(pid)?1.04:.92;var w=Math.round(Math.max(22,Math.min(76,(30+(top-38)*.45)*fac)));
   b.style.setProperty('width',w+'px','important');});
  document.querySelectorAll('#set-vol').forEach(function(v){
   var box=v.closest('.set-box');if(!box)return;
@@ -11934,5 +11966,29 @@ function fix(){
 setInterval(fix,1500);fix();})();
 </script>
 <!-- flora-rest-2027-01-02 END -->
+<!-- flora-realistische-groesse-2027-01-02 --><style>
+/* Schild klein am Topf/ Boden, verdeckt Pflanze nicht, creme statt Braun */
+.fg-free-plant .fg-sign,.fg-free-plant .fg-ground-sign{
+ position:absolute!important;left:76%!important;right:auto!important;
+ bottom:0!important;transform:rotate(-2deg)!important;z-index:6;
+ background:rgba(255,250,240,.92)!important;color:#23402c!important;
+ border:1px solid rgba(90,130,80,.65)!important;border-radius:4px!important;
+ padding:.12em .45em!important;font-weight:700!important;line-height:1.15!important;
+ white-space:nowrap!important;box-shadow:1px 2px 4px rgba(35,50,22,.28)!important}
+.fg-free-plant .fg-ground-sign.flip{left:auto!important;right:76%!important;
+ transform:rotate(2deg)!important}
+.fg-free-plant .fg-ground-sign:before{display:none!important}
+/* Zieh-Geist nicht riesig */
+.fg-ghost-el{width:56px!important}
+/* Deko-Status gruen statt Braun */
+.fg-deco-item small.fg-deco-state,.fg-item small{color:#2e6b3e!important}
+/* flora-toast-fix: Toast verdeckt Statistik nicht */
+.toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 150px)!important;left:50%!important;right:auto!important;transform:translate(-50%,12px)!important;z-index:900!important}
+.toast.show{transform:translate(-50%,0)!important}
+.fg-free-plant .fg-sign,.fg-free-plant .fg-ground-sign{font-size:9.5px!important}
+/* flora-shop-boxen-weg: Gratis/Basic/Premium-Boxen raus, Bestimmungen stehen in Abo-Beschreibung */
+.su-limits{display:none!important}
+.flora-sheet-grip{min-height:34px!important;padding:5px 14px!important;font-size:12.5px!important;opacity:.96}
+</style>
 </body>
 </html>

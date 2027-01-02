@@ -916,8 +916,61 @@ body[data-style="bot"] .oh-slot .planted .pot-sign b{background:linear-gradient(
 <section class="view" id="shop"><h2>Shop</h2>
 <p>Everything earnable. Cards never for sale.</p>
 <div class="su-balance"><div><small>Your Leaves</small><b id="leaves-big"><svg class="leaf-ico" aria-hidden="true"><use href="#leaf-icon"/></svg> 120 Leaves</b><small>Leaves never expire.</small></div><a href="#leaves-packs">Leaves</a></div><h3 class="su-h">Subscriptions</h3>
-<p class="su-sub">Free: 3 per day, save up to 6. Basic: 15 per day. Premium: 50 per day (fair use). Plans ad-free.</p>
-<p class="su-sub" id="flora-shop-einzelentwickler">FloraBinder is built by Constantin alone – no team, no investors. Purchases fund identification, servers and new species. Gardens: Fountain €3.99 or 900 Leaves · Waterfall €4.99 or 1,200 Leaves · Japanese €5.99 or 1,500 Leaves. Premium: one garden included while Premium is active.</p>
+<div class="su-limits"><div class="su-limit"><b>Free</b><small>3 per day, save up to 6</small></div><div class="su-limit"><b>Basic</b><small>15 per day</small></div><div class="su-limit"><b>Premium</b><small>50 per day (fair use)</small></div></div>
+<style id="flora-shop-design-css">/* shop-design-2027-01-01-2325 */
+.su-limits{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.su-limit{background:linear-gradient(160deg,#fffdf6,#eef6e4);border:1.5px solid rgba(46,91,62,.45);
+ border-radius:14px;padding:9px 6px;text-align:center;box-sizing:border-box;min-width:0}
+.su-limit b{display:block;color:#1d3b26;font-size:.95rem;line-height:1.2}
+.su-limit small{display:block;color:#4a6350;font-size:.78rem;line-height:1.25;margin-top:2px}
+.su-solo{display:flex;text-align:left;gap:13px;align-items:flex-start;border:2px solid rgba(122,92,62,.55);
+ border-radius:20px;padding:15px;margin:12px 0;box-sizing:border-box;
+ background:linear-gradient(150deg,#fffaf0,#f3ecd9);box-shadow:0 6px 18px rgba(122,92,62,.14)}
+.su-solo-mono{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;
+ justify-content:center;font-size:1.45rem;font-weight:900;color:#fffdf6;
+ background:radial-gradient(circle at 32% 28%,#4a7d57,#2e5b3e 70%);border:2px solid #fffdf6;
+ box-shadow:0 3px 10px rgba(46,91,62,.35)}
+.su-solo h3{margin:1px 0 4px;font-size:1.12rem;color:#1d3b26}
+.su-solo p{margin:0;line-height:1.45;color:#33473a}
+.su-solo-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.su-solo-chips span{background:rgba(46,91,62,.1);border:1px solid rgba(46,91,62,.35);color:#1d3b26;
+ border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700}
+.su-h{display:flex;align-items:center;gap:10px}
+.su-h::after{content:"";flex:1;height:2px;border-radius:2px;
+ background:linear-gradient(90deg,rgba(46,91,62,.5),rgba(46,91,62,0))}
+.su-list{list-style:none;padding-left:0}
+.su-list li{position:relative;padding:7px 2px 7px 22px;margin:0;line-height:1.4}
+.su-list li+li{border-top:1px dashed rgba(46,91,62,.25)}
+.su-list li::before{content:"";position:absolute;left:4px;top:13px;width:9px;height:9px;
+ background:#3e7a4e;border-radius:0 60% 0 60%;transform:rotate(45deg)}
+.su-notes.su-pflicht{text-align:left;margin-top:22px;border:1.5px solid rgba(46,91,62,.35);border-radius:16px;
+ padding:13px 15px;background:rgba(255,253,246,.65);font-size:.88rem;color:#4a6350}
+.su-notes.su-pflicht h3{margin:0 0 7px;font-size:.95rem;color:#1d3b26}
+.su-notes.su-pflicht ul{margin:0;padding-left:18px;line-height:1.5}
+.su-anim{opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .55s ease}
+.su-anim.su-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.su-anim{opacity:1;transform:none;transition:none}}
+body[data-style="bot"] .su-solo{background:linear-gradient(150deg,#f9f1de,#efe0c2)}
+body[data-style="bot"] .su-limit{background:linear-gradient(160deg,#f9f1de,#eef0d8)}
+</style><script id="flora-shop-design-js">/* shop-design-2027-01-01-2325 dezentes Einblenden, robust bei verstecktem Shop-Tab */
+(function(){
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var SEL='.su-balance,.su-limit,.su-solo,.su-premium,.su-card,.su-set,.su-starter,.su-pack,.shop2-card,.su-notes';
+ function reveal(){
+  document.querySelectorAll(SEL).forEach(function(el,i){
+   if(!el.classList.contains('su-anim')){el.classList.add('su-anim');el.style.transitionDelay=((i%4)*60)+'ms';}
+   if(el.classList.contains('su-in'))return;
+   var r=el.getBoundingClientRect();
+   if(r.height>0&&r.top<innerHeight*0.96&&r.bottom>0)setTimeout(function(){el.classList.add('su-in');},40);
+  });
+ }
+ var started=false;
+ function init(){if(started)return;started=true;reveal();setInterval(reveal,600);
+  document.addEventListener('scroll',reveal,true);
+  document.addEventListener('click',function(){setTimeout(reveal,80);setTimeout(reveal,350);},true);}
+ init();document.addEventListener('DOMContentLoaded',reveal);
+})();
+</script><div class="su-solo" id="flora-shop-einzelentwickler"><div class="su-solo-mono" aria-hidden="true">C</div><div><h3>Built by Constantin alone</h3><p>FloraBinder is built by Constantin alone – no team, no investors. Purchases fund identification, servers and new species.</p><div class="su-solo-chips"><span>Identification</span><span>Servers</span><span>New species</span></div></div></div>
 <div class="su-premium" id="abo-premium">
 <span class="su-badge">Best value for collectors</span>
 <div class="su-art art-gh-mint" role="img" aria-label="Mint Rose House"></div>
@@ -925,8 +978,8 @@ body[data-style="bot"] .oh-slot .planted .pot-sign b{background:linear-gradient(
 <div class="su-price">€29.99 <small>per year · or €5.99 per month</small></div>
 <ul class="su-list">
 <li>Everything in Basic, 50 identifications per day (fair use), ad-free</li>
-<li>200 Leaves every month, credited monthly</li><li>One purchasable garden of your choice included while Premium is active (your plants stay saved)</li>
-<li>Season Pass included (€4.99 per season with Basic)</li>
+<li>200 Leaves every month</li><li>One purchasable garden of your choice included while Premium is active (your plants stay saved)</li>
+<li>Season Pass included</li>
 <li>Botanical plate, 3 detail studies. Mix typeface freely.</li>
 <li>Try the yearly plan free for 7 days</li>
 </ul>
@@ -935,7 +988,7 @@ body[data-style="bot"] .oh-slot .planted .pot-sign b{background:linear-gradient(
 <div class="su-grid2">
 <div class="su-card" id="abo-basic"><h3>Basic</h3>
 <div class="su-price">€19.99 <small>per year · or €3.99 per month</small></div>
-<ul class="su-list"><li>15 identifications per day, ad-free</li><li>100 Leaves every month, credited monthly</li>
+<ul class="su-list"><li>15 identifications per day, ad-free</li><li>100 Leaves every month</li>
 <li>True watercolor card style</li><li>All collection features</li><li>Try the yearly plan free for 7 days</li></ul>
 <button type="button" class="su-cta ghost" onclick="window.protoPay&&protoPay('Basic yearly, 7 days free')">Choose Basic</button></div>
 <div class="su-card" id="abo-season"><h3>Season Pass</h3>
@@ -956,7 +1009,7 @@ body[data-style="bot"] .oh-slot .planted .pot-sign b{background:linear-gradient(
 <button type="button" class="su-cta" onclick="window.protoPay&&protoPay('Large Garden Set for €7.99')">View Large Garden Set</button></div>
 </div>
 <h3 class="su-h" id="leaves-packs">Leaves packs</h3>
-<p class="su-sub">Decor earnable or with Leaves. Leaves never expire.</p>
+
 <div class="su-packs">
 <div class="su-pack"><b>500 Leaves</b><div class="su-price">€2.99</div>
 <button type="button" onclick="window.protoPay&&protoPay('500 Leaves for €2.99')">Buy</button></div>
@@ -966,7 +1019,7 @@ body[data-style="bot"] .oh-slot .planted .pot-sign b{background:linear-gradient(
 <button type="button" onclick="window.protoPay&&protoPay('3,000 Leaves for €12.99')">Buy</button></div>
 </div>
 <h3 class="su-h">Decor for your garden</h3>
-<p class="su-sub">Decor only in garden houses. All 11 houses: preview available.</p><!--flora-shop-start--><h3>Greenhouses · 11 designs</h3><div class="shop2-grid"><div class="shop2-card"><div class="shop2-art art-gh-victorian" role="img" aria-label="Victorian Orchid House"></div><b>Victorian Orchid House</b><small>White glass, orchids, pure elegance.</small><div class="price">900 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,900,'Victorian Orchid House')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-tropical" role="img" aria-label="Tropical Glasshouse"></div><b>Tropical Glasshouse</b><small>Dark green, monstera, jungle feeling.</small><div class="price">1,400 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1400,'Tropical Glasshouse')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-alpine" role="img" aria-label="Alpine Wood House"></div><b>Alpine Wood House</b><small>Warm light, wood and flowers.</small><div class="price">1,200 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1200,'Alpine Wood House')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-dome" role="img" aria-label="Fern Glass Dome"></div><b>Fern Glass Dome</b><small>Round dome with gold and ferns.</small><div class="price">1,500 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1500,'Fern Glass Dome')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-mint" role="img" aria-label="Mint Rose House"></div><b>Mint Rose House</b><small>Mint green, roses, cottage charm.</small><div class="price">900 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,900,'Mint Rose House')">Unlock</button></div></div><h3>Decoration · 30 designs</h3><div class="shop2-grid"><div class="shop2-card"><div class="shop2-art art-decor-terrarium" role="img" aria-label="Terrarium Lantern"></div><b>Terrarium Lantern</b><small>Gold, glass and glowing plants.</small><div class="price">600 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,600,'Terrarium Lantern')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-decor-fountain" role="img" aria-label="Flower Fountain"></div><b>Flower Fountain</b><small>Stone fountain with a flower ring.</small><div class="price">1,200 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1200,'Flower Fountain')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-decor-arch" role="img" aria-label="Rose Arch Bench"></div><b>Rose Arch Bench</b><small>Your quiet favourite place.</small><div class="price">800 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,800,'Rose Arch Bench')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-decor-lantern" role="img" aria-label="Crystal Sprout Lantern"></div><b>Crystal Sprout Lantern</b><small>A glowing sprout in crystal.</small><div class="price">400 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,400,'Crystal Sprout Lantern')">Unlock</button></div></div><h3>Card frames · 30 designs</h3><div class="frame-preview"><div id="frame-preview-art" class="shop2-art art-frame-01"></div><div><b id="frame-preview-name">Gold Vines</b><small>Tap a frame to see it large.</small><div class="price">100 Leaves</div><button id="frame-buy" type="button" onclick="buyDeco&&buyDeco(this,100,this.dataset.name||'Gold Vines')">Unlock</button></div></div><div class="frame-grid"><button type="button" class="frame-thumb sel" data-art="art-frame-01" onclick="selectFrame(this,'Gold Vines')"><span class="shop2-art art-frame-01" style="display:block"></span><small>Gold Vines</small></button><button type="button" class="frame-thumb" data-art="art-frame-02" onclick="selectFrame(this,'Victorian White')"><span class="shop2-art art-frame-02" style="display:block"></span><small>Victorian White</small></button><button type="button" class="frame-thumb" data-art="art-frame-03" onclick="selectFrame(this,'Green Ivy')"><span class="shop2-art art-frame-03" style="display:block"></span><small>Green Ivy</small></button><button type="button" class="frame-thumb" data-art="art-frame-04" onclick="selectFrame(this,'Pink Roses')"><span class="shop2-art art-frame-04" style="display:block"></span><small>Pink Roses</small></button><button type="button" class="frame-thumb" data-art="art-frame-05" onclick="selectFrame(this,'Sunflower')"><span class="shop2-art art-frame-05" style="display:block"></span><small>Sunflower</small></button><button type="button" class="frame-thumb" data-art="art-frame-06" onclick="selectFrame(this,'Lavender')"><span class="shop2-art art-frame-06" style="display:block"></span><small>Lavender</small></button><button type="button" class="frame-thumb" data-art="art-frame-07" onclick="selectFrame(this,'Edelweiss')"><span class="shop2-art art-frame-07" style="display:block"></span><small>Edelweiss</small></button><button type="button" class="frame-thumb" data-art="art-frame-08" onclick="selectFrame(this,'Orchid')"><span class="shop2-art art-frame-08" style="display:block"></span><small>Orchid</small></button><button type="button" class="frame-thumb" data-art="art-frame-09" onclick="selectFrame(this,'Autumn Leaves')"><span class="shop2-art art-frame-09" style="display:block"></span><small>Autumn Leaves</small></button><button type="button" class="frame-thumb" data-art="art-frame-10" onclick="selectFrame(this,'Winter Holly')"><span class="shop2-art art-frame-10" style="display:block"></span><small>Winter Holly</small></button><button type="button" class="frame-thumb" data-art="art-frame-11" onclick="selectFrame(this,'Cherry Blossom')"><span class="shop2-art art-frame-11" style="display:block"></span><small>Cherry Blossom</small></button><button type="button" class="frame-thumb" data-art="art-frame-12" onclick="selectFrame(this,'Monstera')"><span class="shop2-art art-frame-12" style="display:block"></span><small>Monstera</small></button><button type="button" class="frame-thumb" data-art="art-frame-13" onclick="selectFrame(this,'Bamboo')"><span class="shop2-art art-frame-13" style="display:block"></span><small>Bamboo</small></button><button type="button" class="frame-thumb" data-art="art-frame-14" onclick="selectFrame(this,'Old Wood')"><span class="shop2-art art-frame-14" style="display:block"></span><small>Old Wood</small></button><button type="button" class="frame-thumb" data-art="art-frame-15" onclick="selectFrame(this,'Copper')"><span class="shop2-art art-frame-15" style="display:block"></span><small>Copper</small></button><button type="button" class="frame-thumb" data-art="art-frame-16" onclick="selectFrame(this,'Silver Filigree')"><span class="shop2-art art-frame-16" style="display:block"></span><small>Silver Filigree</small></button><button type="button" class="frame-thumb" data-art="art-frame-17" onclick="selectFrame(this,'Pearls')"><span class="shop2-art art-frame-17" style="display:block"></span><small>Pearls</small></button><button type="button" class="frame-thumb" data-art="art-frame-18" onclick="selectFrame(this,'Crystal')"><span class="shop2-art art-frame-18" style="display:block"></span><small>Crystal</small></button><button type="button" class="frame-thumb" data-art="art-frame-19" onclick="selectFrame(this,'Mushroom Forest')"><span class="shop2-art art-frame-19" style="display:block"></span><small>Mushroom Forest</small></button><button type="button" class="frame-thumb" data-art="art-frame-20" onclick="selectFrame(this,'Flower Garden')"><span class="shop2-art art-frame-20" style="display:block"></span><small>Flower Garden</small></button></div><!--flora-shop-end--><div class="su-notes"><h3>Good to know</h3><ul><li>Your goals: found counts after confirmed identification. Badges at 5/10/25, no Leaves.</li><li>App goals give Leaves and badges.</li>
+<!--flora-shop-start--><h3>Greenhouses · 11 designs</h3><div class="shop2-grid"><div class="shop2-card"><div class="shop2-art art-gh-victorian" role="img" aria-label="Victorian Orchid House"></div><b>Victorian Orchid House</b><small>White glass, orchids, pure elegance.</small><div class="price">900 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,900,'Victorian Orchid House')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-tropical" role="img" aria-label="Tropical Glasshouse"></div><b>Tropical Glasshouse</b><small>Dark green, monstera, jungle feeling.</small><div class="price">1,400 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1400,'Tropical Glasshouse')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-alpine" role="img" aria-label="Alpine Wood House"></div><b>Alpine Wood House</b><small>Warm light, wood and flowers.</small><div class="price">1,200 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1200,'Alpine Wood House')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-dome" role="img" aria-label="Fern Glass Dome"></div><b>Fern Glass Dome</b><small>Round dome with gold and ferns.</small><div class="price">1,500 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1500,'Fern Glass Dome')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-gh-mint" role="img" aria-label="Mint Rose House"></div><b>Mint Rose House</b><small>Mint green, roses, cottage charm.</small><div class="price">900 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,900,'Mint Rose House')">Unlock</button></div></div><h3>Decoration · 30 designs</h3><div class="shop2-grid"><div class="shop2-card"><div class="shop2-art art-decor-terrarium" role="img" aria-label="Terrarium Lantern"></div><b>Terrarium Lantern</b><small>Gold, glass and glowing plants.</small><div class="price">600 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,600,'Terrarium Lantern')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-decor-fountain" role="img" aria-label="Flower Fountain"></div><b>Flower Fountain</b><small>Stone fountain with a flower ring.</small><div class="price">1,200 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,1200,'Flower Fountain')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-decor-arch" role="img" aria-label="Rose Arch Bench"></div><b>Rose Arch Bench</b><small>Your quiet favourite place.</small><div class="price">800 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,800,'Rose Arch Bench')">Unlock</button></div><div class="shop2-card"><div class="shop2-art art-decor-lantern" role="img" aria-label="Crystal Sprout Lantern"></div><b>Crystal Sprout Lantern</b><small>A glowing sprout in crystal.</small><div class="price">400 Leaves</div><button type="button" onclick="buyDeco&&buyDeco(this,400,'Crystal Sprout Lantern')">Unlock</button></div></div><h3>Card frames · 30 designs</h3><div class="frame-preview"><div id="frame-preview-art" class="shop2-art art-frame-01"></div><div><b id="frame-preview-name">Gold Vines</b><small>Tap a frame to see it large.</small><div class="price">100 Leaves</div><button id="frame-buy" type="button" onclick="buyDeco&&buyDeco(this,100,this.dataset.name||'Gold Vines')">Unlock</button></div></div><div class="frame-grid"><button type="button" class="frame-thumb sel" data-art="art-frame-01" onclick="selectFrame(this,'Gold Vines')"><span class="shop2-art art-frame-01" style="display:block"></span><small>Gold Vines</small></button><button type="button" class="frame-thumb" data-art="art-frame-02" onclick="selectFrame(this,'Victorian White')"><span class="shop2-art art-frame-02" style="display:block"></span><small>Victorian White</small></button><button type="button" class="frame-thumb" data-art="art-frame-03" onclick="selectFrame(this,'Green Ivy')"><span class="shop2-art art-frame-03" style="display:block"></span><small>Green Ivy</small></button><button type="button" class="frame-thumb" data-art="art-frame-04" onclick="selectFrame(this,'Pink Roses')"><span class="shop2-art art-frame-04" style="display:block"></span><small>Pink Roses</small></button><button type="button" class="frame-thumb" data-art="art-frame-05" onclick="selectFrame(this,'Sunflower')"><span class="shop2-art art-frame-05" style="display:block"></span><small>Sunflower</small></button><button type="button" class="frame-thumb" data-art="art-frame-06" onclick="selectFrame(this,'Lavender')"><span class="shop2-art art-frame-06" style="display:block"></span><small>Lavender</small></button><button type="button" class="frame-thumb" data-art="art-frame-07" onclick="selectFrame(this,'Edelweiss')"><span class="shop2-art art-frame-07" style="display:block"></span><small>Edelweiss</small></button><button type="button" class="frame-thumb" data-art="art-frame-08" onclick="selectFrame(this,'Orchid')"><span class="shop2-art art-frame-08" style="display:block"></span><small>Orchid</small></button><button type="button" class="frame-thumb" data-art="art-frame-09" onclick="selectFrame(this,'Autumn Leaves')"><span class="shop2-art art-frame-09" style="display:block"></span><small>Autumn Leaves</small></button><button type="button" class="frame-thumb" data-art="art-frame-10" onclick="selectFrame(this,'Winter Holly')"><span class="shop2-art art-frame-10" style="display:block"></span><small>Winter Holly</small></button><button type="button" class="frame-thumb" data-art="art-frame-11" onclick="selectFrame(this,'Cherry Blossom')"><span class="shop2-art art-frame-11" style="display:block"></span><small>Cherry Blossom</small></button><button type="button" class="frame-thumb" data-art="art-frame-12" onclick="selectFrame(this,'Monstera')"><span class="shop2-art art-frame-12" style="display:block"></span><small>Monstera</small></button><button type="button" class="frame-thumb" data-art="art-frame-13" onclick="selectFrame(this,'Bamboo')"><span class="shop2-art art-frame-13" style="display:block"></span><small>Bamboo</small></button><button type="button" class="frame-thumb" data-art="art-frame-14" onclick="selectFrame(this,'Old Wood')"><span class="shop2-art art-frame-14" style="display:block"></span><small>Old Wood</small></button><button type="button" class="frame-thumb" data-art="art-frame-15" onclick="selectFrame(this,'Copper')"><span class="shop2-art art-frame-15" style="display:block"></span><small>Copper</small></button><button type="button" class="frame-thumb" data-art="art-frame-16" onclick="selectFrame(this,'Silver Filigree')"><span class="shop2-art art-frame-16" style="display:block"></span><small>Silver Filigree</small></button><button type="button" class="frame-thumb" data-art="art-frame-17" onclick="selectFrame(this,'Pearls')"><span class="shop2-art art-frame-17" style="display:block"></span><small>Pearls</small></button><button type="button" class="frame-thumb" data-art="art-frame-18" onclick="selectFrame(this,'Crystal')"><span class="shop2-art art-frame-18" style="display:block"></span><small>Crystal</small></button><button type="button" class="frame-thumb" data-art="art-frame-19" onclick="selectFrame(this,'Mushroom Forest')"><span class="shop2-art art-frame-19" style="display:block"></span><small>Mushroom Forest</small></button><button type="button" class="frame-thumb" data-art="art-frame-20" onclick="selectFrame(this,'Flower Garden')"><span class="shop2-art art-frame-20" style="display:block"></span><small>Flower Garden</small></button></div><!--flora-shop-end--><div class="su-notes su-pflicht"><h3>Good to know</h3><ul>
 <li class="su-fair">Cards never for sale. Decor earnable or with Leaves.</li>
 <li>11 houses, two shelves each. Garden: 10–15 plants.</li>
 <li>No account needed. Buy via Apple/Google, cancel anytime.</li>
@@ -3547,7 +3600,7 @@ cursor:grab;touch-action:none;box-shadow:0 6px 14px rgba(20,50,28,.22)}
 .flora-tray-card b{display:block;font-size:13px;line-height:1.15;color:#17301f;pointer-events:none}
 .flora-tray-card small{display:block;font-size:10.5px;line-height:1.2;color:#4a6350;
 white-space:normal;overflow:visible;pointer-events:none}
-.flora-drag-ghost{position:fixed;z-index:1500;pointer-events:none;transform:translate(-50%,-70%);
+.flora-drag-ghost{position:fixed;left:0;top:0;z-index:1500;pointer-events:none;will-change:transform;transform:translate(-50%,-70%);
 filter:drop-shadow(0 16px 14px rgba(20,50,28,.45))}
 .flora-garden-deco{display:flex;justify-content:center;padding:2px 0}
 .flora-garden-deco img{object-fit:contain;cursor:pointer;
@@ -4536,10 +4589,50 @@ function renderBedPlants(){
   });
  });
 }
+/* Auto-Scroll beim Ziehen (Constantin 2027-01-01 22:47): Pflanze am Rand
+   halten = Seite scrollt weich weiter, Pflanze bleibt am Finger.
+   Echter Scroll-Container je Kontext (.view Garten/Menue, #fg-inside Haus),
+   NICHT window/.screen (die scrollen in dieser App nicht). */
+function floraDragScrollBox(el){
+ if(el&&el.closest){var ins=el.closest("#fg-inside");if(ins)return ins;
+  var view=el.closest(".view");if(view)return view;}
+ var p=el;
+ while(p&&p!==document.body){
+  var cs=getComputedStyle(p);
+  if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+4)
+   return p;
+  p=p.parentElement;}
+ var open=document.getElementById("fg-inside");
+ if(open&&open.classList.contains("open"))return open;
+ var act=document.querySelector(".view.active");
+ if(act)return act;
+ return document.scrollingElement;}
+function floraEdgeScroller(el){
+ var box=floraDragScrollBox(el),vel=0;
+ var rect=box?box.getBoundingClientRect():null;
+ return {
+  step:function(y,dt){
+   if(!box||!rect||!(dt>0))return 0;
+   if(box.scrollHeight<=box.clientHeight+4){vel=0;return 0;}
+   var edge=104,target=0;
+   if(y<rect.top+edge)
+    target=-Math.pow(Math.min(1,(rect.top+edge-y)/edge),1.35)*820;
+   else if(y>rect.bottom-edge)
+    target=Math.pow(Math.min(1,(y-(rect.bottom-edge))/edge),1.35)*820;
+   vel+=(target-vel)*(1-Math.exp(-dt/90));
+   if(!target&&Math.abs(vel)<6)vel=0;
+   if(!vel)return 0;
+   var before=box.scrollTop;
+   box.scrollTop=before+vel*dt/1000;
+   var moved=box.scrollTop-before;
+   if(!moved)vel=0;
+   return moved;},
+  reset:function(){vel=0;}};}
+window.floraEdgeScroller=floraEdgeScroller; /* andere IIFE (Garten/Haus) */
 function dragGhost(el,x,y){
  var g=document.createElement('div');g.className='flora-drag-ghost';
  g.appendChild(el.cloneNode(true));
- g.style.left=x+'px';g.style.top=y+'px';
+ g.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-70%)';
  document.body.appendChild(g);return g;
 }
 function bedAtPoint(x,y){
@@ -4567,7 +4660,7 @@ function bedDragStart(sourceEl,pname,fromName,e){
  var gap=document.createElement('div');gap.className='flora-bed-gap';
  gap.setAttribute('aria-hidden','true');
  var target=null,insertIdx=0,lastX=e.clientX,lastY=e.clientY,done=false;
- var scroller=document.querySelector('.screen')||document.scrollingElement;
+ var scroller=floraEdgeScroller(sourceEl);
  function placeGap(x,y){
   var bed=bedAtPoint(x,y);
   document.querySelectorAll('.flora-bed.flora-bed-target').forEach(function(b){
@@ -4589,20 +4682,20 @@ function bedDragStart(sourceEl,pname,fromName,e){
    requestAnimationFrame(function(){gap.style.width='62px';});
   }
  }
- var scrollTimer=setInterval(function(){
-  if(done||!scroller)return;
-  var dy=0;
-  if(lastY<120)dy=-14;else if(lastY>window.innerHeight-120)dy=14;
-  if(dy){scroller.scrollTop+=dy;placeGap(lastX,lastY);}
- },50);
+ var scrollTimer=0,lastScrollT=0;
+ (function scrollLoop(now){
+  if(done)return;
+  var dt=lastScrollT?Math.min(50,now-lastScrollT):16;lastScrollT=now;
+  if(scroller.step(lastY,dt))placeGap(lastX,lastY);
+  scrollTimer=requestAnimationFrame(scrollLoop);})(performance.now());
  function mv(ev){
   lastX=ev.clientX;lastY=ev.clientY;
-  ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+  ghost.style.transform='translate3d('+ev.clientX+'px,'+ev.clientY+'px,0) translate(-50%,-70%)';
   placeGap(ev.clientX,ev.clientY);
  }
  function finish(commit){
   if(done)return;done=true;
-  clearInterval(scrollTimer);
+  cancelAnimationFrame(scrollTimer);
   window.removeEventListener('pointermove',mv);
   window.removeEventListener('pointerup',up);
   window.removeEventListener('pointercancel',cancel);
@@ -4639,7 +4732,7 @@ function bedDragStart(sourceEl,pname,fromName,e){
  var gap=document.createElement('div');gap.className='flora-bed-gap';
  gap.setAttribute('aria-hidden','true');
  var target=null,insertIdx=0,lastX=e.clientX,lastY=e.clientY,done=false;
- var scroller=document.querySelector('.screen')||document.scrollingElement;
+ var scroller=floraEdgeScroller(sourceEl);
  function placeGap(x,y){
   var bed=bedAtPoint(x,y);
   document.querySelectorAll('.flora-bed.flora-bed-target').forEach(function(b){
@@ -4661,20 +4754,20 @@ function bedDragStart(sourceEl,pname,fromName,e){
    requestAnimationFrame(function(){gap.style.width='62px';});
   }
  }
- var scrollTimer=setInterval(function(){
-  if(done||!scroller)return;
-  var dy=0;
-  if(lastY<120)dy=-14;else if(lastY>window.innerHeight-120)dy=14;
-  if(dy){scroller.scrollTop+=dy;placeGap(lastX,lastY);}
- },50);
+ var scrollTimer=0,lastScrollT=0;
+ (function scrollLoop(now){
+  if(done)return;
+  var dt=lastScrollT?Math.min(50,now-lastScrollT):16;lastScrollT=now;
+  if(scroller.step(lastY,dt))placeGap(lastX,lastY);
+  scrollTimer=requestAnimationFrame(scrollLoop);})(performance.now());
  function mv(ev){
   lastX=ev.clientX;lastY=ev.clientY;
-  ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+  ghost.style.transform='translate3d('+ev.clientX+'px,'+ev.clientY+'px,0) translate(-50%,-70%)';
   placeGap(ev.clientX,ev.clientY);
  }
  function finish(commit){
   if(done)return;done=true;
-  clearInterval(scrollTimer);
+  cancelAnimationFrame(scrollTimer);
   window.removeEventListener('pointermove',mv);
   window.removeEventListener('pointerup',up);
   window.removeEventListener('pointercancel',cancel);
@@ -4711,7 +4804,7 @@ function bedDragStart(sourceEl,pname,fromName,e){
  var gap=document.createElement('div');gap.className='flora-bed-gap';
  gap.setAttribute('aria-hidden','true');
  var target=null,insertIdx=0,lastX=e.clientX,lastY=e.clientY,done=false;
- var scroller=document.querySelector('.screen')||document.scrollingElement;
+ var scroller=floraEdgeScroller(sourceEl);
  function placeGap(x,y){
   var bed=bedAtPoint(x,y);
   document.querySelectorAll('.flora-bed.flora-bed-target').forEach(function(b){
@@ -4733,20 +4826,20 @@ function bedDragStart(sourceEl,pname,fromName,e){
    requestAnimationFrame(function(){gap.style.width='62px';});
   }
  }
- var scrollTimer=setInterval(function(){
-  if(done||!scroller)return;
-  var dy=0;
-  if(lastY<120)dy=-14;else if(lastY>window.innerHeight-120)dy=14;
-  if(dy){scroller.scrollTop+=dy;placeGap(lastX,lastY);}
- },50);
+ var scrollTimer=0,lastScrollT=0;
+ (function scrollLoop(now){
+  if(done)return;
+  var dt=lastScrollT?Math.min(50,now-lastScrollT):16;lastScrollT=now;
+  if(scroller.step(lastY,dt))placeGap(lastX,lastY);
+  scrollTimer=requestAnimationFrame(scrollLoop);})(performance.now());
  function mv(ev){
   lastX=ev.clientX;lastY=ev.clientY;
-  ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+  ghost.style.transform='translate3d('+ev.clientX+'px,'+ev.clientY+'px,0) translate(-50%,-70%)';
   placeGap(ev.clientX,ev.clientY);
  }
  function finish(commit){
   if(done)return;done=true;
-  clearInterval(scrollTimer);
+  cancelAnimationFrame(scrollTimer);
   window.removeEventListener('pointermove',mv);
   window.removeEventListener('pointerup',up);
   window.removeEventListener('pointercancel',cancel);
@@ -4783,7 +4876,7 @@ function bedDragStart(sourceEl,pname,fromName,e){
  var gap=document.createElement('div');gap.className='flora-bed-gap';
  gap.setAttribute('aria-hidden','true');
  var target=null,insertIdx=0,lastX=e.clientX,lastY=e.clientY,done=false;
- var scroller=document.querySelector('.screen')||document.scrollingElement;
+ var scroller=floraEdgeScroller(sourceEl);
  function placeGap(x,y){
   var bed=bedAtPoint(x,y);
   document.querySelectorAll('.flora-bed.flora-bed-target').forEach(function(b){
@@ -4805,20 +4898,20 @@ function bedDragStart(sourceEl,pname,fromName,e){
    requestAnimationFrame(function(){gap.style.width='62px';});
   }
  }
- var scrollTimer=setInterval(function(){
-  if(done||!scroller)return;
-  var dy=0;
-  if(lastY<120)dy=-14;else if(lastY>window.innerHeight-120)dy=14;
-  if(dy){scroller.scrollTop+=dy;placeGap(lastX,lastY);}
- },50);
+ var scrollTimer=0,lastScrollT=0;
+ (function scrollLoop(now){
+  if(done)return;
+  var dt=lastScrollT?Math.min(50,now-lastScrollT):16;lastScrollT=now;
+  if(scroller.step(lastY,dt))placeGap(lastX,lastY);
+  scrollTimer=requestAnimationFrame(scrollLoop);})(performance.now());
  function mv(ev){
   lastX=ev.clientX;lastY=ev.clientY;
-  ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+  ghost.style.transform='translate3d('+ev.clientX+'px,'+ev.clientY+'px,0) translate(-50%,-70%)';
   placeGap(ev.clientX,ev.clientY);
  }
  function finish(commit){
   if(done)return;done=true;
-  clearInterval(scrollTimer);
+  cancelAnimationFrame(scrollTimer);
   window.removeEventListener('pointermove',mv);
   window.removeEventListener('pointerup',up);
   window.removeEventListener('pointercancel',cancel);
@@ -5998,21 +6091,16 @@ html[data-garden-style="bot"] .fg-schreber-img{transform:scale(1.07)!important;t
 .fg-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 86%;pointer-events:none;user-select:none}
 .fg-sky{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4;transition:opacity .25s}
 .fg-scene.fg-scrolling .fg-sky{display:none}
-.fg-cloud{position:absolute;width:180px;height:46px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 68%);animation:fg-drift 46s linear infinite;will-change:transform}
-.fg-cloud.c2{width:240px;top:9%;animation-duration:64s;animation-delay:-22s}
+.fg-cloud{position:absolute;width:180px;height:46px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,255,255,.95),rgba(255,255,255,0) 68%);left:8%;animation:fg-drift 90s ease-in-out infinite alternate;will-change:transform}
+.fg-cloud.c2{width:240px;top:9%;left:52%;animation-duration:120s;animation-delay:-40s}
 .fg-cloud.c3{width:140px;top:4%;animation-duration:38s;animation-delay:-9s}
-@keyframes fg-drift{from{transform:translateX(-220px)}to{transform:translateX(1100px)}}
+@keyframes fg-drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
 .fg-bird{position:absolute;width:26px;height:12px;animation:fg-fly 34s linear infinite;will-change:transform;opacity:.75}
 .fg-bird svg{width:100%;height:100%;overflow:visible}
 .fg-bird path{fill:none;stroke:#33506b;stroke-width:2.4;stroke-linecap:round;animation:fg-flap 1.1s ease-in-out infinite alternate;transform-origin:center}
 @keyframes fg-fly{from{transform:translate(-40px,0)}to{transform:translate(1050px,-46px)}}
 @keyframes fg-flap{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
-.fg-butterfly{position:absolute;width:12px;height:9px;opacity:.55;animation:fg-flutter 11s ease-in-out infinite alternate;will-change:transform;pointer-events:none}
-.fg-butterfly i{position:absolute;top:0;width:6px;height:8px;border-radius:60% 60% 40% 40%;background:radial-gradient(circle at 40% 35%,#ffd7ec,#e87fb8);animation:fg-wing .32s ease-in-out infinite alternate}
-.fg-butterfly i:first-child{left:0;transform-origin:right center}
-.fg-butterfly i:last-child{right:0;transform-origin:left center;animation-delay:.16s;background:radial-gradient(circle at 60% 35%,#fff1b8,#f2b84b)}
 @keyframes fg-wing{from{transform:scaleX(.35)}to{transform:scaleX(1)}}
-@keyframes fg-flutter{from{transform:translate(0,0) rotate(-6deg)}25%{transform:translate(46px,-34px) rotate(8deg)}55%{transform:translate(96px,6px) rotate(-4deg)}to{transform:translate(150px,-42px) rotate(10deg)}}
 .fg-fountain-glow{position:absolute;left:50%;top:47%;width:150px;height:150px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,255,230,.5),rgba(255,255,230,0) 65%);pointer-events:none;animation:fg-glow 4.5s ease-in-out infinite alternate}
 @keyframes fg-glow{from{opacity:.45;transform:translate(-50%,-50%) scale(.92)}to{opacity:.9;transform:translate(-50%,-50%) scale(1.06)}}
 .fg-ripple{position:absolute;left:50%;top:54%;width:90px;height:22px;transform:translate(-50%,-50%);border:2px solid rgba(255,255,255,.75);border-radius:50%;pointer-events:none;animation:fg-ripple 3.2s ease-out infinite}
@@ -6233,11 +6321,11 @@ body .fg-snap-ring,body .fg-gap-ring{bottom:-11px;width:106px;height:24px;z-inde
 .fg-shop-card button:disabled{background:#b9c4ae!important;color:#fff!important}
 .fg-euro{display:block;font-size:11.5px;color:#7a6a4a;font-weight:700;margin-top:3px}
 .fg-ladder{background:linear-gradient(135deg,#fff6df,#eaf4dc);border:2px solid #c9a86a;border-radius:18px;padding:12px 14px;margin:12px 0;font-size:14px;line-height:1.45;color:var(--fg-ink)}
-@media (prefers-reduced-motion:reduce){.fg-cloud,.fg-bird,.fg-butterfly,.fg-sway,.fg-ripple,.fg-fountain-glow{animation:none!important}}
-body.fg-paused .fg-cloud,body.fg-paused .fg-bird,body.fg-paused .fg-butterfly,body.fg-paused .fg-sway,body.fg-paused .fg-ripple{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.fg-cloud,.fg-bird,.fg-sway,.fg-ripple,.fg-fountain-glow{animation:none!important}}
+body.fg-paused .fg-cloud,body.fg-paused .fg-bird,body.fg-paused body.fg-paused .fg-sway,body.fg-paused .fg-ripple{animation-play-state:paused}
 .view:not(.active):not(.on){content-visibility:auto}
 
-.fg-scene.fg-scrolling .fg-cloud,.fg-scene.fg-scrolling .fg-bird,.fg-scene.fg-scrolling .fg-butterfly,.fg-scene.fg-scrolling .fg-ripple,.fg-scene.fg-scrolling .fg-fountain-glow,.fg-scene.fg-scrolling .fg-sway{animation-play-state:paused}
+.fg-scene.fg-scrolling .fg-cloud,.fg-scene.fg-scrolling .fg-bird,.fg-scene.fg-scrolling .fg-scene.fg-scrolling .fg-ripple,.fg-scene.fg-scrolling .fg-fountain-glow,.fg-scene.fg-scrolling .fg-sway{animation-play-state:paused}
 
 body.fg-scrolling *{animation-play-state:paused!important}
 </style><style id="flora-kleiner-garten-css">
@@ -6270,7 +6358,7 @@ body.fg-scrolling *{animation-play-state:paused!important}
 .fg-scene .fg-placed .fg-sign:before{display:none}
 .fg-scene .fg-price-tag{font-size:8.5px;padding:1px 5px 1px 10px;bottom:-4px}
 .fg-schreber .fg-menu{margin-top:12px}
-@media (prefers-reduced-motion:reduce){.fg-cloud,.fg-bird,.fg-butterfly,.fg-sway{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.fg-cloud,.fg-bird,.fg-sway{animation:none!important}}
 </style>
 <style id="flora-schrebergarten-tiefe-css">
 /* Tiefe statt Sticker: Basis-Punkt (x,y) im Bild, y = Tiefe.
@@ -6376,9 +6464,9 @@ body.fg-scrolling *{animation-play-state:paused!important}
 .fg-sheet.open{animation:fg-up .38s cubic-bezier(.22,.9,.28,1) both}
 /* Keine Scroll-Pause mehr: Animationen laufen fliessend weiter */
 body.fg-scrolling *,body.fg-paused .fg-cloud,body.fg-paused .fg-bird,
-body.fg-paused .fg-butterfly,body.fg-paused .fg-sway,body.fg-paused .fg-ripple,
+body.fg-paused body.fg-paused .fg-sway,body.fg-paused .fg-ripple,
 .fg-scene.fg-scrolling .fg-cloud,.fg-scene.fg-scrolling .fg-bird,
-.fg-scene.fg-scrolling .fg-butterfly,.fg-scene.fg-scrolling .fg-ripple,
+.fg-scene.fg-scrolling .fg-scene.fg-scrolling .fg-ripple,
 .fg-scene.fg-scrolling .fg-fountain-glow,.fg-scene.fg-scrolling .fg-sway{
  animation-play-state:running!important}
 @media (prefers-reduced-motion:reduce){
@@ -6808,8 +6896,8 @@ function fixStatsBar(){var bar=document.getElementById("stats-top");if(!bar)retu
  if(bs[0])bs[0].textContent=String(c.species);
  if(bs[1])bs[1].textContent=String(c.families);}
 function menuHTML(context){var note=context==="inside"
-  ?(DE?"Pflanze aufs Regal ziehen · frei sortieren":"Drag a plant onto the shelf · sort freely")
-  :(DE?"Pflanze in den Garten ziehen · frei sortieren · rausziehen entfernt":"Drag a plant into the garden · sort freely · drag out to remove");
+  ?(DE?"Seitlich wischen zum Blättern · antippen zum Auswählen · nach oben aufs Regal ziehen":"Swipe sideways to browse · tap to select · drag up onto the shelf")
+  :(DE?"Seitlich wischen zum Blättern · antippen zum Auswählen · nach oben in den Garten ziehen":"Swipe sideways to browse · tap to select · drag up into the garden");
  return '<div class="fg-menu fg-test-menu"><p class="fg-test-note">'+
   (DE?"Teststand: alle 104 Arten. Gesammelt bleibt 3.":
       "Test build: all 104 species. Collected stays 3.")+'</p>'+
@@ -6839,10 +6927,12 @@ function buildGarden(){var scene=document.querySelector(".garden-scene");
  '<button type="button" class="fg-sound" id="fg-sound" aria-pressed="false">'+T.soundOff+'</button></div>'+
  '<p class="fg-sub">'+T.schreberSub+'</p>'+
  '<div class="fg-scene" id="fg-scene"><img class="fg-schreber-img" alt="" src="'+img("schrebergarten")+'">'+
- '<div class="fg-sky"><i class="fg-cloud" style="top:4%"></i><i class="fg-cloud c2"></i>'+
- 
- '<span class="fg-butterfly" style="left:20%;top:38%"><i></i><i></i></span>'+
- '<span class="fg-butterfly" style="left:74%;top:42%;animation-delay:-5s"><i></i><i></i></span></div>'+
+ '<div class="fg-sky"><i class="fg-cloud" style="top:4%"></i><i class="fg-cloud c2"></i></div>'+
+
+
+
+
+
  '<div id="fg-deco-layer"></div><div id="fg-spots-layer"></div></div>'+
  '<div id="fg-menu-slot">'+menuHTML("garden")+'</div>'+'<div id="fg-deco-menu-slot">'+decoMenuHTML()+'</div>'+
  '<p class="fg-enter-stats">'+T.stats+'</p></div>';
@@ -6901,8 +6991,8 @@ function decoMenuHTML(){
          :fmt(d.price)+" "+T.leaves)+'</small></button>';}).join("")+
  '<div class="fg-item fg-teaser" aria-hidden="true"><span class="fg-teaser-txt">'+
  (DE?"Deko<br>frei ziehen":"Decor<br>drag freely")+'</span></div></div>'+
- '<p class="fg-menu-note">'+(DE?"Deko in den Garten ziehen · rausziehen entfernt · antippen für Entfernen"
-  :"Drag decor into the garden · drag out to remove · tap to remove")+'</p></div>';}
+ '<p class="fg-menu-note">'+(DE?"Seitlich wischen zum Blättern · antippen oder nach oben in den Garten ziehen"
+  :"Swipe sideways to browse · tap, or drag up into the garden")+'</p></div>';}
 function bindDecoMenu(root){
  root.querySelectorAll(".fg-deco-item").forEach(function(b){
   var d=decoById(b.dataset.deco);if(!d)return;
@@ -6953,9 +7043,10 @@ function decoSheet(d){ensureSheet();var el=document.getElementById("fg-sheet");
    Menue reinziehen = hinzufuegen/platzieren. Ghost wie Pflanzen. */
 function bindDecoDragSource(b,d,placedSource){
  var pid=null,sx=0,sy=0,dragging=false,ghost=null,target=null;
- var gx=0,gy=0,tx=0,ty=0,gw=64,tw=64,gtilt=0,ttilt=0,raf=0,lastT=0,lastX=0,sceneRectD=null;
+ var gx=0,gy=0,tx=0,ty=0,gw=64,tw=64,gtilt=0,ttilt=0,raf=0,lastT=0,lastX=0,lastY=0,sceneRectD=null,scrollerD=null;
  function loop(now){if(!ghost)return;
   var dt=lastT?Math.min(50,now-lastT):16;lastT=now;
+  if(scrollerD&&scrollerD.step(lastY,dt)){sceneRectD=null;updD(lastX,lastY);}
   var k=1-Math.exp(-dt/26),k2=1-Math.exp(-dt/70); /* deco-smooth-60fps */
   gx+=(tx-gx)*k;gy+=(ty-gy)*k;gw+=(tw-gw)*k2;gtilt+=(ttilt-gtilt)*k2;
   ghost.style.transform="translate3d("+gx+"px,"+gy+"px,0) translate(-50%,-100%) scale("+(gw/84)+") rotate("+gtilt.toFixed(2)+"deg)";
@@ -6965,8 +7056,13 @@ function bindDecoDragSource(b,d,placedSource){
   pid=e.pointerId;sx=e.clientX;sy=e.clientY;dragging=false;target=null;
   try{b.setPointerCapture(e.pointerId);}catch(err){}});
  b.addEventListener("pointermove",function(e){if(pid!==e.pointerId)return;
-  if(!dragging){
-   if(Math.hypot(e.clientX-sx,e.clientY-sy)<7)return;
+   if(!dragging){
+    var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!placedSource){
+     if(Math.abs(dx)>=12&&Math.abs(dx)>Math.abs(dy)){pid=null;
+      b.dataset.dragged=Date.now();return;}
+     if(dy>-16||Math.abs(dy)<Math.abs(dx)*1.15)return;
+    }else if(Math.hypot(dx,dy)<7)return;
    dragging=true;dragMoved=true;closeSheet();sfx("drag");window.__fgDragActive=true;document.body.classList.add("fg-dragging");window.addEventListener("pointerup",winEndD,true);window.addEventListener("pointercancel",winCancelD,true);window.addEventListener("blur",winBlurD);
    var srcImg=b.querySelector("img");
    ghost=document.createElement("div");
@@ -6979,28 +7075,32 @@ function bindDecoDragSource(b,d,placedSource){
    if(placedSource)b.classList.add("fg-drag-source");
    var startY=placedSource?decoPosOf(d).y:62;
    gw=tw=decoWidth(d,startY);
-   gx=tx=e.clientX;gy=ty=e.clientY;lastX=e.clientX;
+   gx=tx=e.clientX;gy=ty=e.clientY;lastX=e.clientX;lastY=e.clientY;
+   scrollerD=window.floraEdgeScroller(b);sceneRectD=null;
    ghost.style.transform="translate3d("+gx+"px,"+gy+"px,0) translate(-50%,-100%) scale("+(gw/84)+")";
    lastT=0;raf=requestAnimationFrame(loop);}
   e.preventDefault();
-  var scene=document.getElementById("fg-scene");if(!scene)return;
+  ttilt=clampN((e.clientX-lastX)*.35,-3,3);
+  lastX=e.clientX;lastY=e.clientY;
+  updD(e.clientX,e.clientY);});
+ function updD(cx,cy){
+  var scene=document.getElementById("fg-scene");if(!scene||!ghost)return;
   if(!sceneRectD)sceneRectD=scene.getBoundingClientRect();var r=sceneRectD;
-  var rawX=(e.clientX-r.left)/r.width*100;
-  var rawY=(e.clientY-r.top)/r.height*100;
-  ttilt=clampN((e.clientX-lastX)*.35,-3,3);lastX=e.clientX;
+  var rawX=(cx-r.left)/r.width*100;
+  var rawY=(cy-r.top)/r.height*100;
+  tx=cx;ty=cy; /* Deko bleibt am Finger, Ziel darunter */
   if(rawX>-6&&rawX<106&&rawY>FIELD.yMin-14&&rawY<108){
    var pos=clampField(rawX,rawY);
    target={x:pos.x,y:pos.y};
-   tw=decoWidth(d,pos.y)*(r.width/358);
-   tx=r.left+pos.x/100*r.width;ty=r.top+pos.y/100*r.height;
+   tw=Math.max(44,decoWidth(d,pos.y)*(r.width/358));
    ghost.classList.remove("fg-remove-out");
-  }else if(placedSource&&(e.clientX<r.left-12||e.clientX>r.right+12||
-   e.clientY<r.top-12||e.clientY>r.bottom+12)){
+  }else if(placedSource&&(cx<r.left-12||cx>r.right+12||
+   cy<r.top-12||cy>r.bottom+12)){
    /* Komplett raus aus dem Bild: Loslassen entfernt die Deko */
-   target={remove:true};tw=54;tx=e.clientX;ty=e.clientY;
+   target={remove:true};tw=54;
    ghost.classList.add("fg-remove-out");
-  }else{target=null;tw=64;tx=e.clientX;ty=e.clientY;
-   ghost.classList.remove("fg-remove-out");}});
+  }else{target=null;tw=64;
+   ghost.classList.remove("fg-remove-out");}}
  function winEndD(e){if(pid===e.pointerId)end(e,false);}function winCancelD(e){if(pid===e.pointerId)end(e,true);}function winBlurD(){if(pid!=null)end({pointerId:pid},true);}function end(e,cancelled){if(pid!==e.pointerId)return;pid=null;window.__fgDragActive=false;document.body.classList.remove("fg-dragging");window.removeEventListener("pointerup",winEndD,true);window.removeEventListener("pointercancel",winCancelD,true);window.removeEventListener("blur",winBlurD);sceneRectD=null;
   if(!dragging)return;
   var dropTarget=(!cancelled&&target)?target:null;
@@ -7260,7 +7360,7 @@ function renderInside(){if(!insideHouse)return;var _pb=document.getElementById("
   entries.filter(function(pl){return pl.row===row;})
    .sort(function(a,b){return a.x-b.x;}).forEach(function(pl){
    var sign=!seenSign[pl.plant];seenSign[pl.plant]=1;
-   html+='<button type="button" class="fg-slot fg-free-slot'+(lastPop===pl.key?" fg-pop":"")+'" data-row="'+row+'" data-slot="'+pl.key+'" style="left:'+pl.x+'%" aria-label="'+esc(shortName(plantById(pl.plant)))+'">'+
+   html+='<button type="button" class="fg-slot fg-free-slot'+(lastPop===pl.key?" fg-pop":"")+'" data-row="'+row+'" data-slot="'+pl.key+'" data-x="'+pl.x+'" style="left:'+pl.x+'%" aria-label="'+esc(shortName(plantById(pl.plant)))+'">'+
    '<span data-placed-plant="'+pl.plant+'" data-slot-idx="'+pl.key+'">'+potPlantHTML(pl.plant,pl.pot,true)+
    (sign?'<span class="fg-sign" style="font-size:'+[6.8,7.6,8.4][row]+'px;padding:.16em .55em">'+esc(shortName(plantById(pl.plant)))+'</span>':"")+'</span></button>';});
   html+='</div>';});html+='</div>';
@@ -7276,7 +7376,9 @@ function renderInside(){if(!insideHouse)return;var _pb=document.getElementById("
   if(e.target.closest(".fg-slot"))return;
   var room=document.getElementById("fg-room");
   var rr=room.getBoundingClientRect();
-  var x=Math.max(8,Math.min(92,(e.clientX-rr.left)/rr.width*100));
+  var x=(window.__floraShelfBoard&&
+   window.__floraShelfBoard.xFromClient(e.clientX))||
+   Math.max(8,Math.min(92,(e.clientX-rr.left)/rr.width*100));
   var best=1,bd=1e18;
   shelves.querySelectorAll(".fg-shelf").forEach(function(sh){
    var d=Math.abs(e.clientY-sh.getBoundingClientRect().top);
@@ -7433,8 +7535,8 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
  var gw=64,tw=64,gtilt=0,ttilt=0,lastT=0,ghostSign=true;
  var sceneRect=null,roomRect=null,slotRects=null,targetRect=null,rectsDirty=true;
  var shelfRow=null;
- var shelfRow=null;
- var prevBodyOverflow=null;
+ var shelfRow=null,shelfGrabDy=0;
+ var prevBodyOverflow=null,scroller=null;
  function cacheRects(){rectsDirty=false;
   var scene=document.getElementById("fg-scene");
   sceneRect=scene?scene.getBoundingClientRect():null;
@@ -7449,19 +7551,18 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
    targetRect=m?m.r:target.getBoundingClientRect();}}
  function onScrollResize(){rectsDirty=true;}
  function paint(){if(!ghost)return;
-  var sc=(info.context==="garden"?gw:84)/84;
-  var rot=info.context==="garden"?gtilt:-2;
+  var sc=gw/84;
+  var rot=info.context==="garden"?gtilt:
+   (target&&target.shelfFree?0:-2);
   ghost.style.transform="translate3d("+gx+"px,"+gy+"px,0) "+
    "translate(-50%,-100%) scale("+sc+") rotate("+rot+"deg)";}
- function autoScroll(){var edge=64,dy=0;
-  if(lastY<edge)dy=-Math.ceil((edge-lastY)/6);
-  else if(lastY>window.innerHeight-edge)
-   dy=Math.ceil((lastY-(window.innerHeight-edge))/6);
-  if(dy&&info.context==="garden"){window.scrollBy(0,dy);rectsDirty=true;
-   updateTarget(lastX,lastY);}}
+ function autoScroll(dt){
+  /* Menue, Garten und Haus: am Rand halten scrollt den echten Container */
+  if(!scroller)scroller=window.floraEdgeScroller(el);
+  if(scroller.step(lastY,dt)){rectsDirty=true;updateTarget(lastX,lastY);}}
  function loop(now){if(!ghost)return;
-  var dt=lastT?Math.min(50,now-lastT):16;lastT=now;
-  autoScroll();
+  var rawDt=lastT?now-lastT:16,dt=Math.min(50,rawDt);lastT=now;
+  autoScroll(Math.min(100,rawDt));
   /* Direkt am Finger: dt/26 = ca. 1 Frame Nachlauf, kein Haengen */
   var k=1-Math.exp(-dt/26),k2=1-Math.exp(-dt/70);
   gx+=(tx-gx)*k;gy+=(ty-gy)*k;gw+=(tw-gw)*k2;gtilt+=(ttilt-gtilt)*k2;
@@ -7490,8 +7591,8 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
     if(rawX>-6&&rawX<106&&rawY>FIELD.yMin-14&&rawY<108){
      var pos=clampField(rawX,rawY);
      target={gardenFree:true,x:pos.x,y:pos.y};
-     tw=56*depthScale(pos.y)*(sr.width/358);ttilt=tilt;
-     tx=sr.left+pos.x/100*sr.width;ty=sr.top+pos.y/100*sr.height;
+     tw=Math.max(44,56*depthScale(pos.y)*(sr.width/358));ttilt=tilt;
+     tx=cx;ty=cy; /* Pflanze bleibt am Finger, Ziel darunter */
      ghost.classList.remove("fg-remove-out");
     }else if(info.placed&&info.spot!=null&&(cx<sr.left-12||
      cx>sr.right+12||cy<sr.top-12||cy>sr.bottom+12)){
@@ -7512,27 +7613,41 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
    target={shelfRemove:true};tx=cx;ty=cy;
    ghost.classList.add("fg-remove-out");return;}
   ghost.classList.remove("fg-remove-out");
-  var shelfEls=document.querySelectorAll("#fg-shelves .fg-shelf");
-  var rowYs=[];shelfEls.forEach(function(sh){
-   rowYs[+sh.dataset.row]=sh.getBoundingClientRect().top;});
+  /* Ausserhalb des Raums (z. B. aus dem Menue hochziehen): Pflanze
+     folgt dem Finger. Im Raum: links/rechts frei ohne Einrasten,
+     Topfboden exakt auf der Brett-Hoehe der Ebene. */
+  var board=window.__floraShelfBoard;
+  var inRoom=cx>=rr2.left-24&&cx<=rr2.right+24&&
+   cy>=rr2.top-36&&cy<=rr2.bottom+36;
+  if(!board||!inRoom){target=null;tw=84;tx=cx;ty=cy;return;}
+  var xPct=board.xFromClient(cx);
+  if(xPct==null){target=null;tw=84;tx=cx;ty=cy;return;}
   if(shelfRow==null){
    var cur=info.placed&&info.slot!=null?
     shelfState(insideHouse)[insideSide][info.slot]:null;
    shelfRow=cur&&cur.row!=null?cur.row:1;}
+  var rowYs=[0,1,2].map(function(r){return board.yClient(r,xPct);});
+  var aimY=cy+shelfGrabDy;
   var nearest=shelfRow,nd=1e18;
   rowYs.forEach(function(y,r){if(y==null)return;
-   var d=Math.abs(cy-y);if(d<nd){nd=d;nearest=r;}});
+   var d=Math.abs(aimY-y);if(d<nd){nd=d;nearest=r;}});
   if(nearest!==shelfRow&&rowYs[shelfRow]!=null&&
-     Math.abs(cy-rowYs[shelfRow])-nd>28)shelfRow=nearest;
-  var xPct=Math.max(8,Math.min(92,(cx-rr2.left)/rr2.width*100));
+     Math.abs(aimY-rowYs[shelfRow])-nd>14)shelfRow=nearest;
   target={shelfFree:true,row:shelfRow,x:xPct};
-  tx=rr2.left+xPct/100*rr2.width;
-  ty=rowYs[shelfRow]!=null?rowYs[shelfRow]+9:cy;}
- function beginDrag(e){dragging=true;dragMoved=true;closeSheet();sfx("drag");
+  tx=board.xClient(xPct);ty=rowYs[shelfRow];tw=board.potW();}
+ function beginDrag(e){dragging=true;dragMoved=true;shelfRow=null;
+  shelfGrabDy=0;
+  if(info.context==="inside"&&info.placed&&info.slot!=null&&
+     window.__floraShelfBoard){
+   var cur0=shelfState(insideHouse)[insideSide][info.slot];
+   if(cur0&&cur0.row!=null){
+    var by=window.__floraShelfBoard.yClient(cur0.row,cur0.x);
+    if(by!=null)shelfGrabDy=Math.max(-10,Math.min(90,by-e.clientY));}}
+  closeSheet();sfx("drag");
   window.__fgDragActive=true;
   document.body.classList.add("fg-dragging");
   prevBodyOverflow=document.body.style.overflow;
-  if(info.context==="garden")document.body.style.overflow="hidden";
+  scroller=window.floraEdgeScroller(el);
   ghost=document.createElement("div");ghost.className="fg-ghost-el";
   cacheRects();
   if(info.context==="garden"){ghost.classList.add("fg-ghost-depth","fg-scene-ghost");
@@ -7590,8 +7705,15 @@ function startDragSource(el,info){var sx=0,sy=0,dragging=false,ghost=null,target
   var evs=e.getCoalescedEvents?e.getCoalescedEvents():null;
   var last=(evs&&evs.length)?evs[evs.length-1]:e;
   if(!dragging){
-   if(Math.hypot(last.clientX-sx,last.clientY-sy)<(info.placed?6:8))return;
-   beginDrag(last);}
+    var dx=last.clientX-sx,dy=last.clientY-sy;
+    if(info.menu){
+     /* Reihe: seitlich = scrollen (Pflanze bleibt liegen), klar nach
+        oben = ziehen, Tippen = auswaehlen. Schwelle gegen Versehen. */
+     if(Math.abs(dx)>=12&&Math.abs(dx)>Math.abs(dy)){pid=null;
+      dragMoved=true;setTimeout(function(){dragMoved=false;},350);return;}
+     if(dy>-16||Math.abs(dy)<Math.abs(dx)*1.15)return;
+    }else if(Math.hypot(dx,dy)<6)return;
+    beginDrag(last);}
   e.preventDefault();
   updateTarget(last.clientX,last.clientY);
   lastX=last.clientX;lastY=last.clientY;});
@@ -7929,29 +8051,9 @@ html.flora-names-off .fg-sign:not(.fg-pick-sign){display:none!important}
    try{localStorage.setItem('flora-plant-names',JSON.stringify(cb.checked));}catch(e){}
    applyNames(cb.checked);});
  }
- /* Tutorial: keine Comic-Karten. Kleiner Geschmack schoener
-    Aquarell-Blumen, ehrlich als Basic-Vorschau gekennzeichnet. */
- function tutPreview(){
-  var tut=document.getElementById('tutorial');
-  if(!tut)return;
-  var art=document.getElementById('tut-art');
-  if(art&&art.innerHTML){art.innerHTML='';art.style.display='none';}
-  if(tut.querySelector('.tut-preview'))return;
-  var host=document.createElement('div');host.id='tut-preview-host';
-  host.style.margin='18px 0';
-  var anchor=tut.querySelector('.bar')||tut.querySelector('.btn');
-  if(anchor)tut.insertBefore(host,anchor);else tut.appendChild(host);
-  host.innerHTML='<div class="tut-preview"><div class="tut-flowers">'
-   +'<img alt="" src="'+'arten/garten-comic/helianthus-annuus.webp'+'"><img alt="" src="'+'arten/garten-comic/phalaenopsis.webp'+'">'
-   +'<img alt="" src="'+'arten/garten-comic/tulipa-gesneriana.webp'+'"></div>'
-   +'<span class="tut-chip">'+(de?'Gratis: Comic-Karten':'Free: comic cards')+'</span>'
-   +'<p>'+(de?'Gratis Comic. Basic Aquarell, Premium Botanik.'
-             :'Free comic. Basic watercolor, Premium botanical.')
-   +'</p></div>';
- }
- var busy=false;
+  var busy=false;
  function refresh(){if(busy)return;busy=true;
-  requestAnimationFrame(function(){busy=false;applyStyle();buildNames();tutPreview();});}
+  requestAnimationFrame(function(){busy=false;applyStyle();buildNames();});}
  document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('[data-flora-style]'))
    setTimeout(refresh,60),setTimeout(refresh,420);},true);
@@ -8695,11 +8797,11 @@ function applyHouse(){
  var rows=SHELF_ROWS[hid][frontal?"frontal":"overview"];
  if(frontal){
   document.querySelectorAll("#fg-shelves .fg-shelf").forEach(function(sh,i){
-   if(rows[i]!=null)sh.style.top=rows[i]+"%";});
+   /* Topf-Kontakt: Top setzt flora-topf-kontakt, nicht SHELF_ROWS */});
  }else{
   document.querySelectorAll("#fg-shelves .fg-mini").forEach(function(m){
    var row=+m.dataset.row||0;
-   if(rows[row]!=null)m.style.top=(rows[row]+(m.dataset.depth==="front"?0.7:-1.2))+"%";});
+   /* Topf-Kontakt: Top setzt flora-topf-kontakt, nicht SHELF_ROWS */});
  }
 }
 /* ---------- 4. 120-Hz-Option + Tipp-Bubble bei Stil-Auswahl ---------- */
@@ -9320,12 +9422,21 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function soundOn(){return lsGet("flora-sound",true)!==false;}
 function masterVol(){var v=+lsGet("flora-volume",70);
  return Math.max(0,Math.min(1,(isNaN(v)?70:v)/100));}
-var MIXER_DEF={water:60,birds:45,effects:80,buttons:70,off:{}};
+/* Voegel standardmaessig AUS (Constantin 2027-01-01 22:45: nervig).
+    Opt-in nur ueber Mixer-Regler. */
+var MIXER_DEF={water:60,birds:0,effects:80,buttons:70,off:{birds:true}};
 function mixer(){var m=lsGet("flora-mixer-v1",null);
  if(!m||typeof m!=="object")m={};
- var out={off:(m.off&&typeof m.off==="object")?m.off:{}};
+  /* Einmal-Migration: alter Standard birds=45 auf Bestandsgereaeten
+    wird abgeschaltet, Wasser/Effekte/Buttons bleiben wie eingestellt. */
+ if(!lsGet("flora-mixer-birds-off-v1",false)){
+  m.birds=0;m.off=(m.off&&typeof m.off==="object")?m.off:{};
+  m.off.birds=true;lsSet("flora-mixer-v1",m);
+  lsSet("flora-mixer-birds-off-v1",true);}
+ var out={off:{}};
  ["water","birds","effects","buttons"].forEach(function(k){
-  out[k]=(typeof m[k]==="number")?Math.max(0,Math.min(100,m[k])):MIXER_DEF[k];});
+   out[k]=(typeof m[k]==="number")?Math.max(0,Math.min(100,m[k])):MIXER_DEF[k];
+  out.off[k]=(m.off&&typeof m.off[k]==="boolean")?m.off[k]:!!MIXER_DEF.off[k];});
  return out;}
 function catVol(k){var m=mixer();if(m.off[k])return 0;return m[k]/100;}
 
@@ -9501,29 +9612,8 @@ function syncWater(){
   var a=houseFountain;
   fadeAudio(a,0,500,function(){a.pause();});}}
 
-/* ---------- Vogelzwitschern im Garten (dezent, synthetisch) ---------- */
-var birdCtx=null,birdTimer=null;
-function chirp(){
- var v=masterVol()*catVol("birds");
- if(!soundOn()||v<=0||document.hidden)return;
- try{
-  birdCtx=birdCtx||new (window.AudioContext||window.webkitAudioContext)();
-  if(birdCtx.state==="suspended")birdCtx.resume();
-  var t=birdCtx.currentTime+.02,n=2+Math.floor(Math.random()*3);
-  for(var i=0;i<n;i++){
-   var o=birdCtx.createOscillator(),g=birdCtx.createGain();
-   var f0=2600+Math.random()*1400,dur=.09+Math.random()*.08;
-   o.type="sine";
-   o.frequency.setValueAtTime(f0,t);
-   o.frequency.exponentialRampToValueAtTime(f0*(1.25+Math.random()*.3),
-    t+dur*.5);
-   o.frequency.exponentialRampToValueAtTime(f0*.92,t+dur);
-   g.gain.setValueAtTime(0,t);
-   g.gain.linearRampToValueAtTime(v*.045,t+dur*.3);
-   g.gain.exponentialRampToValueAtTime(.0004,t+dur);
-   o.connect(g);g.connect(birdCtx.destination);
-   o.start(t);o.stop(t+dur+.02);t+=dur+.07+Math.random()*.12;}
- }catch(e){}}
+/* ---------- Voegel im Garten: nur Opt-in-Loop, standardmaessig aus ---------- */
+var birdTimer=null;
 function gardenVisible(){
  var sc=document.getElementById("fg-scene");
  return !!(sc&&sc.offsetParent!==null&&!houseOpen());}
@@ -9545,7 +9635,7 @@ function birdLoop(){syncBirds();
 /* ---------- Sound-Mixer in Einstellungen ---------- */
 var MIXER_ROWS=[
  ["water",DE?"Wasser / Brunnen":"Water / fountain"],
- ["birds",DE?"Vögel im Garten":"Birds in the garden"],
+ ["birds",DE?"Vögel im Garten (standardmäßig aus)":"Birds in the garden (off by default)"],
  ["effects",DE?"Pflanzen- / Deko-Effekte":"Plant / decor effects"],
  ["buttons",DE?"Buttons":"Buttons"]];
 function ensureMixer(){
@@ -9569,11 +9659,14 @@ function ensureMixer(){
  else box.appendChild(wrap);
  wrap.addEventListener("input",function(ev){
   var m2=mixer();
-  if(ev.target.dataset.mixer)
-   m2[ev.target.dataset.mixer]=+ev.target.value;
+  if(ev.target.dataset.mixer){var mk=ev.target.dataset.mixer;
+   m2[mk]=+ev.target.value;
+   if(m2[mk]>0&&m2.off[mk]){m2.off[mk]=false;
+    var oc=wrap.querySelector('[data-mixer-off="'+mk+'"]');
+    if(oc)oc.checked=false;}}
   if(ev.target.dataset.mixerOff)
    m2.off[ev.target.dataset.mixerOff]=ev.target.checked;
-  lsSet("flora-mixer-v1",m2);syncWater();});
+  lsSet("flora-mixer-v1",m2);syncWater();syncBirds();});
  wrap.addEventListener("change",function(ev){
   var key=ev.target.dataset.mixer||ev.target.dataset.mixerOff;
   if(!key)return;
@@ -9946,13 +10039,40 @@ window.__floraSpatzen={sparrow:sparrow,ensure:ensure};
 
 <style id="flora-garten-vollbild-2027-01-01-css">
 /* Garten Vollbild + Swipe-Menues (Constantin 2027-01-01 17:57) */
+/* flora-garten-aspect-cover-2027-01-01 Cover-Buehne, kein Stretch/Ueberlapper/weiss */
+/* flora-garten-stabil-schmetterlinge-2027-01-01 stabile Szene, ein Menue (Schmetterlinge 23:28 entfernt) */
 .flora-sheet-body{min-height:0;flex:0 0 auto}
 .flora-sheet-grip{min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none}
-body.flora-garten-vollbild{overflow:hidden}
-body.flora-garten-vollbild #fg-scene{position:fixed!important;inset:0!important;
- width:100%!important;height:100dvh!important;max-width:none!important;
- max-height:none!important;margin:0!important;border-radius:0!important;
- aspect-ratio:auto!important;z-index:900}
+body.flora-garten-vollbild{overflow:hidden;background:#33543a!important}
+/* Stabile Szene (22:52): kein Cover-Zoom/Scale. Szene waechst weich in
+   der Hoehe, Breite/Anker bleiben, Inline-Styles steuern die Transition. */
+body.flora-garten-vollbild #fg-scene{position:fixed!important;z-index:900;
+ max-width:none!important;max-height:none!important;margin:0!important;
+ aspect-ratio:auto!important;background:#7fae6a}
+#fg-scene.flora-scene-anim{transition:left .65s cubic-bezier(.22,.61,.21,1),
+ top .65s cubic-bezier(.22,.61,.21,1),width .65s cubic-bezier(.22,.61,.21,1),
+ height .65s cubic-bezier(.22,.61,.21,1),
+ border-radius .65s cubic-bezier(.22,.61,.21,1);will-change:left,top,width,height}
+/* Genau ein Menue: Garten-Deko ist aus, sein Griff darf nie erscheinen */
+.flora-sheet-grip[data-sheet="gardenDeco"]{display:none!important}
+body.flora-garten-vollbild .flora-sheet-grip[data-sheet="garden"]{
+ animation:flora-pill-in .45s ease both}
+@keyframes flora-pill-in{from{opacity:1;transform:translateX(-50%) translateY(10px)}
+ to{opacity:1;transform:translateX(-50%) translateY(0)}}
+/* Himmel ruhig (23:28): keine Schmetterlinge, nur langsame Wolken; verschwindet beim Scrollen nicht */
+.fg-scene.fg-scrolling .fg-sky{display:block!important}
+html[data-garden-style="bot"] .fg-sky{display:none!important}
+@media (prefers-reduced-motion:reduce){
+ #fg-scene.flora-scene-anim{transition:none!important}}
+/* Aspect-Cover hart: kein Stretch in allen 4 Gaerten + 11 Haeusern */
+#fg-scene .fg-garden-img,#fg-scene .fg-schreber-img,#fg-scene .fg-bg,
+#fg-room .fg-room-bg{object-fit:cover!important;
+ object-position:50% 50%!important;width:100%!important;height:100%!important}
+.fg-shelf-img{object-fit:cover!important}
+body.flora-garten-vollbild #fg-menu-slot{visibility:hidden!important}
+/* Menue-Swipe im Fluss statt schwebend: kein Ueberlapper */
+.flora-sheet-grip{position:relative;z-index:2}
+.flora-sheet-body{position:relative;z-index:1}
 body.flora-garten-vollbild .flora-sheet-grip[data-sheet="garden"]{
  position:fixed!important;left:50%;transform:translateX(-50%);
  bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:901;width:auto!important;
@@ -9993,25 +10113,51 @@ function setSheet(key,closed){
 
 /* ---------- Garten Vollbild ---------- */
 var vollbild=false,savedScroll=null;
+function captureScroll(){
+ var scene=document.getElementById("fg-scene");if(!scene)return;
+ var box=scrollBox(scene);
+ savedScroll={box:box,top:box?box.scrollTop:0,y:window.scrollY};}
 function scrollBox(el){var p=el.parentElement;
  while(p&&p!==document.body){var cs=getComputedStyle(p);
   if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight+4)
    return p;p=p.parentElement;}
  return null;}
-function flip(scene,fromRect){
- if(!scene.animate||matchMedia("(prefers-reduced-motion: reduce)").matches)
-  return;
- var to=scene.getBoundingClientRect();
- if(!fromRect.width||!to.width)return;
- var dx=fromRect.left-to.left,dy=fromRect.top-to.top;
- var sx=fromRect.width/to.width,sy=fromRect.height/to.height;
- if(Math.abs(dx)<2&&Math.abs(dy)<2&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01)
-  return;
- scene.animate([
-  {transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",
-   transformOrigin:"0 0",borderRadius:"28px"},
-  {transform:"none",transformOrigin:"0 0",borderRadius:"0px"}],
-  {duration:480,easing:"cubic-bezier(.3,.9,.3,1)"});}
+/* Stabile Szene: weich in der Hoehe wachsen/schrumpfen, nie Scale-Zoom.
+   Start = aktuelle Position (auch mitten in einer Animation), Ziel wird
+   per Transition angefahren, kein Sprung an Anfang oder Ende. */
+var sceneAnimTimer=null,sceneAnimToken=0,exitScrollTimer=null;
+function pinScene(scene,r){
+ scene.style.setProperty("position","fixed","important");
+ scene.style.setProperty("left",r.left+"px","important");
+ scene.style.setProperty("top",r.top+"px","important");
+ scene.style.setProperty("width",r.width+"px","important");
+ scene.style.setProperty("height",r.height+"px","important");
+ scene.style.setProperty("z-index","900","important");}
+function unpinScene(scene){
+ ["position","left","top","width","height","z-index"].forEach(function(p){
+  scene.style.removeProperty(p);});
+ scene.classList.remove("flora-scene-anim");}
+function animateScene(scene,fromRect,toRect,animate,done){
+ var token=++sceneAnimToken;
+ if(sceneAnimTimer){clearTimeout(sceneAnimTimer);sceneAnimTimer=null;}
+ pinScene(scene,fromRect);
+ scene.style.borderRadius=fromRect.radius||"";
+ var finish=function(){
+  if(token!==sceneAnimToken)return;
+  scene.classList.remove("flora-scene-anim");
+  if(done)done();};
+ if(!animate||matchMedia("(prefers-reduced-motion: reduce)").matches){
+  pinScene(scene,toRect);scene.style.borderRadius=toRect.radius||"";
+  if(scene.animate&&animate)scene.animate(
+   [{opacity:.35},{opacity:1}],{duration:320,easing:"ease"});
+  finish();return;}
+ /* Reflow, damit die Transition sicher vom Ist-Zustand startet */
+ void scene.offsetWidth;
+ scene.classList.add("flora-scene-anim");
+ /* Ziel sofort nach Reflow setzen (kein rAF: gedrosseltes rAF liess die
+    Szene klein stehen). Transition startet vom gepinnten Ist-Zustand. */
+ pinScene(scene,toRect);scene.style.borderRadius=toRect.radius||"";
+ sceneAnimTimer=setTimeout(finish,720);}
 function enterVollbild(animate){
  if(vollbild)return;
  var scene=document.getElementById("fg-scene");if(!scene)return;
@@ -10019,25 +10165,67 @@ function enterVollbild(animate){
  if(r.width<10)return; /* Garten-Tab nicht sichtbar */
  vollbild=true;
  var box=scrollBox(scene);
- savedScroll={box:box,top:box?box.scrollTop:0,y:window.scrollY};
- var ph=document.createElement("div");
- ph.id="flora-scene-placeholder";ph.style.height=r.height+"px";
- scene.parentNode.insertBefore(ph,scene);
- scene.style.height="";scene.style.aspectRatio="";
+ if(!savedScroll)savedScroll={box:box,top:box?box.scrollTop:0,y:window.scrollY};
+ var ph=document.getElementById("flora-scene-placeholder");
+ if(!ph){ph=document.createElement("div");ph.id="flora-scene-placeholder";
+  ph.style.height=r.height+"px";ph.style.width=r.width+"px";
+  scene.parentNode.insertBefore(ph,scene);
+  var pr=scene.parentNode.getBoundingClientRect();
+  var pad=parseFloat(getComputedStyle(scene.parentNode).paddingLeft)||0;
+  ph.style.marginLeft=(r.left-pr.left-pad)+"px";
+  var phr=ph.getBoundingClientRect();
+  ph.style.marginLeft=(parseFloat(ph.style.marginLeft)+(r.left-phr.left))+"px";
+  ph.style.marginTop=(r.top-ph.getBoundingClientRect().top)+"px";}
+ scene.style.aspectRatio="";
  document.body.classList.add("flora-garten-vollbild");
- if(animate)flip(scene,r);}
+ var to={left:0,top:0,width:window.innerWidth,
+  height:window.innerHeight,radius:"0px"};
+ animateScene(scene,{left:r.left,top:r.top,width:r.width,height:r.height,
+  radius:"28px"},to,animate,function(){
+  if(!vollbild)return;
+  /* Endzustand an Viewport-Einheiten haengen (iOS-Toolbar, kein Weiss) */
+  scene.style.setProperty("width","100vw","important");
+  scene.style.setProperty("height","100vh","important");
+  scene.style.setProperty("height","100lvh","important");});}
 function exitVollbild(animate){
  if(!vollbild)return;
  var scene=document.getElementById("fg-scene");
  var r=scene?scene.getBoundingClientRect():null;
  vollbild=false;
- document.body.classList.remove("flora-garten-vollbild");
  var ph=document.getElementById("flora-scene-placeholder");
- if(ph)ph.remove();
- if(savedScroll){
-  if(savedScroll.box)savedScroll.box.scrollTop=savedScroll.top;
-  window.scrollTo(0,savedScroll.y);savedScroll=null;}
- if(animate&&scene&&r)flip(scene,r);}
+ var grip=gripOf("garden");
+ document.body.classList.remove("flora-garten-vollbild");
+ /* Scroll erst mit wachsendem Menue zurueckholen: beim Schliessen wurde
+    scrollTop durch die kuerzere Seite geklemmt, sofortiges Zuruecksetzen
+    wuerde wieder geklemmt und die Szene landete zu tief (22:52). */
+ var sBox=savedScroll?savedScroll.box:null;
+ var sTop=savedScroll?savedScroll.top:0,sY=savedScroll?savedScroll.y:0;
+ var curTop=sBox?sBox.scrollTop:0;
+ if(!scene||!r){if(ph)ph.remove();savedScroll=null;return;}
+ /* Ziel = Platzhalter-Position bei wiederhergestelltem Scroll
+    (exakte Ausgangsstelle). Griff bleibt im Fluss (kein Layout-Sprung),
+    nur unsichtbar bis zur Landung, dann genau ein Menue. */
+ var target=ph?ph.getBoundingClientRect():r;
+ target={left:target.left,top:target.top-(sTop-curTop),
+  width:target.width,height:target.height};
+ if(exitScrollTimer)clearInterval(exitScrollTimer);
+ if(sBox)exitScrollTimer=setInterval(function(){
+  sBox.scrollTop=sTop;window.scrollTo(0,sY);},30);
+ if(grip){grip.style.transition="opacity .3s ease";grip.style.opacity="0";}
+ animateScene(scene,{left:r.left,top:r.top,width:r.width,height:r.height,
+  radius:"0px"},
+  {left:target.left,top:target.top,width:target.width,
+   height:target.height,radius:"28px"},animate,function(){
+   if(vollbild)return;
+   if(exitScrollTimer){clearInterval(exitScrollTimer);exitScrollTimer=null;}
+   if(sBox)sBox.scrollTop=sTop;
+   window.scrollTo(0,sY);savedScroll=null;
+   unpinScene(scene);scene.style.borderRadius="";
+   var p2=document.getElementById("flora-scene-placeholder");
+   if(p2)p2.remove();
+   if(grip){grip.style.opacity="1";
+    setTimeout(function(){grip.style.transition="";grip.style.opacity="";},340);}
+   syncGrips();});}
 function syncGarden(animate){
  var scene=document.getElementById("fg-scene");if(!scene)return;
  if(isClosed("garden"))enterVollbild(animate);
@@ -10047,7 +10235,7 @@ function syncGarden(animate){
 function syncGrips(){
  Object.keys(SEL).forEach(function(key){
   var b=bodyOf(key),g=gripOf(key);if(!g)return;
-  var hide=!b||getComputedStyle(b).display==="none";
+  var hide=!b||key==="gardenDeco"||getComputedStyle(b).display==="none";
   if(key==="inside"&&b&&b.querySelector(".fg-shelf-info"))hide=true;
   if(key==="garden"&&vollbild)hide=false;
   g.style.display=hide?"none":"";});
@@ -10065,31 +10253,34 @@ function bindGrip(g){
  if(g.dataset.floraSwipe)return;g.dataset.floraSwipe="1";
  var key=g.dataset.sheet;
  var startY=0,dy=0,lastY=0,lastT=0,vy=0,active=false,baseH=0;
- function targets(){var b=bodyOf(key);return b?[g,b]:[g];}
+ /* Im Fluss folgen: Body-Hoehe schrumpft/peek mit dem Finger, Szene
+    behaelt ihr Seitenverhaeltnis, nichts schwebt ueber anderem Inhalt.
+    Nur die Vollbild-Pille (Overlay selbst) folgt per transform. */
  function setFollow(v){
-  targets().forEach(function(el){
-   el.style.transition="none";
-   var base=(key==="garden"&&vollbild&&el===g)?"translateX(-50%) ":"";
-   el.style.transform=base+"translateY("+v+"px)";});
-  if(key==="garden"&&!vollbild){
-   var scene=document.getElementById("fg-scene");
-   if(scene&&baseH){scene.style.transition="none";
-    scene.style.aspectRatio="auto";
-    scene.style.height=Math.max(200,baseH+v*1.4)+"px";}}}
+  var b=bodyOf(key),closed=isClosed(key);
+  if(key==="garden"&&vollbild){
+   g.style.transition="none";
+   g.style.transform="translateX(-50%) translateY("+v+"px)";return;}
+  if(!b)return;
+  b.style.transition="none";
+  if(!closed){var h=Math.max(0,baseH-Math.max(0,v));
+   b.style.maxHeight=h+"px";
+   b.style.opacity=baseH?String(Math.max(0,Math.min(1,h/baseH))):"";}
+  else{var peek=Math.max(0,-v);
+   b.style.maxHeight=peek+"px";b.style.opacity=peek>4?"1":"0";}}
  function clearFollow(snap){
-  targets().forEach(function(el){
-   el.style.transition=snap?"transform .28s cubic-bezier(.3,.9,.3,1)":"";
-   el.style.transform="";
-   if(snap)setTimeout(function(){el.style.transition="";},320);});
-  if(key==="garden"&&!vollbild){
-   var scene=document.getElementById("fg-scene");
-   if(scene){scene.style.transition=snap?"height .28s ease":"";
-    scene.style.height="";scene.style.aspectRatio="";
-    if(snap)setTimeout(function(){scene.style.transition="";},320);}}}
+  var b=bodyOf(key);
+  g.style.transition=snap?"transform .28s cubic-bezier(.3,.9,.3,1)":"";
+  g.style.transform="";
+  if(snap)setTimeout(function(){g.style.transition="";},320);
+  if(b){b.style.transition="max-height .38s cubic-bezier(.3,.9,.3,1),opacity .3s ease";
+   b.style.maxHeight="";b.style.opacity="";
+   setTimeout(function(){b.style.transition="";},420);}}
  g.addEventListener("pointerdown",function(ev){
+  if(key==="garden"&&!vollbild)captureScroll();
   active=true;startY=lastY=ev.clientY;dy=0;vy=0;lastT=performance.now();
-  var scene=document.getElementById("fg-scene");
-  baseH=scene?scene.getBoundingClientRect().height:0;
+  var b0=bodyOf(key);
+  baseH=b0?b0.getBoundingClientRect().height:0;
   try{g.setPointerCapture(ev.pointerId);}catch(e){}
   ev.preventDefault();});
  g.addEventListener("pointermove",function(ev){
@@ -10120,9 +10311,10 @@ function bindGrip(g){
 function bindBodySwipe(key){
  var b=bodyOf(key);if(!b||b.dataset.floraBodySwipe)return;
  b.dataset.floraBodySwipe="1";
- var startY=0,startX=0,dy=0,active=false,tracking=false;
+ var startY=0,startX=0,dy=0,active=false,tracking=false,bodyH=0;
  b.addEventListener("pointerdown",function(ev){
   if(ev.target.closest(".fg-item,button,input,a,select,textarea"))return;
+  if(key==="garden"&&!vollbild)captureScroll();
   active=true;tracking=false;startY=ev.clientY;startX=ev.clientX;dy=0;});
  b.addEventListener("pointermove",function(ev){
   if(!active)return;
@@ -10132,22 +10324,26 @@ function bindBodySwipe(key){
    else if(Math.abs(rawX)>18)active=false;
    if(!tracking)return;}
   dy=Math.max(0,Math.min(160,rawY));
-  var g=gripOf(key);
-  [g,b].forEach(function(el){if(!el)return;
-   el.style.transition="none";
-   el.style.transform="translateY("+dy+"px)";});});
+  if(!bodyH)bodyH=b.getBoundingClientRect().height+dy;
+  b.style.transition="none";
+  b.style.maxHeight=Math.max(0,bodyH-dy)+"px";
+  b.style.opacity=bodyH?String(Math.max(0,1-dy/bodyH)):"";});
  function done(){
   if(!active)return;active=false;
-  var g=gripOf(key);
-  [g,b].forEach(function(el){if(!el)return;
-   el.style.transition="transform .28s ease";el.style.transform="";
-   setTimeout(function(){el.style.transition="";},320);});
+  b.style.transition="max-height .38s cubic-bezier(.3,.9,.3,1),opacity .3s ease";
+  b.style.maxHeight="";b.style.opacity="";bodyH=0;
+  setTimeout(function(){b.style.transition="";},420);
   if(tracking&&dy>56&&!isClosed(key))setSheet(key,true);
   tracking=false;dy=0;}
  b.addEventListener("pointerup",done);
  b.addEventListener("pointercancel",done);}
 
 function ensure(){
+ /* Doppelte Griffe je Sheet entfernen (genau ein Menue, 22:52) */
+ var seenGrip={};
+ document.querySelectorAll(".flora-sheet-grip").forEach(function(g){
+  var k=g.dataset.sheet||"";
+  if(seenGrip[k]){g.remove();}else seenGrip[k]=g;});
  /* Alte Handler ersetzen: Griff klonen (Listener weg), eigenen binden.
     ensureSheets findet den Griff weiter als previousElementSibling. */
  document.querySelectorAll(".flora-sheet-grip").forEach(function(g){
@@ -10165,4 +10361,677 @@ window.__floraGartenVollbild={sync:syncGarden,isVollbild:function(){
 })();
 </script>
 
+
+
+
+
+
+<!-- flora-regal-einrasten-2027-01-01 START -->
+<style id="flora-regal-einrasten-css">
+/* Hausbild ohne Extra-Zoom: Cover-Zuschnitt ist dann exakt rechenbar */
+body .fg-room .fg-room-bg{transform:none!important;object-position:50% 50%!important}
+/* Regal-Einheit = ganzer Raum, Koordinaten sind Raum-Koordinaten */
+#fg-shelves .fg-shelf-unit.fg-frontal{left:0!important;right:0!important;top:0!important;bottom:0!important}
+#fg-shelves .fg-shelf{left:0!important;right:0!important;height:0!important}
+/* Slot: Unterkante exakt auf der Brettlinie (JS setzt top in px) */
+#fg-shelves .fg-slot{bottom:auto!important;top:0!important;height:118px!important;
+ transform:translate(-50%,-100%);width:76px!important}
+#fg-shelves .fg-slot .fg-potplant{bottom:-2px!important}
+#fg-shelves .fg-slot .pp-shadow{bottom:-6px!important;height:11px!important;
+ background:radial-gradient(ellipse,rgba(43,32,12,.50) 0%,rgba(43,32,12,.20) 55%,rgba(43,32,12,0) 74%)!important}
+#fg-room .fg-free-slot::after{bottom:-5px!important;height:10px!important;left:18%!important;right:18%!important;
+ background:radial-gradient(ellipse at center,rgba(43,32,12,.46) 0%,rgba(43,32,12,.18) 55%,transparent 74%)!important}
+/* Uebersicht-Minis: JS haengt sie in Raum-Koordinaten auf die Brettlinie,
+   keine 3D-Verzerrung mehr */
+#fg-shelves>.fg-mini{position:absolute!important;transform:translate(-50%,-100%)!important;
+ pointer-events:none!important;isolation:isolate}
+#fg-shelves>.fg-mini::after{content:"";position:absolute;left:16%;right:16%;bottom:-4px;
+ height:8px;border-radius:50%;z-index:-1;
+ background:radial-gradient(ellipse at center,rgba(43,32,12,.48) 0%,rgba(43,32,12,.18) 55%,transparent 74%)}
+#fg-shelves>.fg-mini .pp-shadow{bottom:-5px!important}
+</style>
+<script id="flora-regal-einrasten-js">
+(function(){
+"use strict";
+/* Vermessen an den Hausbildern (768x960), Kontaktlinie = Topfboden
+   auf der Brett-Oberflaeche, in % der Bildhoehe.
+   f: frontal [Ebene0,1,2], curve: gebogenes Brett, Mitte tiefer (%).
+   o: Uebersicht je Ebene [vorne, hinten], backX: Brettende zur Mitte (% Bildbreite). */
+var DATA={
+ korbbluetler:{f:[36.2,53.2,69.0],o:[[46,47],[56,54.5],[66,60.5]],backX:30},
+ orchideen:{f:[51.8,61.8,72.0],o:[[46.5,46],[56,54],[66,61]],backX:30},
+ rosen:{f:[50.2,59.2,68.2],o:[[46,45],[56,53],[66,60]],backX:28},
+ kraeuter:{f:[45.2,57.6,70.6],o:[[47,46],[57,54],[66,60]],backX:26},
+ alpen:{f:[42.6,57.6,70.6],o:[[47,46],[57,54],[67,61]],backX:32},
+ tulpen:{f:[49.0,63.6,77.6],o:[[51,49],[60,57],[68,63]],backX:28},
+ tropen:{f:[59.0,69.8,79.8],o:[[45,44],[55,52],[65,59]],backX:26},
+ wueste:{f:[54.4,65.8,76.6],o:[[52,50],[60,57],[68,62]],backX:38},
+ farnkugel:{f:[46.4,58.8,71.8],curve:1.0,o:[[49,48],[58,55],[66,61]],backX:36},
+ kristall:{f:[38.0,57.6,76.6],o:[[47,46],[57,54],[67,61]],backX:28},
+ kupfer:{f:[44.6,60.6,77.6],curve:1.2,o:[[48,46],[58,55],[68,62]],backX:36}
+};
+window.__floraShelfData=DATA;
+var queued=false,lastSig="";
+function cover(room,bg,frontal,hid){
+ var rw=room.clientWidth,rh=room.clientHeight;
+ if(!rw||!rh)return null;
+ var nw=(bg&&bg.naturalWidth)||768,nh=(bg&&bg.naturalHeight)||960;
+ if(bg&&!bg.naturalWidth&&!frontal&&hid==="kraeuter")nh=1354;
+ var sc=Math.max(rw/nw,rh/nh),dw=nw*sc,dh=nh*sc;
+ return {rw:rw,rh:rh,dw:dw,dh:dh,ox:(rw-dw)/2,oy:(rh-dh)/2};
+}
+/* Kurve fein 2027-01-02: 5 Messpunkte je Brett (x=14/32/50/68/86),
+   Kontaktlinie = gleiche Bretttiefe, glatt interpoliert. */
+function pts5Y(d,row,x){
+ var p=d&&d.pts5&&d.pts5[row];if(!p)return null;
+ var xs=[14,32,50,68,86];
+ if(x<=xs[0])return p[0]+(p[1]-p[0])/(xs[1]-xs[0])*
+  Math.max(-8,x-xs[0]);
+ if(x>=xs[4])return p[4]+(p[4]-p[3])/(xs[4]-xs[3])*
+  Math.min(8,x-xs[4]);
+ for(var i=0;i<4;i++){if(x<=xs[i+1]){
+  var t=(x-xs[i])/(xs[i+1]-xs[i]);t=t*t*(3-2*t);
+  return p[i]+(p[i+1]-p[i])*t;}}
+ return p[4];}
+function apply(){
+ var room=document.getElementById("fg-room");
+ var shelves=document.getElementById("fg-shelves");
+ if(!room||!shelves)return;
+ var hid=room.dataset.house,d=DATA[hid];
+ var inside=document.getElementById("fg-inside");
+ if(!d||!inside||!inside.classList.contains("open"))return;
+ var frontal=!!shelves.querySelector(".fg-frontal");
+ var bg=document.getElementById("fg-room-bg");
+ var c=cover(room,bg,frontal,hid);if(!c)return;
+ /* Kein Sig-Cache: renderInside baut die Regale neu, ein gleicher
+    Schluessel wuerde das Einrasten auf dem neuen DOM verhindern. */
+ if(frontal){
+  var spacing=Math.min(d.f[1]-d.f[0],d.f[2]-d.f[1])/100*c.dh;
+  var potW=Math.round(Math.max(62,Math.min(118,spacing*0.60)));
+  shelves.querySelectorAll(".fg-shelf").forEach(function(sh){
+   var row=+sh.dataset.row||0;
+   var y=c.oy+d.f[row]/100*c.dh;
+   sh.style.setProperty("top",y.toFixed(1)+"px","important");
+   sh.dataset.boardY=y.toFixed(1);
+   sh.querySelectorAll(".fg-slot").forEach(function(slot){
+    /* x ist Bild-%: per Cover in px setzen, sonst springt die Pflanze
+       relativ zum Brett, wenn Menue/Vollbild den Zuschnitt aendert */
+    var x=parseFloat(slot.dataset.x);
+    if(isNaN(x))x=parseFloat(slot.style.left)||50;
+    slot.style.setProperty("left",(c.ox+x/100*c.dw).toFixed(1)+"px",
+     "important");
+    var curvePx=0;
+    var py=pts5Y(d,row,x);
+    if(py!=null){curvePx=(py-d.f[row])/100*c.dh;}
+    else{var cv=Array.isArray(d.curve)?d.curve[row]:d.curve;
+     if(cv){var u=(x-50)/50;curvePx=cv/100*c.dh*Math.max(0,1-u*u);}}
+    slot.style.transform="translate(-50%,-100%) translateY("+curvePx.toFixed(1)+"px)";
+    var pp=slot.querySelector(".fg-potplant");
+    if(pp)pp.style.width=potW+"px";
+   });
+  });
+ }else{
+  var minis=[].slice.call(shelves.querySelectorAll(".fg-mini"));
+  minis.forEach(function(m){
+   var row=Math.max(0,Math.min(2,+m.dataset.row||0));
+   var side=m.dataset.side||"links";
+   var x=parseFloat(m.dataset.x);
+   if(isNaN(x))x=50;
+   var front=side==="links"?(50-x)/50:(x-50)/50;
+   front=Math.max(-1,Math.min(1,front));
+   var t=(front+1)/2; /* 1 = vorne (Bildrand), 0 = hinten (Mitte) */
+   var imgX=side==="links"?(d.backX-(d.backX-3)*t):(100-d.backX+(d.backX-3)*t);
+   var imgY=d.o[row][1]+(d.o[row][0]-d.o[row][1])*t;
+   if(m.parentNode!==shelves)shelves.appendChild(m);
+   m.style.setProperty("left",(c.ox+imgX/100*c.dw).toFixed(1)+"px","important");
+   m.style.setProperty("top",(c.oy+imgY/100*c.dh).toFixed(1)+"px","important");
+   var w=Math.round((32+row*4+t*9)*(c.rw>600?1.55:1));
+   m.style.setProperty("width",w+"px","important");
+   m.style.zIndex=front>=0?3:1;
+  });
+ }
+}
+/* Freie Platzierung generisch: Brett-Hoehe exakt (Bild-% + Kurve),
+   x frei in Bild-% ohne Einrasten. Drag und Tap nutzen nur das. */
+function boardGeom(){
+ var room=document.getElementById("fg-room");
+ var shelves=document.getElementById("fg-shelves");
+ if(!room||!shelves||!shelves.querySelector(".fg-frontal"))return null;
+ var hid=room.dataset.house,d=DATA[hid];if(!d)return null;
+ var bg=document.getElementById("fg-room-bg");
+ var c=cover(room,bg,true,hid);if(!c)return null;
+ return {room:room,rect:room.getBoundingClientRect(),d:d,c:c};}
+window.__floraShelfBoard={
+ yClient:function(row,x){var g=boardGeom();if(!g)return null;
+  var py=pts5Y(g.d,row,x);
+  var cv=Array.isArray(g.d.curve)?g.d.curve[row]:g.d.curve;
+  var u=(x-50)/50;
+  var yPct=py!=null?py:g.d.f[row]+(cv?cv*Math.max(0,1-u*u):0);
+  return g.rect.top+g.c.oy+yPct/100*g.c.dh;},
+ xFromClient:function(cx){var g=boardGeom();if(!g)return null;
+  return Math.max(8,Math.min(92,
+   (cx-g.rect.left-g.c.ox)/g.c.dw*100));},
+ xClient:function(x){var g=boardGeom();if(!g)return null;
+  return g.rect.left+g.c.ox+x/100*g.c.dw;},
+ potW:function(){var g=boardGeom();if(!g)return 84;
+  var spacing=Math.min(g.d.f[1]-g.d.f[0],g.d.f[2]-g.d.f[1])/100*g.c.dh;
+  return Math.round(Math.max(62,Math.min(118,spacing*0.60)));}};
+function queue(){if(queued)return;queued=true;
+ requestAnimationFrame(function(){queued=false;apply();
+  setTimeout(apply,60);setTimeout(apply,320);});}
+function start(){
+ var room=document.getElementById("fg-room");
+ if(room&&window.ResizeObserver)new ResizeObserver(queue).observe(room);
+ var shelves=document.getElementById("fg-shelves");
+ if(shelves)new MutationObserver(queue).observe(shelves,{childList:true,subtree:true});
+ var inside=document.getElementById("fg-inside");
+ if(inside)new MutationObserver(queue).observe(inside,
+  {attributes:true,attributeFilter:["class"]});
+ if(room)new MutationObserver(queue).observe(room,
+  {attributes:true,attributeFilter:["data-house"]});
+ var bg=document.getElementById("fg-room-bg");
+ if(bg)bg.addEventListener("load",function(){lastSig="";queue();});
+ window.addEventListener("resize",queue);
+ window.addEventListener("orientationchange",function(){
+  setTimeout(function(){lastSig="";queue();},250);});
+ setInterval(queue,700);
+ queue();
+}
+window.__floraShelfSnap=function(){lastSig="";apply();};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);
+else start();
+})();
+</script>
+<!-- flora-regal-einrasten-2027-01-01 END -->
+
+
+<style id="flora-autoscroll-drag-2027-01-01">
+/* Haus innen: auf niedrigen Displays scrollbar, damit Auto-Scroll am Rand
+   Menue<->Regal ueberhaupt etwas zu scrollen hat. 844-Layout unveraendert. */
+#fg-inside.open{overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:760px){.fg-inside .fg-room{flex:0 0 auto;min-height:300px}}
+</style>
+
+
+<!-- flora-menu-hell-2027-01-01 START -->
+<style id="flora-menu-hell-css">
+/* Menues hell transluzent wie der Rest der App, Monstera scheint durch.
+   Eine Reihe seitlich scrollen, Tippen waehlt, klar hoch ziehen nimmt. */
+.fg-menu{background:linear-gradient(160deg,rgba(255,253,246,.66),rgba(238,248,226,.52) 55%,rgba(255,246,226,.60))!important;
+ -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+ border:1.5px solid rgba(122,160,110,.45);border-radius:22px!important;
+ box-shadow:0 10px 28px rgba(46,80,50,.16),inset 0 1px 0 rgba(255,255,255,.85)!important;
+ padding:10px 8px 8px!important}
+.fg-inside .fg-menu{background:linear-gradient(160deg,rgba(255,253,246,.80),rgba(238,248,226,.70) 55%,rgba(255,246,226,.76))!important}
+.fg-inside-hint{background:linear-gradient(160deg,rgba(255,253,246,.88),rgba(238,248,226,.80))!important;
+ color:#23402c!important;border:1.5px solid rgba(122,160,110,.45);
+ -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+ box-shadow:0 10px 28px rgba(20,40,25,.25),inset 0 1px 0 rgba(255,255,255,.85)!important}
+.fg-strip,#fg-house-deco-menu .fg-strip{display:flex!important;flex-direction:row;
+ flex-wrap:nowrap;gap:8px;overflow-x:auto!important;overflow-y:hidden!important;
+ max-height:none!important;padding:6px 6px 10px;scroll-snap-type:x proximity;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+ scrollbar-width:none;touch-action:pan-x}
+.fg-strip::-webkit-scrollbar{display:none}
+.fg-strip-test{max-height:none!important;overflow-y:hidden!important}
+.fg-item,#fg-house-deco-menu .fg-item{flex:0 0 92px!important;width:92px!important;
+ min-width:92px!important;scroll-snap-align:start;box-sizing:border-box;
+ background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.36));
+ border:1.5px solid rgba(140,175,125,.42);border-radius:20px!important;
+ padding:8px 6px 7px!important;touch-action:pan-x!important;
+ box-shadow:0 4px 12px rgba(46,80,50,.10),inset 0 1px 0 rgba(255,255,255,.8);
+ transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.fg-item:active{transform:scale(.97)}
+.fg-item.selected,#fg-house-deco-menu .fg-item.on{outline:none!important;
+ border-color:#2e6b3e!important;
+ background:linear-gradient(180deg,rgba(214,240,200,.95),rgba(240,250,226,.88));
+ box-shadow:0 0 0 2px rgba(46,107,62,.35),0 6px 16px rgba(46,80,50,.18)}
+.fg-item span{color:#23402c!important;font-size:11.5px!important;font-weight:800}
+#fg-inside-menu .fg-item span{font-size:11.5px!important}
+.fg-item small{color:#5b7263!important}
+.fg-test-badge{color:#9a6a14!important}
+.fg-deco-item.is-placed small.fg-deco-state{color:#2e6b3e!important}
+.fg-deco-item.is-out small.fg-deco-state{color:#8a6d1f!important}
+.fg-item.locked{opacity:.68}
+.fg-item .fg-potplant{width:58px!important;margin:0 auto}
+.fg-deco-item .fg-deco-menu-pic,#fg-house-deco-menu .fg-deco-menu-pic{height:58px}
+.fg-deco-item .fg-deco-menu-pic img,#fg-house-deco-menu .fg-deco-menu-pic img{max-height:58px}
+.fg-menu-note{color:#3d5c46!important;font-size:15px!important;margin:2px 6px 2px!important}
+.fg-test-note{color:#5b7263!important}
+.fg-menu-search{background:rgba(255,255,255,.88)!important;
+ border:1.5px solid rgba(122,160,110,.5)!important;color:#23402c!important}
+.fg-teaser-txt{color:#3d5c46!important}
+.fg-sheet{background:linear-gradient(160deg,rgba(255,253,246,.94),rgba(247,236,212,.90))!important;
+ -webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25)}
+@media (prefers-reduced-motion:reduce){.fg-item{transition:none}}
+</style>
+<!-- flora-menu-hell-2027-01-01 END -->
+
+
+
+
+
+
+
+
+
+
+
+<!-- flora-tutorial-neu-2027-01-01 START -->
+<style id="flora-tutorial-neu-css">
+#tutorial{padding:20px 18px 24px}
+#tutorial.open{display:flex;align-items:center}
+#tutorial .tut2-wrap{width:100%}
+#tutorial .tut2-wrap{max-width:560px;margin:0 auto}
+#tutorial .tut2-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#tutorial .tut2-count{font-weight:700;font-size:14px;opacity:.75;white-space:nowrap}
+#tut-title{font-size:27px;line-height:1.15;margin:8px 0 6px}
+#tut-text{font-size:16px;line-height:1.45;margin:0}
+#tut-joke{font-size:15px;font-style:italic;margin:10px 0 0;opacity:.85}
+#tut-art{margin:14px 0 12px;display:block!important}
+#tutorial .tut2-art{position:relative;border-radius:20px;overflow:hidden;background:#f7f1de;
+ box-shadow:0 10px 28px rgba(60,80,40,.18);height:min(38vh,340px);min-height:250px}
+#tutorial .tut2-art img{display:block}
+#tutorial .tut2-scan{display:flex;align-items:center;justify-content:center}
+#tutorial .tut2-scan>img{width:100%;height:100%;object-fit:contain;padding:18px;box-sizing:border-box}
+#tutorial .tut2-frame{position:absolute;inset:14px;pointer-events:none}
+#tutorial .tut2-frame i{position:absolute;width:34px;height:34px;border:4px solid #4c8a3f}
+#tutorial .tut2-frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+#tutorial .tut2-frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+#tutorial .tut2-frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+#tutorial .tut2-frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+#tutorial .tut2-chip{position:absolute;background:rgba(255,252,242,.96);color:#2f4a26;
+ font-weight:700;font-size:13.5px;padding:6px 11px;border-radius:999px;
+ box-shadow:0 3px 10px rgba(60,80,40,.22);white-space:nowrap}
+#tutorial .tut2-chip.c1{top:22px;left:22px}
+#tutorial .tut2-chip.c2{top:22px;right:22px}
+#tutorial .tut2-chip.c3{bottom:22px;right:22px;left:auto;width:auto;background:#4c8a3f;color:#fff}
+body.tut2-open .consent-overlay{display:none!important}
+#tutorial .tut2-styles{height:205px;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:transparent;box-shadow:none;overflow:visible}
+#tutorial .tut2-style{background:#f7f1de;border-radius:18px;overflow:hidden;
+ box-shadow:0 8px 22px rgba(60,80,40,.16);display:flex;flex-direction:column}
+#tutorial .tut2-style img{width:100%;flex:1;min-height:0;object-fit:contain;padding:8px 4px 0;box-sizing:border-box}
+#tutorial .tut2-style span{text-align:center;font-weight:700;font-size:13px;line-height:1.25;
+ padding:7px 4px 9px;color:#2f4a26}
+#tutorial .tut2-scene{background:#e9e2c8}
+#tutorial .tut2-scene>img.tut2-bg{position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover!important;object-position:center 42%!important}
+#tutorial .tut2-plant{position:absolute;width:auto;
+ filter:drop-shadow(0 4px 4px rgba(60,50,20,.35))}
+#tutorial .tut2-plant.p1{left:4%;bottom:28%;height:32%}
+#tutorial .tut2-plant.p2{right:8%;bottom:41%;height:24%}
+#tutorial .tut2-plant.p3{right:3%;bottom:26%;height:28%}
+#tutorial .tut2-lantern{position:absolute;left:44%;bottom:3%;height:20%;width:auto;
+ filter:drop-shadow(0 4px 4px rgba(60,50,20,.35))}
+#tutorial .bar{margin:4px 0 14px}
+#tutorial .tut2-btns{display:grid;gap:10px}
+#tutorial .tut2-btns .btn{margin:0;width:100%}
+@media (min-width:700px){
+ #tutorial .tut2-art{height:430px}
+ #tutorial .tut2-styles{height:265px}
+ #tut-title{font-size:32px}
+ #tut-text{font-size:17.5px}
+}
+</style>
+<script id="flora-tutorial-neu-js">
+(function(){
+ var de=(document.documentElement.lang||"de").indexOf("de")===0;
+ var L=de?{
+  welcome:"Willkommen bei FloraBinder",next:"Weiter",skip:"Überspringen",
+  last:"Erste Pflanze scannen",replay:"Tutorial ansehen",
+  steps:[
+   {t:"Pflanze entdecken",
+    x:"Foto von Blüte und Blatt. Pl@ntNet schlägt die wahrscheinlichste Art vor, mit Sicherheitswert — du bestätigst den Fund.",
+    j:"Die Pflanze muss dafür nicht lächeln.",
+    art:'<div class="tut2-art tut2-scan"><img src="arten/comic/bellis-perennis.webp" alt="Gänseblümchen">'
+     +'<div class="tut2-frame"><i></i><i></i><i></i><i></i></div>'
+     +'<span class="tut2-chip c3">Art-Vorschlag · Beispiel</span></div>'},
+   {t:"Karte erspielen",
+    x:"Bestätigter Fund = deine Sammelkarte. Nie kaufbar, nur erspielbar. Erstfund +10 Blätter. Basic: Aquarell, 100/Monat. Premium: Botanik, 200/Monat, Season Pass inklusive.",
+    j:"Geld hilft hier nicht. Rausgehen schon.",
+    art:'<div class="tut2-art tut2-styles">'
+     +'<div class="tut2-style"><img src="arten/comic/centaurea-cyanus.webp" alt="Kornblume"><span>Gratis · Comic</span></div>'
+     +'<div class="tut2-style"><img src="arten/aq/dahlia-pinnata.webp" alt="Dahlie"><span>Basic · Aquarell</span></div>'
+     +'<div class="tut2-style"><img src="arten/bot/monstera-deliciosa.webp" alt="Monstera"><span>Premium · Botanik</span></div></div>'},
+   {t:"Deinen Garten einrichten",
+    x:"Stelle deine Pflanzen in den Garten oder ins Haus aufs Regal — Topf oder Erde, du entscheidest. Häuser und Deko erspielst du dir oder holst sie schneller mit Blättern.",
+    j:"Gießen musst du hier nichts. Versprochen.",
+    art:'<div class="tut2-art tut2-scene"><img class="tut2-bg" src="garten-neu/innen-rosen-uebersicht.webp" alt="">'
+     +'<img class="tut2-plant p1" src="arten/tutorial-mohn.webp" alt="Mohn">'
+     +'<img class="tut2-plant p2" src="arten/tutorial-lavendel.webp" alt="Lavandula">'
+     +'<img class="tut2-plant p3" src="arten/tutorial-heckenrose.webp" alt="Heckenrose">'
+     +'<img class="tut2-lantern" src="arten/deko-laterne.webp" alt="Laterne"></div>'}
+  ]}:{
+  welcome:"Welcome to FloraBinder",next:"Next",skip:"Skip",
+  last:"Scan your first plant",replay:"Watch tutorial",
+  steps:[
+   {t:"Discover a plant",
+    x:"Photo of flower and leaf. Pl@ntNet suggests the most likely species, with a confidence score — you confirm the find.",
+    j:"The plant does not need to smile for it.",
+    art:'<div class="tut2-art tut2-scan"><img src="arten/comic/bellis-perennis.webp" alt="Daisy">'
+     +'<div class="tut2-frame"><i></i><i></i><i></i><i></i></div>'
+     +'<span class="tut2-chip c3">Species suggestion · example</span></div>'},
+   {t:"Earn your card",
+    x:"Confirmed find = your collectible card. Never for sale, only earned. First find +10 leaves. Basic: watercolor, 100/month. Premium: botanical plate, 200/month, Season Pass included.",
+    j:"Money will not help here. Going outside will.",
+    art:'<div class="tut2-art tut2-styles">'
+     +'<div class="tut2-style"><img src="arten/comic/centaurea-cyanus.webp" alt="Cornflower"><span>Free · Comic</span></div>'
+     +'<div class="tut2-style"><img src="arten/aq/dahlia-pinnata.webp" alt="Dahlia"><span>Basic · Watercolor</span></div>'
+     +'<div class="tut2-style"><img src="arten/bot/monstera-deliciosa.webp" alt="Monstera"><span>Premium · Botanical</span></div></div>'},
+   {t:"Arrange your garden",
+    x:"Place your plants in the garden or on a shelf inside the house — pot or soil, your choice. Earn houses and decor by playing, or get them faster with leaves.",
+    j:"Nothing here needs watering. Promise.",
+    art:'<div class="tut2-art tut2-scene"><img class="tut2-bg" src="garten-neu/innen-rosen-uebersicht.webp" alt="">'
+     +'<img class="tut2-plant p1" src="arten/tutorial-mohn.webp" alt="Poppy">'
+     +'<img class="tut2-plant p2" src="arten/tutorial-lavendel.webp" alt="Lavandula">'
+     +'<img class="tut2-plant p3" src="arten/tutorial-heckenrose.webp" alt="Dog rose">'
+     +'<img class="tut2-lantern" src="arten/deko-laterne.webp" alt="Lantern"></div>'}
+  ]};
+ ["arten/comic/bellis-perennis.webp","arten/comic/centaurea-cyanus.webp",
+  "arten/aq/dahlia-pinnata.webp","arten/bot/monstera-deliciosa.webp",
+  "arten/tutorial-mohn.webp","arten/tutorial-lavendel.webp",
+  "arten/tutorial-heckenrose.webp","arten/deko-laterne.webp",
+  "garten-neu/innen-rosen-uebersicht.webp"].forEach(function(src){
+   var im=new Image();im.src=src;});
+ var step=0;
+ function tut(){
+  var t=document.getElementById("tutorial");
+  if(!t){t=document.createElement("div");t.className="detail";t.id="tutorial";
+   t.setAttribute("role","dialog");t.setAttribute("aria-modal","true");
+   t.setAttribute("aria-label","Tutorial");document.body.appendChild(t);}
+  if(!t.querySelector(".tut2-wrap")){
+   t.innerHTML='<div class="tut2-wrap">'
+    +'<div class="tut2-top"><p class="newtag" style="text-align:left;margin:0">'+L.welcome+'</p>'
+    +'<span class="tut2-count" id="tut-count">1/3</span></div>'
+    +'<h2 id="tut-title"></h2><p class="muted" id="tut-text"></p>'
+    +'<div id="tut-art"></div><p id="tut-joke"></p>'
+    +'<div class="bar"><i id="tut-bar" style="width:33%"></i></div>'
+    +'<div class="tut2-btns"><button class="btn" type="button" id="tut-next"></button>'
+    +'<button class="btn ghost" type="button" id="tut-skip">'+L.skip+'</button></div></div>';
+   document.getElementById("tut-next").onclick=function(){window.nextTutorial();};
+   document.getElementById("tut-skip").onclick=function(){window.endTutorial();};
+  }
+  return t;
+ }
+ function show(){
+  var s=L.steps[step];tut();
+  document.getElementById("tut-title").textContent=s.t;
+  document.getElementById("tut-text").textContent=s.x;
+  document.getElementById("tut-joke").textContent=s.j;
+  document.getElementById("tut-art").innerHTML=s.art;
+  document.getElementById("tut-count").textContent=(step+1)+"/3";
+  document.getElementById("tut-bar").style.width=((step+1)/3*100)+"%";
+  document.getElementById("tut-next").textContent=step===2?L.last:L.next;
+  tut().scrollTop=0;
+ }
+ window.startTutorial=function(){step=0;show();tut().classList.add("open");document.body.classList.add("tut2-open");};
+ window.nextTutorial=function(){
+  if(step<2){step++;show();return;}
+  window.endTutorial();
+  var b=document.querySelector('.tabbar [data-view="scannen"],.tabbar [data-view="scan"],'
+   +'.tabs [data-view="scannen"],.tabs [data-view="scan"]');
+  if(!b)b=[].slice.call(document.querySelectorAll('.tabbar button,.tabs button'))
+   .filter(function(x){return /^\s*(Scannen|Scan)\s*$/i.test(x.textContent.replace(/[^A-Za-z ]/g," "));})[0];
+  if(b)b.click();
+  else if(document.getElementById("view-scannen")&&typeof window.go==="function")window.go("scannen");
+ };
+ window.endTutorial=function(){
+  tut().classList.remove("open");document.body.classList.remove("tut2-open");
+  try{localStorage.setItem("florabinder-tutorial","done");}catch(e){}
+ };
+ function addReplay(){
+  var host=document.getElementById("settings-complete")
+   ||document.getElementById("settings");
+  if(!host||document.getElementById("tut-replay"))return;
+  var existing=[].slice.call(host.querySelectorAll("button")).some(function(b){
+   return /Tutorial ansehen|Watch tutorial/.test(b.textContent);});
+  if(existing)return;
+  var b=document.createElement("button");
+  b.className="btn ghost";b.type="button";b.id="tut-replay";b.textContent=L.replay;
+  b.onclick=function(){
+   if(typeof window.closeSettings==="function")window.closeSettings();
+   window.startTutorial();};
+  host.appendChild(b);
+ }
+ addReplay();
+ new MutationObserver(addReplay).observe(document.body,{childList:true,subtree:true});
+ var params=new URLSearchParams(location.search);
+ var done=false;
+ try{done=localStorage.getItem("florabinder-tutorial")==="done";}catch(e){}
+ if(params.get("tutorial")==="1"
+    ||(!done&&!params.get("view")&&!params.get("detail")&&!params.get("settings"))){
+  window.startTutorial();
+ }else if(tut().classList.contains("open")){
+  show();
+ }
+})();
+</script>
+<!-- flora-tutorial-neu-2027-01-01 END -->
+
+
+
+
+
+<!-- flora-topf-kontakt-2318-2027-01-01 START -->
+<style id="flora-topf-kontakt-css">
+/* Topfboden exakt auf der Kontaktlinie, Schatten direkt darunter */
+#fg-shelves .fg-slot .fg-potplant{bottom:0!important}
+#fg-shelves .fg-slot .pp-shadow{bottom:-3px!important;height:9px!important}
+#fg-shelves>.fg-mini::after{bottom:-3px!important}
+#fg-shelves>.fg-mini .pp-shadow{bottom:-3px!important}
+</style>
+<script id="flora-topf-kontakt-js">
+(function(){
+"use strict";
+/* Neu vermessen 23:18, alle 11 Haeuser einzeln gross (Raster 2 %).
+   f: frontal Kontaktlinie = Mitte der Brett-Oberflaeche (% Bildhoehe).
+   o: Uebersicht je Ebene [vorne, hinten], backX: echtes Brettende. */
+var DATA={
+ korbbluetler:{f:[35.6,53.2,68.6],o:[[44.1,46.3],[55.4,55.1],[65.0,61.6]],backX:23},
+ orchideen:{f:[51.4,61.4,71.5],o:[[44.3,48.6],[54.5,54.8],[66.8,60.3]],backX:24},
+ rosen:{f:[49.6,58.7,68.0],o:[[44.7,47.3],[55.0,54.6],[67.3,61.9]],backX:25},
+ kraeuter:{f:[45.2,57.4,70.0],o:[[45.3,47.6],[55.1,55.6],[63.5,61.7]],backX:21},
+ alpen:{f:[42.7,57.6,71.6],o:[[43.0,48.1],[55.6,55.6],[70.2,62.9]],backX:27},
+ tulpen:{f:[48.5,62.8,77.3],o:[[43.4,47.6],[54.0,54.6],[66.1,60.4]],backX:24},
+ tropen:{f:[59.0,69.5,79.8],o:[[43.0,48.6],[55.2,55.1],[67.2,61.4]],backX:26},
+ wueste:{f:[54.3,65.8,76.6],o:[[44.4,47.6],[55.2,55.1],[67.1,62.4]],backX:24},
+ farnkugel:{f:[43.26,57.61,72.26],curve:[0.49,0.24,-1.71],o:[[43.2,46.4],[56.1,54.5],[69.5,62.8]],backX:25},
+ kristall:{f:[37.0,57.3,76.7],o:[[43.4,47.1],[55.2,55.1],[66.6,61.9]],backX:24},
+ kupfer:{f:[42.17,60.05,79.07],curve:[0.55,0,-1.22],o:[[42.8,46.6],[56.5,54.9],[69.7,63.1]],backX:25}
+};
+function applyData(){
+ var target=window.__floraShelfData;
+ if(!target)return false;
+ Object.keys(DATA).forEach(function(hid){
+  if(!target[hid])target[hid]={};
+  target[hid].f=DATA[hid].f.slice();
+  target[hid].o=DATA[hid].o.map(function(r){return r.slice();});
+  target[hid].backX=DATA[hid].backX;
+  if(DATA[hid].curve)target[hid].curve=DATA[hid].curve;
+  else delete target[hid].curve;
+ });
+ if(window.__floraShelfSnap)window.__floraShelfSnap();
+ return true;
+}
+window.__floraTopfKontakt=DATA;
+/* Sofort einrasten statt 700-ms-Intervall: Raum-Hoehe aendert sich bei
+   Menue auf/zu und Ansichtswechsel, Toepfe hinkten sonst sichtbar
+   hinterher (gemessen 30-40 px Versatz im Deepcheck). */
+function snap(){if(window.__floraShelfSnap)window.__floraShelfSnap();}
+/* Altes SHELF_ROWS-System (applyHouse) ueberschreibt die px-Kontaktlinie
+   immer wieder mit Prozent-Top (Kupfer Uebersicht Ebene 2: 72,7 % statt
+   65,8 % Bildhoehe = Topf haengt vor dem Brett). Sobald ein Top wieder
+   in % steht, sofort neu einrasten; px-Top loest nichts aus (kein Loop). */
+function needsSnap(){
+ var els=document.querySelectorAll(
+  "#fg-shelves .fg-shelf,#fg-shelves>.fg-mini");
+ for(var i=0;i<els.length;i++)
+  if((els[i].style.top||"").indexOf("%")>=0)return true;
+ return false;
+}
+function snapIfNeeded(){if(needsSnap())snap();}
+function hook(){
+ var room=document.getElementById("fg-room");
+ if(!room||room.__topfHooked)return;
+ room.__topfHooked=true;
+ if(window.ResizeObserver)new ResizeObserver(snap).observe(room);
+ var shelves=document.getElementById("fg-shelves");
+ if(shelves&&window.MutationObserver)
+  new MutationObserver(snapIfNeeded).observe(shelves,
+   {childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
+ var bg=document.getElementById("fg-room-bg");
+ if(bg)bg.addEventListener("load",snap);
+ snap();
+}
+if(window.MutationObserver)
+ new MutationObserver(hook).observe(document.documentElement,
+  {childList:true,subtree:true});
+hook();
+if(!applyData()){
+ var tries=0,timer=setInterval(function(){
+  if(applyData()||++tries>40)clearInterval(timer);
+ },100);
+}
+document.addEventListener("DOMContentLoaded",applyData);
+setTimeout(applyData,400);
+})();
+</script>
+<!-- flora-topf-kontakt-2318-2027-01-01 END -->
+<!-- flora-topf-mitte-schatten-schild-2027-01-02 START -->
+<style id="flora-topf-mitte-css">
+/* Schild frei: obere Reihe liegt ueber der unteren, damit die Bluete
+   darunter das Namensschild nicht mehr verdeckt */
+#fg-shelves .fg-slot[data-row="0"]{z-index:30!important}
+#fg-shelves .fg-slot[data-row="1"]{z-index:20!important}
+#fg-shelves .fg-slot[data-row="2"]{z-index:10!important}
+#fg-shelves .fg-slot .fg-sign{bottom:-22px!important;z-index:40!important}
+/* Kontaktschatten deutlich sichtbar, direkt unter dem Topfboden */
+#fg-shelves .fg-slot .pp-shadow{left:50%!important;width:108%!important;
+ height:15px!important;bottom:-7px!important;opacity:1!important;
+ filter:blur(1.4px)!important;
+ background:radial-gradient(ellipse,rgba(43,32,12,.62) 0%,rgba(43,32,12,.30) 52%,rgba(43,32,12,0) 74%)!important}
+#fg-shelves>.fg-mini::after{left:8%!important;right:8%!important;
+ height:10px!important;bottom:-5px!important;
+ background:radial-gradient(ellipse at center,rgba(43,32,12,.60) 0%,rgba(43,32,12,.28) 52%,transparent 74%)!important}
+#fg-shelves>.fg-mini .pp-shadow{left:50%!important;width:108%!important;
+ height:11px!important;bottom:-5px!important;opacity:1!important;
+ filter:blur(1.2px)!important;
+ background:radial-gradient(ellipse,rgba(43,32,12,.60) 0%,rgba(43,32,12,.28) 52%,rgba(43,32,12,0) 74%)!important}
+</style>
+<script id="flora-topf-mitte-js">
+(function(){
+"use strict";
+/* Topf mittig auf der Brettflaeche statt an der Vorderkante:
+   Kontaktlinie frontal je Haus 0,45-0,9 % (Bretttiefe), Uebersicht
+   0,4 % Bildhoehe nach hinten. Basis = vermessene Werte aus
+   flora-topf-kontakt, einmal
+   kopiert; jeder Lauf setzt Basis minus Versatz (idempotent, auch
+   nach erneutem applyData des Kontakt-Blocks bei DOMContentLoaded
+   und nach 400 ms). */
+/* Reihen-Hoehen 2027-01-02: Versatz je Reihe [oben,mitte,unten],
+   unten negativ = Topf weiter vor/runter aufs tiefe Brett */
+var SHIFT_F={korbbluetler:[0.65,0.65,-0.45],orchideen:[-0.05,0.15,-0.15],
+ rosen:[0.7,0.45,0.05],kraeuter:[0.9,0.5,-0.1],alpen:[0.7,0.7,0.3],
+ tulpen:[0.8,0.5,0.1],tropen:[0.75,0.65,0.05],wueste:[0.4,0.55,0.05],
+ farnkugel:0,kristall:[0.6,0.6,-0.1],kupfer:0};
+var SHIFT_O=0.4,BASE=null;
+function capture(){
+ if(BASE||!window.__floraTopfKontakt)return !!BASE;
+ BASE={};
+ Object.keys(window.__floraTopfKontakt).forEach(function(hid){
+  var d=window.__floraTopfKontakt[hid];
+  BASE[hid]={f:d.f.slice(),
+   o:d.o.map(function(r){return r.slice();}),backX:d.backX};
+  if(d.curve)BASE[hid].curve=d.curve;
+ });
+ return true;
+}
+function apply(){
+ if(!capture()||!window.__floraShelfData)return false;
+ Object.keys(BASE).forEach(function(hid){
+  var b=BASE[hid];
+  var sf=SHIFT_F[hid]!=null?SHIFT_F[hid]:0.6;
+  var f=b.f.map(function(v,i){return +(v-(Array.isArray(sf)?sf[i]:sf)).toFixed(2);});
+  var so=(hid==="farnkugel"||hid==="kupfer")?0:SHIFT_O;
+  var o=b.o.map(function(r){
+   return r.map(function(v){return +(v-so).toFixed(2);});});
+  [window.__floraShelfData,window.__floraTopfKontakt].forEach(
+   function(target){
+    if(!target[hid])target[hid]={};
+    target[hid].f=f.slice();
+    target[hid].o=o.map(function(r){return r.slice();});
+    target[hid].backX=b.backX;
+    if(b.curve)target[hid].curve=b.curve;
+    else delete target[hid].curve;
+   });
+ });
+ if(window.__floraShelfSnap)window.__floraShelfSnap();
+ return true;
+}
+window.__floraTopfMitte={shiftF:SHIFT_F,shiftO:SHIFT_O,apply:apply};
+if(!apply()){
+ var tries=0,timer=setInterval(function(){
+  if(apply()||++tries>40)clearInterval(timer);
+ },100);
+}
+document.addEventListener("DOMContentLoaded",apply);
+window.addEventListener("load",apply);
+setTimeout(apply,500);
+setTimeout(apply,1100);
+})();
+</script>
+<!-- flora-topf-mitte-schatten-schild-2027-01-02 END -->
+<!-- flora-schatten-weg-kurve-2027-01-02 START -->
+<style id="flora-schatten-weg-css">
+/* Constantin 2027-01-02: Schatten bei Glashaeusern, Pflanzen und
+   Toepfen entfernen, alle 11 Haeuser (frontal + Uebersicht) */
+#fg-room .pp-shadow,#fg-shelves .pp-shadow{display:none!important}
+#fg-shelves>.fg-mini::after,#fg-room .fg-free-slot::after{
+ content:none!important;display:none!important;background:none!important}
+#fg-room .fg-potplant img,#fg-room .pp-plant,#fg-room .pp-back,
+#fg-room .pp-front{filter:none!important}
+#fg-room .fg-room-deco{filter:none!important}
+#fg-shelves .fg-sign{box-shadow:none!important}
+.fg-house img{filter:none!important}
+.fg-house.locked img{filter:saturate(.6) brightness(1.03)!important}
+.fg-house-card img{filter:none!important}
+</style>
+<!-- flora-schatten-weg-kurve-2027-01-02 END -->
+
+
+<!-- flora-kurve-fein-2027-01-02 START -->
+<script id="flora-kurve-fein-js">
+(function(){
+"use strict";
+/* 5 Messpunkte je Brett, Kontaktlinie in % Bildhoehe an
+   x=14/32/50/68/86 (gleiche Bretttiefe, siehe Patch-Datei). */
+var PTS5={
+ kupfer:[[42.28,42.86,42.94,42.90,42.32],
+         [59.82,60.09,60.09,60.09,59.82],
+         [78.42,77.70,77.26,77.64,78.39]],
+ farnkugel:[[44.20,44.64,44.78,44.68,44.34],
+            [58.41,58.64,58.64,58.64,58.44],
+            [72.26,71.67,71.37,71.64,72.20]]};
+window.__floraKurveFein=PTS5;
+function applyPts(){
+ var ok=false;
+ [window.__floraShelfData,window.__floraTopfKontakt].forEach(
+  function(target){
+   if(!target)return;
+   Object.keys(PTS5).forEach(function(hid){
+    if(target[hid]){target[hid].pts5=PTS5[hid];ok=true;}});
+  });
+ if(ok&&window.__floraShelfSnap)window.__floraShelfSnap();
+ return ok;}
+if(!applyPts()){
+ var tries=0,timer=setInterval(function(){
+  if(applyPts()||++tries>40)clearInterval(timer);
+ },100);}
+document.addEventListener("DOMContentLoaded",applyPts);
+window.addEventListener("load",applyPts);
+setTimeout(applyPts,600);
+setTimeout(applyPts,1300);
+})();
+</script>
+<!-- flora-kurve-fein-2027-01-02 END -->
 </body></html>

@@ -1567,93 +1567,185 @@ body[data-style="bot"] h1,body[data-style="bot"] h2,body[data-style="bot"] h3{
 .consent-change{border:2px solid #1d3b26;border-radius:999px;background:#fff;padding:9px 14px;
  font:inherit;font-weight:800;cursor:pointer;margin:8px 0}
 </style>
+<style id="flora-recht-fix-css">.consent-legal-links{margin:8px 0;font-size:14px}.consent-legal-links a{font-weight:800;color:#1d5c2e;text-decoration:underline}.consent-hint{font-size:13px;line-height:1.45;opacity:.85;margin:10px 0 0}.legal-overlay{position:fixed;inset:0;z-index:10001;background:rgba(18,38,24,.55);display:none;align-items:flex-end;justify-content:center}.legal-overlay.open{display:flex}.legal-sheet{background:#fffdf4;color:#17301f;max-height:88vh;overflow:auto;width:min(680px,100%);border-radius:24px 24px 0 0;padding:20px 20px 28px;box-sizing:border-box;line-height:1.5}.legal-sheet h2{margin:0 0 12px}.legal-sheet .legal-back{position:sticky;bottom:0;display:block;width:100%;margin-top:16px;padding:14px;border:2.5px solid #17301f;border-radius:999px;background:#8ee63f;font:inherit;font-weight:800;cursor:pointer}</style>
 <script id="flora-zustimmung-js">
+/* flora-recht-fix-2027-01-02: Links Datenschutz/AGB/Impressum, Checkbox echt,
+   Ablehnen speichert, kein Popup beim Start, erst bei erster Bestimmung. */
 (function(){
  var de=(document.documentElement.lang||'de').toLowerCase().indexOf('de')===0;
- var isApp=/\/app\//.test(location.pathname)||document.getElementById('plantnet-consent');
- var T=de?{title:' Einmal zustimmen – dann nie wieder fragen',
- intro:'Einmal zustimmen, jederzeit in Einstellungen ändern.',
+ var T=de?{title:'Vor deiner ersten Bestimmung',
+ intro:'Kamera und Foto fragen wir erst jetzt, bei deiner ersten Bestimmung – nicht beim App-Start. Du entscheidest selbst, was erlaubt ist. Jederzeit in den Einstellungen änderbar.',
  plantnet:'Pflanzenbestimmung',plantnetX:'Dein Foto geht zur Bestimmung an Pl@ntNet. Nur das Foto, kein Name, kein genauer Standort.',
  loc:'Fundort grob merken',locX:'Nur ungefähr (ca. 10 km), nur privat auf deinem Gerät, jederzeit löschbar. Kein Teilen.',
- all:' Alles zustimmen',only:'Nur Bestimmung zustimmen',later:'Später entscheiden',
- statusOn:' Zustimmung erteilt – wir fragen nicht mehr. Ändern in den Einstellungen.',
- change:'Zustimmungen ändern'}
- :{title:' Consent once – then we never ask again',
- intro:'Consent once, change anytime in settings.',
+ save:'Auswahl speichern',decline:'Ablehnen',later:'Später entscheiden',
+ hint:'Nur was du anhakst, wird erlaubt. Ohne Haken bei der Bestimmung geht kein Foto raus.',
+ shot:'Screenshots und Kartenbilder entstehen nur auf deinem Gerät – kein Upload.',
+ statusOn:'Zustimmung erteilt – wir fragen nicht mehr. Ändern in den Einstellungen.',
+ statusOff:'Abgelehnt – kein Foto geht raus. Ändern in den Einstellungen.',
+ change:'Zustimmungen ändern',
+ links:[['privacy','Datenschutz'],['terms','Nutzungsbedingungen (AGB)'],['imprint','Impressum']]}
+ :{title:'Before your first identification',
+ intro:'We only ask for camera and photo now, at your first identification – not when the app starts. You decide what is allowed. Change it any time in settings.',
  plantnet:'Plant identification',plantnetX:'Your photo goes to Pl@ntNet for identification. Only the photo, no name, no exact location.',
  loc:'Remember coarse find location',locX:'Only approximate (about 10 km), only private on your device, deletable any time. No sharing.',
- all:' Agree to all',only:'Agree to identification only',later:'Decide later',
- statusOn:' Consent given – we will not ask again. Change it in settings.',
- change:'Change consents'};
+ save:'Save my selection',decline:'Decline',later:'Decide later',
+ hint:'Only what you tick is allowed. Without a tick for identification, no photo leaves your device.',
+ shot:'Screenshots and card images are created only on your device – no upload.',
+ statusOn:'Consent given – we will not ask again. Change it in settings.',
+ statusOff:'Declined – no photo leaves your device. Change it in settings.',
+ change:'Change consents',
+ links:[['privacy','Privacy policy'],['terms','Terms of use'],['imprint','Legal notice']]};
  function load(){try{return JSON.parse(localStorage.getItem('flora-consent-v1')||'null')}catch(e){return null}}
  function save(c){c.ts=new Date().toISOString();
  try{localStorage.setItem('flora-consent-v1',JSON.stringify(c))}catch(e){} sync();}
+ function linksHTML(cls){
+  return '<p class="'+cls+'">'+T.links.map(function(l){
+   return '<a href="#'+l[0]+'" data-legal="'+l[0]+'">'+l[1]+'</a>';}).join(' · ')+'</p>';}
+ function openLegal(kind){
+  var wasOpen=overlay.classList.contains('open');
+  overlay.classList.remove('open');
+  var pats={privacy:/Impressum & Datenschutz|Legal notice|§ Impressum/,
+            terms:/Nutzungsbedingungen|Terms of use/,
+            imprint:/Impressum & Datenschutz|Legal notice|§ Impressum/};
+  var title={privacy:T.links[0][1],terms:T.links[1][1],imprint:T.links[2][1]}[kind];
+  var src=null;
+  [].slice.call(document.querySelectorAll('details.flora-legal')).forEach(function(d){
+   var sum=d.querySelector('summary');
+   if(!src&&sum&&pats[kind].test(sum.textContent||''))src=d;});
+  var nodes=[];
+  if(src){nodes=[].slice.call(src.querySelectorAll('.flora-legal-body > *'));}
+  else{
+   var h=[].slice.call(document.querySelectorAll('h3')).find(function(e){
+    return pats[kind].test(e.textContent||'');});
+   if(h&&h.nextElementSibling)nodes=[h.nextElementSibling];}
+  var lo=document.getElementById('legal-overlay');
+  if(!lo){lo=document.createElement('div');lo.id='legal-overlay';
+   lo.className='legal-overlay';lo.setAttribute('role','dialog');
+   lo.setAttribute('aria-modal','true');document.body.appendChild(lo);}
+  lo.innerHTML='<div class="legal-sheet"><h2>'+title+'</h2><div class="legal-body"></div>'
+   +'<button type="button" class="legal-back">'
+   +(de?'Zurück':'Back')+'</button></div>';
+  var body=lo.querySelector('.legal-body');
+  nodes.forEach(function(n){var c=n.cloneNode(true);
+   c.querySelectorAll('[id]').forEach(function(x){x.removeAttribute('id');});
+   body.appendChild(c);});
+  lo.classList.add('open');
+  lo.querySelector('.legal-back').addEventListener('click',function(){
+   lo.classList.remove('open');if(wasOpen)overlay.classList.add('open');});
+  /* Datenschutz/Impressum: zum passenden Absatz scrollen */
+  if(kind!=='terms'){
+   var want=kind==='imprint'?/^(Impressum|Legal notice)/:/^(Datenschutz|Privacy)/;
+   var ps=body.querySelectorAll('p');
+   for(var i=0;i<ps.length;i++){var b=ps[i].querySelector('b');
+    if(b&&want.test((b.textContent||'').trim())){
+     ps[i].scrollIntoView({block:'start'});break;}}}
+ }
+ function bindLinks(root){
+  root.querySelectorAll('a[data-legal]').forEach(function(a){
+   a.addEventListener('click',function(ev){
+    ev.preventDefault();openLegal(a.getAttribute('data-legal'));});});}
  function sync(){
- var c=load()||{};
- var pc=document.getElementById('plantnet-consent');
- if(pc){pc.checked=!!c.plantnet;
- var lab=pc.closest('label')||pc.parentElement;
- if(lab&&c.plantnet){lab.style.display='none';
- if(!document.getElementById('consent-status')){
- var s=document.createElement('p');s.id='consent-status';s.className='consent-status';
- s.textContent=T.statusOn; lab.parentNode.insertBefore(s,lab);}}}
- var lc=document.getElementById('loc-consent');
- if(lc){lc.checked=!!c.location;
- var ll=lc.closest('label'); if(ll&&c.location)ll.style.display='none';}
+  var c=load();
+  var pc=document.getElementById('plantnet-consent');
+  if(pc){
+   pc.checked=!!(c&&c.plantnet);
+   var lab=pc.closest('label')||pc.parentElement;
+   if(lab&&c){
+    lab.style.display='none';
+    var s=document.getElementById('consent-status');
+    if(!s){s=document.createElement('p');s.id='consent-status';
+     s.className='consent-status';lab.parentNode.insertBefore(s,lab);}
+    s.textContent=c.plantnet?T.statusOn:T.statusOff;
+   }else if(lab){lab.style.display='';}
+   /* Rechts-Links direkt unter der Inline-Checkbox, immer sichtbar */
+   if(lab&&lab.parentNode&&!document.getElementById('consent-legal-links')){
+    var p=document.createElement('div');p.id='consent-legal-links';
+    p.innerHTML=linksHTML('consent-legal-links');
+    lab.parentNode.insertBefore(p,lab.nextSibling);bindLinks(p);}
+  }
+  var lc=document.getElementById('loc-consent');
+  if(lc){lc.checked=!!(c&&c.location);
+   var ll=lc.closest('label'); if(ll&&c&&c.location)ll.style.display='none';}
  }
  var overlay=document.createElement('div');overlay.className='consent-overlay';
  overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');
  document.body.appendChild(overlay);
- function openConsent(){
- var c=load()||{};
- overlay.innerHTML='<div class="consent-sheet"><h2>'+T.title+'</h2><p>'+T.intro+'</p>'
- +'<label class="consent-row"><input type="checkbox" id="cc-plantnet" '+(c.plantnet?'checked':'')+'>'
- +'<span><b> '+T.plantnet+'</b>'+T.plantnetX+'</span></label>'
- +'<label class="consent-row"><input type="checkbox" id="cc-location" '+(c.location?'checked':'')+'>'
- +'<span><b> '+T.loc+'</b>'+T.locX+'</span></label>'
- +'<div class="consent-actions"><button type="button" class="primary" id="cc-all">'+T.all+'</button>'
- +'<button type="button" id="cc-only">'+T.only+'</button>'
- +'<button type="button" id="cc-later">'+T.later+'</button></div></div>';
- overlay.classList.add('open');
- overlay.querySelector('#cc-all').addEventListener('click',function(){
- save({plantnet:true,location:true});
- overlay.classList.remove('open');});
- overlay.querySelector('#cc-only').addEventListener('click',function(){
- save({plantnet:true,location:false});overlay.classList.remove('open');});
- overlay.querySelector('#cc-later').addEventListener('click',function(){
- overlay.classList.remove('open');});
+ var pendingResume=null;
+ function openConsent(resume){
+  pendingResume=(typeof resume==='function')?resume:null;
+  var c=load()||{};
+  overlay.innerHTML='<div class="consent-sheet"><h2>'+T.title+'</h2><p>'+T.intro+'</p>'
+  +linksHTML('consent-legal-links')
+  +'<label class="consent-row"><input type="checkbox" id="cc-plantnet" '+(c.plantnet?'checked':'')+'>'
+  +'<span><b> '+T.plantnet+'</b>'+T.plantnetX+'</span></label>'
+  +'<label class="consent-row"><input type="checkbox" id="cc-location" '+(c.location?'checked':'')+'>'
+  +'<span><b> '+T.loc+'</b>'+T.locX+'</span></label>'
+  +'<p class="consent-hint">'+T.hint+' '+T.shot+'</p>'
+  +'<div class="consent-actions"><button type="button" class="primary" id="cc-save">'+T.save+'</button>'
+  +'<button type="button" id="cc-decline">'+T.decline+'</button>'
+  +'<button type="button" id="cc-later">'+T.later+'</button></div></div>';
+  overlay.classList.add('open');
+  bindLinks(overlay);
+  overlay.querySelector('#cc-save').addEventListener('click',function(){
+   /* Checkbox echt: exakt der Haken-Zustand wird gespeichert */
+   var sel={plantnet:!!overlay.querySelector('#cc-plantnet').checked,
+            location:!!overlay.querySelector('#cc-location').checked};
+   sel.declined=!sel.plantnet;
+   save(sel);overlay.classList.remove('open');
+   var r=pendingResume;pendingResume=null;
+   if(r&&sel.plantnet)r();});
+  overlay.querySelector('#cc-decline').addEventListener('click',function(){
+   save({plantnet:false,location:false,declined:true});
+   overlay.classList.remove('open');pendingResume=null;});
+  overlay.querySelector('#cc-later').addEventListener('click',function(){
+   overlay.classList.remove('open');pendingResume=null;});
  }
  window.floraOpenConsent=openConsent;
+ window.floraConsent=load;
  /* Einstellungen: Zustimmungen ändern */
  function addChangeBtn(){
- if(document.getElementById('consent-change'))return;
- var anchor=document.getElementById('settings')||
- [].slice.call(document.querySelectorAll('h2,h3')).find(function(e){
- return /Impressum|Datenschutz|Privacy|Legal|Einstellungen|Settings/i.test(e.innerText||'');});
- if(!anchor)return;
- var b=document.createElement('button');b.type='button';b.id='consent-change';
- b.className='consent-change';b.textContent=' '+T.change;
- b.addEventListener('click',openConsent);
- if(anchor.id==='settings')anchor.appendChild(b);
- else anchor.parentNode.insertBefore(b,anchor);
+  if(document.getElementById('consent-change'))return;
+  var anchor=document.getElementById('settings')||
+  [].slice.call(document.querySelectorAll('h2,h3')).find(function(e){
+  return /Impressum|Datenschutz|Privacy|Legal|Einstellungen|Settings/i.test(e.innerText||'');});
+  if(!anchor)return;
+  var b=document.createElement('button');b.type='button';b.id='consent-change';
+  b.className='consent-change';b.textContent=' '+T.change;
+  b.addEventListener('click',function(){openConsent();});
+  if(anchor.id==='settings')anchor.appendChild(b);
+  else anchor.parentNode.insertBefore(b,anchor);
  }
  sync(); addChangeBtn(); setTimeout(function(){sync();addChangeBtn();},700);
  new MutationObserver(function(){sync();}).observe(document.body,{childList:true,subtree:true});
- /* Anfang: einmal zeigen, nur in der App und nur ohne gespeicherte Zustimmung */
- if(isApp&&!load()){
- var tries=0,iv=setInterval(function(){tries++;
- var tut=document.getElementById('tutorial');
- if(!tut||!tut.classList.contains('open')||tries>40){clearInterval(iv);openConsent();}
- },600);
+ /* KEIN Popup beim App-Start. Erst bei der ersten Bestimmung:
+    Scan-Klick ohne gespeicherte Zustimmung (oder nach Ablehnen) oeffnet
+    zuerst das Sheet; Kamera/Foto wird vorher nicht angefragt. */
+ var bypass=false;
+ function gate(resume){
+  var c=load();
+  if(c&&c.plantnet)return false; /* Zustimmung da: normal weiter */
+  openConsent(resume);return true;}
+ var scanBtn=document.getElementById('scan-btn');
+ if(scanBtn){
+  scanBtn.addEventListener('click',function(ev){
+   if(bypass)return;
+   if(gate(function(){bypass=true;scanBtn.click();bypass=false;})){
+    ev.preventDefault();ev.stopImmediatePropagation();}},true);
+ }
+ if(typeof window.scan==='function'&&!window.__floraScanGated){
+  var origScan=window.scan;window.__floraScanGated=true;
+  window.scan=function(){
+   if(bypass){origScan();return;}
+   if(!gate(function(){bypass=true;origScan();bypass=false;}))origScan();};
  }
  /* Botanik-Vorteil sichtbar machen */
  (function(){
- if(document.getElementById('bot-font-note'))return;
- var btn=document.getElementById('style-bot'); if(!btn)return;
- var n=document.createElement('p');n.id='bot-font-note';n.className='consent-status';
- n.textContent=de?' Premium-Vorteil: Botanik ändert die Schrift der gesamten App – nicht nur die Karten.'
- :' Premium benefit: Botanical changes the font of the whole app – not just the cards.';
- btn.parentNode.parentNode.insertBefore(n,btn.parentNode.nextSibling);
+  if(document.getElementById('bot-font-note'))return;
+  var btn=document.getElementById('style-bot'); if(!btn)return;
+  var n=document.createElement('p');n.id='bot-font-note';n.className='consent-status';
+  n.textContent=de?' Premium-Vorteil: Botanik ändert die Schrift der gesamten App – nicht nur die Karten.'
+  :' Premium benefit: Botanical changes the font of the whole app – not just the cards.';
+  btn.parentNode.parentNode.insertBefore(n,btn.parentNode.nextSibling);
  })();
 })();
 </script>
@@ -6199,7 +6291,7 @@ html[data-garden-style="bot"] .fg-schreber-img{transform:scale(1.07)!important;t
    zoomt frontal aufs gewaehlte Regal; zurueck geht es zur Uebersicht. */
 .fg-room-inner{position:absolute;inset:0;transition:transform .58s cubic-bezier(.22,.9,.28,1),opacity .58s ease;will-change:transform}
 .fg-room.fg-zooming .fg-room-inner{transform:scale(2.35);opacity:.22}
-.fg-overview{position:absolute;inset:0;perspective:900px;animation:fg-overview-in .5s cubic-bezier(.22,.9,.28,1) both}
+.fg-overview{position:absolute;inset:0;perspective:900px}.fg-overview.fg-enter{animation:fg-overview-in .5s cubic-bezier(.22,.9,.28,1) both}
 @keyframes fg-overview-in{from{opacity:.35;transform:scale(1.16)}to{opacity:1;transform:scale(1)}}
 .fg-shelf-pick{position:absolute;top:14%;bottom:10%;width:47%;border:0;background:none;padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .fg-shelf-pick.left{left:1.5%;transform:rotateY(16deg);transform-origin:left center}
@@ -6209,7 +6301,7 @@ html[data-garden-style="bot"] .fg-schreber-img{transform:scale(1.07)!important;t
 .fg-mini{position:absolute;width:44px;transform:translate(-50%,calc(-100% + 7px));pointer-events:none}
 .fg-pick-sign{position:absolute;left:50%;bottom:-32px;transform:translateX(-50%);font-size:11.5px;padding:3px 10px;z-index:5;pointer-events:none}
 .fg-inside-hint{margin:12px;background:linear-gradient(#96683c,#75502a 55%,#5f3f1f);color:#fff3da;border-radius:20px;padding:17px 14px;text-align:center;font-weight:900;font-size:15px;box-shadow:inset 0 2px 0 rgba(255,230,190,.5),0 8px 20px rgba(60,40,10,.25)}
-.fg-frontal{animation:fg-frontal-in .5s cubic-bezier(.22,.9,.28,1) both}
+.fg-frontal.fg-enter{animation:fg-frontal-in .5s cubic-bezier(.22,.9,.28,1) both}
 @keyframes fg-frontal-in{from{opacity:.3;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
 .fg-room.fg-leaving .fg-shelf-unit{transition:transform .34s ease,opacity .34s ease;transform:scale(.94) translateY(8px);opacity:.55}
 /* Schild exakt zentriert unter dem Topf am Brett (vorher versetzt) */
@@ -6271,8 +6363,8 @@ body .fg-snap-ring,body .fg-gap-ring{bottom:-11px;width:106px;height:24px;z-inde
 .fg-room-deco{position:absolute;bottom:2.5%;width:54px;pointer-events:none;filter:drop-shadow(0 7px 7px rgba(30,40,20,.4))}
 .fg-inside .fg-menu{margin:12px;border-radius:20px}
 .fg-sheet{position:fixed;left:12px;right:12px;bottom:12px;z-index:1300;background:linear-gradient(#fffdf6,#f7ecd4);border:2.5px solid #c9a86a;border-radius:22px;padding:14px;box-shadow:0 18px 44px rgba(30,40,20,.45);display:none}
-.fg-sheet.open{display:block;animation:fg-up .3s ease both}
-@keyframes fg-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.fg-sheet.open{display:block}
+@keyframes fg-up{from{transform:translateY(105%)}to{transform:translateY(0)}}
 .fg-sheet h4{margin:0 0 3px;font-size:17px;color:var(--fg-ink)}
 .fg-sheet p{margin:0 0 10px;color:#49624e;font-size:14px;line-height:1.4}
 .fg-pot-row{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
@@ -6285,8 +6377,8 @@ body .fg-snap-ring,body .fg-gap-ring{bottom:-11px;width:106px;height:24px;z-inde
 .fg-sheet-actions{display:flex;gap:9px;margin-top:8px}
 .fg-sheet-actions button{flex:1;border:0;border-radius:999px;padding:11px;font:inherit;font-weight:900}
 /* Topfmenue Zurueck+Wischen 2026-12-31 */
-.fg-sheet{transition:transform .26s ease;will-change:transform}
-.fg-sheet.fg-closing{transform:translateY(112%)!important}
+.fg-sheet{transition:transform .3s cubic-bezier(.32,.72,.24,1);will-change:transform}
+.fg-sheet.fg-closing{animation:none!important;transform:translateY(112%)!important}.fg-sheet.fg-noanim{animation:none!important}.fg-slot{transition:opacity .22s ease,transform .22s ease}.fg-slot.fg-removing{opacity:0!important;pointer-events:none;transform:translateX(-50%) translateY(8px) scale(.9)!important}
 .fg-sheet.fg-spring{transition:transform .38s cubic-bezier(.2,1.35,.35,1)}
 .fg-sheet-grab{display:flex;justify-content:center;padding:2px 0 8px;cursor:grab;touch-action:none}
 .fg-sheet-grab i{display:block;width:52px;height:6px;border-radius:99px;background:#c9a86a;opacity:.75}
@@ -6461,7 +6553,7 @@ body.fg-scrolling *{animation-play-state:paused!important}
 .fg-free-plant{transition:opacity .3s ease,filter .3s ease}
 .fg-drag-source{opacity:.28!important;filter:grayscale(.35)}
 .fg-field-guide{transition:opacity .4s ease}
-.fg-sheet.open{animation:fg-up .38s cubic-bezier(.22,.9,.28,1) both}
+.fg-sheet.open{animation:fg-up .34s cubic-bezier(.32,.72,.24,1) backwards}
 /* Keine Scroll-Pause mehr: Animationen laufen fliessend weiter */
 body.fg-scrolling *,body.fg-paused .fg-cloud,body.fg-paused .fg-bird,
 body.fg-paused body.fg-paused .fg-sway,body.fg-paused .fg-ripple,
@@ -6880,7 +6972,7 @@ window.floraFountainSplash=function(){
  }catch(e){}
 };
 /* Garten aufbauen */
-var gardenSection=null,worldEl=null,selectedPlant=null,insideHouse=null,insideSide="links",insideView="overview",insideBusy=false,lastPop=null;
+var gardenSection=null,worldEl=null,selectedPlant=null,insideHouse=null,insideSide="links",insideView="overview",insideBusy=false,lastPop=null,insideAnimKey=null,sheetCloseTimer=0;
 function houseById(id){return HOUSES.filter(function(h){return h.id===id;})[0];}
 function plantById(id){return PLANTS.filter(function(p){return p.id===id;})[0];}
 function ownedHouse(id){return state.ownedHouses.indexOf(id)>=0;}
@@ -7253,7 +7345,7 @@ function shelfFreeKey(){return "f"+Date.now().toString(36)+
  Math.floor(Math.random()*999999);}
 window.__floraShelfEntries=function(hid,side){
  return shelfEntries(hid||insideHouse,side||insideSide);};
-function openInside(hid){ensureInside();insideHouse=hid;insideSide="links";insideView="overview";insideBusy=false;lastPop=null;selectedPlant=null;
+function openInside(hid){ensureInside();insideHouse=hid;insideSide="links";insideView="overview";insideBusy=false;lastPop=null;selectedPlant=null;insideAnimKey=null;
  var h=houseById(hid);
  document.getElementById("fg-inside-title").textContent=name(h);
  document.getElementById("fg-inside-sub").textContent="";
@@ -7327,15 +7419,17 @@ function renderRoomDeco(){var deco=document.getElementById("fg-room-deco");if(!d
   el.addEventListener("pointerup",up2);
   el.addEventListener("pointercancel",cancel2);
   window.addEventListener("blur",blur2);});}
+function syncSway(root){var t=performance.now()/1000;root.querySelectorAll(".fg-slot .fg-potplant.fg-sway").forEach(function(el){el.style.animationDelay=(-(t%11))+"s";});root.querySelectorAll(".fg-mini .fg-potplant").forEach(function(el){el.style.animationDelay=(-(t%11.6))+"s";});}
+function removeShelfSlotVisual(key,animate){var el=document.querySelector('#fg-shelves .fg-slot[data-slot="'+key+'"]');if(!el){if(insideHouse)renderInside();return;}var finish=function(){var placed=el.querySelector("[data-placed-plant]");var pid=placed?placed.dataset.placedPlant:null;var hadSign=!!el.querySelector(".fg-sign");el.remove();if(pid&&hadSign){var next=document.querySelector('#fg-shelves .fg-slot [data-placed-plant="'+pid+'"]');if(next&&!next.querySelector(".fg-sign")){var row=+next.closest(".fg-slot").dataset.row;var s=document.createElement("span");s.className="fg-sign";s.style.fontSize=[6.8,7.6,8.4][row]+"px";s.style.padding=".16em .55em";s.textContent=shortName(plantById(pid));next.appendChild(s);}}};if(animate&&!reducedMotion()){el.classList.add("fg-removing");setTimeout(finish,230);}else finish();}
 function renderInside(){if(!insideHouse)return;var _pb=document.getElementById("fg-preview-banner");if(_pb)_pb.remove();if(!ownedHouse(insideHouse)){var _h=houseById(insideHouse);var _b=document.createElement("div");_b.className="fg-preview-banner";_b.id="fg-preview-banner";_b.innerHTML=(DE?"Vorschau. Pflanzen erst nach dem Freischalten.":"Preview. Plants after unlocking.")+' <button type="button" id="fg-preview-buy">'+(DE?"Freischalten":"Unlock")+" · "+_h.price+" "+(DE?"Blätter":"Leaves")+"</button>";var _room=document.getElementById("fg-room");if(_room)_room.parentNode.insertBefore(_b,_room);var _bb=document.getElementById("fg-preview-buy");if(_bb)_bb.onclick=function(){buySheet("house",_h);};}
  var back=document.getElementById("fg-back");
  if(back)back.textContent=insideView==="shelf"?T.overview:T.back;
  var shelves=document.getElementById("fg-shelves");
- var rows=[33,57.5,85.5],colsByRow=[[25,69],[33,77],[25,69]]; /* Reihen versetzt, keine Ueberschneidung */
+ var rows=[33,57.5,85.5],colsByRow=[[25,69],[33,77],[25,69]];var animKey=insideHouse+"|"+insideView+"|"+insideSide;var enterCls=insideAnimKey===animKey?"":" fg-enter";insideAnimKey=animKey; /* Reihen versetzt, keine Ueberschneidung */
  if(insideView==="overview"){
   /* Beide Regale links/rechts, platzierte Pflanzen im Topf sichtbar.
      Nur das Regal ist antippbar, Pflanzen selbst nicht. */
-  var ohtml='<div class="fg-overview" style="transform-origin:'+(insideSide==="links"?"25% 55%":"75% 55%")+'">';
+  var ohtml='<div class="fg-overview'+enterCls+'" style="transform-origin:'+(insideSide==="links"?"25% 55%":"75% 55%")+'">';
   ["links","rechts"].forEach(function(side){
    ohtml+='<div class="fg-pick-wrap '+(side==="links"?"left":"right")+'"><button type="button" class="fg-shelf-pick '+(side==="links"?"left":"right")+'" data-pick="'+side+'" aria-label="'+(side==="links"?T.left:T.right)+'"><span class="fg-pick-unit"><img class="fg-shelf-img" alt="" src="'+img("regal-holz")+'">';
    shelfEntries(insideHouse,side).forEach(function(pl){
@@ -7349,11 +7443,11 @@ function renderInside(){if(!insideHouse)return;var _pb=document.getElementById("
     var mw=Math.round(39+frontness*5+row*3);
     ohtml+='<span class="fg-mini" data-row="'+row+'" data-x="'+pl.x+'" data-depth="'+(frontness>=0?"front":"back")+'" data-mini-plant="'+pl.plant+'" data-side="'+side+'" style="left:'+mx.toFixed(1)+'%;top:'+my.toFixed(1)+'%;width:'+mw+'px!important;z-index:'+(frontness>=0?3:1)+'">'+potPlantHTML(pl.plant,pl.pot,false)+'</span>';});
    ohtml+='</span></button></div>';});
-  ohtml+='</div>';shelves.innerHTML=ohtml;renderRoomDeco();
+  ohtml+='</div>';shelves.innerHTML=ohtml;syncSway(shelves);renderRoomDeco();
   shelves.querySelectorAll("[data-pick]").forEach(function(b){
    b.addEventListener("click",function(){pickShelf(b.dataset.pick);});});
   return;}
- var html='<div class="fg-shelf-unit fg-frontal"><img class="fg-shelf-img" alt="" src="'+img("regal-holz")+'">';
+ var html='<div class="fg-shelf-unit fg-frontal'+enterCls+'"><img class="fg-shelf-img" alt="" src="'+img("regal-holz")+'">';
  var entries=shelfEntries(insideHouse,insideSide);
  var seenSign={};
  rows.forEach(function(y,row){html+='<div class="fg-shelf" data-row="'+row+'" style="top:'+y+'%">';
@@ -7364,7 +7458,7 @@ function renderInside(){if(!insideHouse)return;var _pb=document.getElementById("
    '<span data-placed-plant="'+pl.plant+'" data-slot-idx="'+pl.key+'">'+potPlantHTML(pl.plant,pl.pot,true)+
    (sign?'<span class="fg-sign" style="font-size:'+[6.8,7.6,8.4][row]+'px;padding:.16em .55em">'+esc(shortName(plantById(pl.plant)))+'</span>':"")+'</span></button>';});
   html+='</div>';});html+='</div>';
- shelves.innerHTML=html;renderRoomDeco();lastPop=null;
+ shelves.innerHTML=html;syncSway(shelves);renderRoomDeco();lastPop=null;
  shelves.querySelectorAll(".fg-slot").forEach(function(b){
   b.addEventListener("click",function(e){e.stopPropagation();
    if(dragMoved)return;
@@ -7421,13 +7515,15 @@ function ensureSheet(){if(document.getElementById("fg-sheet"))return;
    setTimeout(function(){d.classList.remove("fg-spring");},400);}});
  window.addEventListener("keydown",function(e){
   if(e.key==="Escape")closeSheet();});}
-function openSheet(d){d.classList.remove("fg-closing","fg-spring");
+function openSheet(d){clearTimeout(sheetCloseTimer);sheetCloseTimer=0;var wasClosing=d.classList.contains("fg-closing");var wasOpen=d.classList.contains("open");d.classList.remove("fg-closing","fg-spring");if(wasClosing)d.classList.add("fg-noanim");else if(!wasOpen)d.classList.remove("fg-noanim");
  d.style.transform="";d.classList.add("open");}
 function closeSheet(){var d=document.getElementById("fg-sheet");
  if(!d||!d.classList.contains("open"))return;
  d.classList.remove("fg-spring");d.classList.add("fg-closing");
- setTimeout(function(){d.classList.remove("open","fg-closing");
-  d.style.transform="";},260);}
+ clearTimeout(sheetCloseTimer);
+ sheetCloseTimer=setTimeout(function(){sheetCloseTimer=0;
+  d.classList.remove("open","fg-closing","fg-noanim");
+  d.style.transform="";},310);}
 function sheetGrab(){return '<div class="fg-sheet-grab" aria-hidden="true"><i></i></div>';}
 function infoSheet(title,text){ensureSheet();var d=document.getElementById("fg-sheet");
  d.innerHTML=sheetGrab()+"<h4>"+esc(title)+"</h4><p>"+esc(text)+"</p>"+
@@ -7521,7 +7617,7 @@ function plantSheet(pid,opts){opts=opts||{};ensureSheet();var d=document.getElem
  if(rm)rm.addEventListener("click",function(){
   if(opts.context==="inside"&&opts.slot!=null)delete shelfState(insideHouse)[insideSide][opts.slot];
   if(opts.context==="garden"&&opts.spot!=null)delete state.garden[opts.spot];
-  save();closeSheet();renderSpots();if(insideHouse)renderInside();});}
+  save();closeSheet();if(opts.context==="inside"&&opts.slot!=null)removeShelfSlotVisual(opts.slot,true);else renderSpots();refreshMenus();});}
 /* Ziehen: Menü -> Platz, platziert -> sortieren/tauschen */
 var dragMoved=false;
 function bindPlacedDrag(root,context){
@@ -7731,7 +7827,7 @@ function dropOn(info,target){
    delete side[info.slot];save();selectedPlant=null;sfx("leaves");
    toastMsg(DE?shortName(plantById(info.plant))+" aus dem Regal genommen."
     :shortName(plantById(info.plant))+" taken off the shelf.");
-   renderInside();refreshMenus();return;}
+   removeShelfSlotVisual(info.slot,false);refreshMenus();return;}
   if(target.shelfFree){
    if(info.placed&&info.slot!=null&&side[info.slot]){
     side[info.slot].x=Math.round(target.x*10)/10;
@@ -7828,7 +7924,7 @@ function cleanTexts(){var repl=DE?[
    if(card&&!card.closest("#fg-shop"))card.remove();}});}
 /* Stilwechsel: Pflanzen/Töpfe neu zeichnen, ein Bild je Pflanze */
 document.addEventListener("click",function(e){
- if(e.target.closest&&e.target.closest("#style-comic,#style-bot,[data-style]")){
+ if(e.target.closest&&e.target.closest("#style-comic,#style-bot,[data-flora-style]")){
   setTimeout(function(){
    renderSpots();if(insideHouse)renderInside();refreshMenus();},350);}},true);
 /* Animationen pausieren, wenn Garten nicht sichtbar ist */
@@ -9101,8 +9197,8 @@ function showFallback(blob,url){
  var old=document.querySelector(".flora-share-preview");
  if(old)old.remove();
  var d=document.createElement("div");d.className="flora-share-preview";
- d.innerHTML='<p>'+(DE?"Dein Kartenbild ist fertig.":
-  "Your card image is ready.")+'</p><img alt="'+
+ d.innerHTML='<p>'+(DE?"Dein Kartenbild ist fertig. Erstellt nur auf deinem Gerät – kein Upload.":
+  "Your card image is ready. Created only on your device – no upload.")+'</p><img alt="'+
   (DE?"FloraBinder-Karte Sonnenblume":"FloraBinder card Sunflower")+
   '" src="'+url+'"><div class="row">'+
   '<a download="florabinder-sonnenblume.png" href="'+url+'">'+
@@ -10658,10 +10754,10 @@ body.tut2-open .consent-overlay{display:none!important}
  object-fit:cover!important;object-position:center 42%!important}
 #tutorial .tut2-plant{position:absolute;width:auto;
  filter:drop-shadow(0 4px 4px rgba(60,50,20,.35))}
-#tutorial .tut2-plant.p1{left:4%;bottom:28%;height:32%}
-#tutorial .tut2-plant.p2{right:8%;bottom:41%;height:24%}
-#tutorial .tut2-plant.p3{right:3%;bottom:26%;height:28%}
-#tutorial .tut2-lantern{position:absolute;left:44%;bottom:3%;height:20%;width:auto;
+#tutorial .tut2-plant.p1{left:5%;bottom:7%;height:34%}
+#tutorial .tut2-plant.p2{right:16%;bottom:22%;height:23%}
+#tutorial .tut2-plant.p3{right:4%;bottom:6%;height:30%}
+#tutorial .tut2-lantern{position:absolute;left:41%;bottom:2%;height:19%;width:auto;
  filter:drop-shadow(0 4px 4px rgba(60,50,20,.35))}
 #tutorial .bar{margin:4px 0 14px}
 #tutorial .tut2-btns{display:grid;gap:10px}
@@ -10681,22 +10777,22 @@ body.tut2-open .consent-overlay{display:none!important}
   last:"Erste Pflanze scannen",replay:"Tutorial ansehen",
   steps:[
    {t:"Pflanze entdecken",
-    x:"Foto von Blüte und Blatt. Pl@ntNet schlägt die wahrscheinlichste Art vor, mit Sicherheitswert — du bestätigst den Fund.",
+    x:"Draußen, zu Hause bei Zimmerpflanzen oder im Glashaus: Fotografiere Blüte und Blatt. Du bestätigst die vorgeschlagene Art.",
     j:"Die Pflanze muss dafür nicht lächeln.",
     art:'<div class="tut2-art tut2-scan"><img src="arten/comic/bellis-perennis.webp" alt="Gänseblümchen">'
      +'<div class="tut2-frame"><i></i><i></i><i></i><i></i></div>'
      +'<span class="tut2-chip c3">Art-Vorschlag · Beispiel</span></div>'},
    {t:"Karte erspielen",
-    x:"Bestätigter Fund = deine Sammelkarte. Nie kaufbar, nur erspielbar. Erstfund +10 Blätter. Basic: Aquarell, 100/Monat. Premium: Botanik, 200/Monat, Season Pass inklusive.",
-    j:"Geld hilft hier nicht. Rausgehen schon.",
+    x:"Jede bestätigte Pflanze wird deine Sammelkarte – nie kaufbar, nur selbst gefunden.",
+    j:"Nur deine Funde zählen.",
     art:'<div class="tut2-art tut2-styles">'
-     +'<div class="tut2-style"><img src="arten/comic/centaurea-cyanus.webp" alt="Kornblume"><span>Gratis · Comic</span></div>'
-     +'<div class="tut2-style"><img src="arten/aq/dahlia-pinnata.webp" alt="Dahlie"><span>Basic · Aquarell</span></div>'
-     +'<div class="tut2-style"><img src="arten/bot/monstera-deliciosa.webp" alt="Monstera"><span>Premium · Botanik</span></div></div>'},
+     +'<div class="tut2-style"><img src="arten/comic/centaurea-cyanus.webp" alt="Kornblume"><span>Comic</span></div>'
+     +'<div class="tut2-style"><img src="arten/aq/dahlia-pinnata.webp" alt="Dahlie"><span>Aquarell</span></div>'
+     +'<div class="tut2-style"><img src="arten/bot/monstera-deliciosa.webp" alt="Monstera"><span>Botanik-Tafel</span></div></div>'},
    {t:"Deinen Garten einrichten",
-    x:"Stelle deine Pflanzen in den Garten oder ins Haus aufs Regal — Topf oder Erde, du entscheidest. Häuser und Deko erspielst du dir oder holst sie schneller mit Blättern.",
+    x:"Im Garten im Topf oder in der Erde. Im Glashaus nur im Topf aufs Regal. Glashäuser und Deko erspielst du dir.",
     j:"Gießen musst du hier nichts. Versprochen.",
-    art:'<div class="tut2-art tut2-scene"><img class="tut2-bg" src="garten-neu/innen-rosen-uebersicht.webp" alt="">'
+    art:'<div class="tut2-art tut2-scene"><img class="tut2-bg" src="garten-neu/garten-kostenlos.webp" alt="">'
      +'<img class="tut2-plant p1" src="arten/tutorial-mohn.webp" alt="Mohn">'
      +'<img class="tut2-plant p2" src="arten/tutorial-lavendel.webp" alt="Lavandula">'
      +'<img class="tut2-plant p3" src="arten/tutorial-heckenrose.webp" alt="Heckenrose">'
@@ -10706,22 +10802,22 @@ body.tut2-open .consent-overlay{display:none!important}
   last:"Scan your first plant",replay:"Watch tutorial",
   steps:[
    {t:"Discover a plant",
-    x:"Photo of flower and leaf. Pl@ntNet suggests the most likely species, with a confidence score — you confirm the find.",
+    x:"Outside, at home with houseplants, or in a glasshouse: photograph flower and leaf. You confirm the suggested species.",
     j:"The plant does not need to smile for it.",
     art:'<div class="tut2-art tut2-scan"><img src="arten/comic/bellis-perennis.webp" alt="Daisy">'
      +'<div class="tut2-frame"><i></i><i></i><i></i><i></i></div>'
      +'<span class="tut2-chip c3">Species suggestion · example</span></div>'},
    {t:"Earn your card",
-    x:"Confirmed find = your collectible card. Never for sale, only earned. First find +10 leaves. Basic: watercolor, 100/month. Premium: botanical plate, 200/month, Season Pass included.",
-    j:"Money will not help here. Going outside will.",
+    x:"Every confirmed plant becomes your card – never for sale, only found by you.",
+    j:"Only your finds count.",
     art:'<div class="tut2-art tut2-styles">'
-     +'<div class="tut2-style"><img src="arten/comic/centaurea-cyanus.webp" alt="Cornflower"><span>Free · Comic</span></div>'
-     +'<div class="tut2-style"><img src="arten/aq/dahlia-pinnata.webp" alt="Dahlia"><span>Basic · Watercolor</span></div>'
-     +'<div class="tut2-style"><img src="arten/bot/monstera-deliciosa.webp" alt="Monstera"><span>Premium · Botanical</span></div></div>'},
+     +'<div class="tut2-style"><img src="arten/comic/centaurea-cyanus.webp" alt="Cornflower"><span>Comic</span></div>'
+     +'<div class="tut2-style"><img src="arten/aq/dahlia-pinnata.webp" alt="Dahlia"><span>Watercolor</span></div>'
+     +'<div class="tut2-style"><img src="arten/bot/monstera-deliciosa.webp" alt="Monstera"><span>Botanical plate</span></div></div>'},
    {t:"Arrange your garden",
-    x:"Place your plants in the garden or on a shelf inside the house — pot or soil, your choice. Earn houses and decor by playing, or get them faster with leaves.",
+    x:"In the garden, in a pot or in soil. In the glasshouse, only in a pot on a shelf. Earn glasshouses and decor by playing.",
     j:"Nothing here needs watering. Promise.",
-    art:'<div class="tut2-art tut2-scene"><img class="tut2-bg" src="garten-neu/innen-rosen-uebersicht.webp" alt="">'
+    art:'<div class="tut2-art tut2-scene"><img class="tut2-bg" src="garten-neu/garten-kostenlos.webp" alt="">'
      +'<img class="tut2-plant p1" src="arten/tutorial-mohn.webp" alt="Poppy">'
      +'<img class="tut2-plant p2" src="arten/tutorial-lavendel.webp" alt="Lavandula">'
      +'<img class="tut2-plant p3" src="arten/tutorial-heckenrose.webp" alt="Dog rose">'
@@ -10731,7 +10827,7 @@ body.tut2-open .consent-overlay{display:none!important}
   "arten/aq/dahlia-pinnata.webp","arten/bot/monstera-deliciosa.webp",
   "arten/tutorial-mohn.webp","arten/tutorial-lavendel.webp",
   "arten/tutorial-heckenrose.webp","arten/deko-laterne.webp",
-  "garten-neu/innen-rosen-uebersicht.webp"].forEach(function(src){
+  "garten-neu/garten-kostenlos.webp"].forEach(function(src){
    var im=new Image();im.src=src;});
  var step=0;
  function tut(){
@@ -11034,4 +11130,276 @@ setTimeout(applyPts,1300);
 })();
 </script>
 <!-- flora-kurve-fein-2027-01-02 END -->
+
+<!-- flora-weltkarte-menue-v2 START -->
+<style id="flora-weltkarte-menue-css">
+.kfh-example{display:none!important}
+.kfh-two .q{display:none!important}
+.kfh-seg{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.kfh-seg button{min-height:48px!important;font-size:14px!important;padding:8px 4px!important}
+.kfh-seg button[aria-pressed="true"]{background:#17301f!important;color:#fff!important;text-decoration:none!important}
+.kfh-seg button[aria-pressed="false"]{background:#fff!important;color:#17301f!important}
+.kfh-focus{display:grid!important;grid-template-columns:1fr 1fr;gap:6px}
+.kfh-focus button{min-height:48px!important;font-size:14px!important;padding:8px 6px!important;line-height:1.25}
+.kfh-focus [data-focus="world"]{display:none!important}
+.kfh-edit{display:flex!important;flex-wrap:wrap;gap:7px}
+.kfh-edit input{flex:1 1 52%!important;min-height:48px!important}
+.kfh-edit .kfh-save-region{flex:1 1 38%;min-height:48px!important}
+.kfh-edit .kfh-gps,.kfh-edit .kfh-del{flex:1 1 44%;min-height:48px!important}
+.kfh-edit button:disabled{opacity:.42;cursor:default}
+.kfh-range-missing{background:#fff4d6;border:2px solid #b45309;border-radius:14px;
+ padding:9px 12px;font-size:13.5px;font-weight:700;line-height:1.4;margin:8px 2px 0}
+.flora-legend .sw-off{opacity:.35}
+</style>
+<script id="flora-weltkarte-menue-js">
+(function(){
+"use strict";
+var DE=(document.documentElement.lang||"de").toLowerCase().indexOf("en")!==0;
+/* Scrollposition halten: Speichern/Standort/Loeschen rendert Panel neu */
+document.addEventListener("click",function(ev){
+ var b=ev.target.closest?ev.target.closest(
+  ".kfh-save-region,.kfh-gps,.kfh-del,.kfh-seg button,[data-focus]"):null;
+ if(!b)return;
+ var detail=document.getElementById("detail");
+ var top=detail?detail.scrollTop:window.scrollY;
+ if(b.blur)setTimeout(function(){b.blur();},0);
+ var until=Date.now()+1600;
+ var iv=setInterval(function(){
+  if(detail&&detail.scrollTop!==top)detail.scrollTop=top;
+  else if(!detail&&window.scrollY!==top)window.scrollTo(0,top);
+  if(Date.now()>until)clearInterval(iv);},50);
+},true);
+function fixPanel(root){
+ if(!root||root.dataset.floraMenuV2)return;
+ var svg=root.querySelector("svg.kfh-map");if(!svg)return;
+ root.dataset.floraMenuV2="1";
+ /* kurze Button-Texte, kein doppeltes Ganze-Welt (Haus-Symbol in Karte) */
+ root.querySelectorAll("[data-focus]").forEach(function(b){
+  if(b.dataset.focus==="find")b.textContent=DE?"Zu meinem Fund":"Zoom to my find";
+  if(b.dataset.focus==="origin")b.textContent=DE?"Verbreitungsgebiet":"Range";});
+ var inp=root.querySelector(".kfh-region");
+ var save=root.querySelector(".kfh-save-region");
+ if(inp){inp.placeholder=DE?"Fundort, z. B. Wien":"Find spot, e.g. Vienna";
+  inp.setAttribute("aria-label",inp.placeholder);}
+ if(inp&&save){var sync=function(){save.disabled=!inp.value.trim();};
+  inp.addEventListener("input",sync);sync();}
+ var gps=root.querySelector(".kfh-gps");
+ if(gps)gps.textContent=DE?"Standort übernehmen":"Use my location";
+ /* Koordinaten nicht anzeigen: Fundort ist privat und nur grob */
+ root.querySelectorAll(".lbl-find").forEach(function(t){
+  if(/°/.test(t.textContent))t.textContent=DE?"Mein Fundort":"My find";});
+ var v=root.querySelector(".kfh-card.find .v");
+ if(v&&/°/.test(v.textContent))
+  v.textContent=DE?"In deiner Nähe (grob)":"Near you (coarse)";
+ /* Ehrlich: keine Flaeche hinterlegt -> sagen statt Legende behaupten.
+    Range-Pfade werden von spaeteren Skripten injiziert, kurz warten. */
+ var checkMissing=function(){
+  var has=!!svg.querySelector(".flora-range-native[d]:not([d=''])");
+  var legend=root.querySelector(".flora-legend");
+  if(legend&&!has)legend.innerHTML='<span><span class="sw sw-find"></span>'
+   +(DE?"Fundort privat":"find location private")+"</span>";
+  if(!has&&!root.querySelector(".kfh-range-missing")){
+   var note=document.createElement("p");note.className="kfh-range-missing";
+   note.textContent=DE
+    ?"Für diese Art ist noch keine Verbreitungsfläche auf der Karte hinterlegt. Das Verbreitungsgebiet steht oben im Text."
+    :"No range area is stored on the map for this species yet. The range is in the text above.";
+   var anchor=root.querySelector(".kfh-focus")||root.querySelector(".kfh-edit");
+   if(anchor)anchor.parentNode.insertBefore(note,anchor);}
+ };
+ setTimeout(checkMissing,250);setTimeout(checkMissing,1200);
+}
+function scan(){document.querySelectorAll(".kfh").forEach(fixPanel);}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
+scan();
+})();
+</script>
+<!-- flora-weltkarte-menue-v2 END -->
+
+
+
+
+<!-- flora-offene-punkte-2027-01-02 START -->
+<style id="flora-offene-punkte-css">
+.flora-share-card-btn{display:block;width:100%;margin:14px 0 2px;min-height:48px;
+ border-radius:14px;border:2px solid #2e5b34;background:#2e5b34;color:#fdf6df;
+ font-size:16px;cursor:pointer}
+.flora-share-card-btn:active{transform:scale(.99)}
+</style>
+<script id="flora-offene-punkte-js">
+(function(){
+"use strict";
+var DE=(document.documentElement.lang||"de").indexOf("en")!==0;
+/* ---------- 1. Karte als Bild teilen: unten auf jeder Detailkarte ---------- */
+function detailInfo(){
+ var dc=document.getElementById("detail-card");
+ var det=document.getElementById("detail");
+ if(!dc||!dc.innerText.trim()||(det&&!det.classList.contains("open")))return null;
+ var nameEl=dc.querySelector(".name,h2,h3,b");
+ var name=nameEl?nameEl.textContent.trim():"";
+ var latin="";
+ dc.querySelectorAll(".latin,i,em").forEach(function(e){
+  if(!latin&&/^[A-Z][a-z]+ [a-z-]+/.test(e.textContent.trim()))
+   latin=e.textContent.trim();});
+ var img=dc.querySelector("img");
+ var src=img?(img.currentSrc||img.src||""):"";
+ if(!name)return null;
+ return {name:name,latin:latin,src:src,slug:dc.dataset.slug||""};
+}
+function ensureShareBtn(){
+ var dc=document.getElementById("detail-card");
+ if(!dc||!dc.innerText.trim())return;
+ var host=dc.querySelector("article")||dc;
+ var btn=host.querySelector(":scope > .flora-share-card-btn");
+ if(!btn){
+  btn=document.createElement("button");
+  btn.type="button";btn.className="flora-share-card-btn";
+  btn.textContent=DE?"Karte als Bild teilen":"Share card as an image";
+  btn.addEventListener("click",function(){window.shareCard();});
+ }
+ if(host.lastElementChild!==btn)host.appendChild(btn);
+}
+var dcEl=document.getElementById("detail-card");
+if(dcEl)new MutationObserver(ensureShareBtn)
+ .observe(dcEl,{childList:true,subtree:true});
+ensureShareBtn();setTimeout(ensureShareBtn,600);setTimeout(ensureShareBtn,1600);
+
+function cardStyle(){
+ try{var s=localStorage.getItem("flora-style")||
+   document.documentElement.getAttribute("data-garden-style")||
+   document.body.getAttribute("data-style");
+  return (s==="aq"||s==="bot"||s==="comic")?s:"comic";}
+ catch(e){return "comic";}}
+function loadImg(src){return new Promise(function(res,rej){
+ var im=new Image();im.onload=function(){res(im);};
+ im.onerror=rej;im.src=src;});}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+ ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function fitFont(ctx,text,weight,size,family,maxW){
+ ctx.font=weight+" "+size+"px "+family;
+ while(ctx.measureText(text).width>maxW&&size>30){
+  size-=4;ctx.font=weight+" "+size+"px "+family;}
+ return size;}
+async function makeCardImage(info){
+ var st=cardStyle();
+ var src=info.src;
+ if(!src||src.indexOf("data:")===0&&src.length<200)
+  src="arten/"+st+"/"+(info.slug||"helianthus-annuus")+".webp";
+ var plant;
+ try{plant=await loadImg(src);}
+ catch(e){plant=await loadImg("arten/"+st+"/helianthus-annuus.webp");}
+ var W=1080,H=1350,c=document.createElement("canvas");
+ c.width=W;c.height=H;var ctx=c.getContext("2d");
+ var bg=ctx.createLinearGradient(0,0,0,H);
+ if(st==="bot"){bg.addColorStop(0,"#f3e5c3");bg.addColorStop(1,"#e2c491");}
+ else if(st==="aq"){bg.addColorStop(0,"#fdf6e3");bg.addColorStop(1,"#e8f0d8");}
+ else{bg.addColorStop(0,"#eaf6df");bg.addColorStop(1,"#cfe8bd");}
+ ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle=st==="bot"?"#6b543a":"#2e6b3e";ctx.lineWidth=10;
+ roundRect(ctx,36,36,W-72,H-72,44);ctx.stroke();
+ ctx.lineWidth=3;roundRect(ctx,58,58,W-116,H-116,34);ctx.stroke();
+ var box={x:110,y:140,w:W-220,h:740};
+ var sc=Math.min(box.w/plant.width,box.h/plant.height);
+ var pw=plant.width*sc,ph=plant.height*sc;
+ ctx.drawImage(plant,box.x+(box.w-pw)/2,box.y+(box.h-ph)/2,pw,ph);
+ ctx.textAlign="center";ctx.fillStyle="#17301f";
+ fitFont(ctx,info.name,"800",84,"Nunito, Quicksand, sans-serif",W-200);
+ ctx.fillText(info.name,W/2,1015);
+ if(info.latin){ctx.fillStyle="#49624e";
+  fitFont(ctx,info.latin,"italic 600",52,"Georgia, serif",W-200);
+  ctx.fillText(info.latin,W/2,1095);}
+ ctx.font="600 34px Nunito, Quicksand, sans-serif";ctx.fillStyle="#49624e";
+ ctx.fillText(DE?"KI-Illustration · Taxonomie: POWO/WCVP (Kew)"
+                :"AI illustration · Taxonomy: POWO/WCVP (Kew)",W/2,1160);
+ ctx.font="italic 700 64px 'FloraBinder Welcome', Georgia, serif";
+ ctx.fillStyle="#2e6b3e";ctx.fillText("FloraBinder",W/2,1260);
+ return new Promise(function(res){
+  c.toBlob(function(b){res(b);},"image/png");});
+}
+function slugOf(info){
+ var m=(info.src||"").match(/arten\/[^/]+\/([a-z0-9-]+)\.webp/);
+ if(m)return m[1];
+ if(info.slug)return info.slug;
+ return info.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")
+  .replace(/^-+|-+$/g,"")||"karte";}
+function showFallback(blob,url,info,fileName){
+ var old=document.querySelector(".flora-share-preview");
+ if(old)old.remove();
+ var d=document.createElement("div");d.className="flora-share-preview";
+ d.innerHTML="<p>"+(DE?"Dein Kartenbild ist fertig. Erstellt nur auf deinem Gerät – kein Upload."
+  :"Your card image is ready. Created only on your device – no upload.")
+  +'</p><img alt="'+(DE?"FloraBinder-Karte ":"FloraBinder card ")
+  +info.name.replace(/"/g,"")+'" src="'+url+'"><div class="row">'
+  +'<a download="'+fileName+'" href="'+url+'">'
+  +(DE?"Bild speichern":"Save image")+"</a>"
+  +'<button type="button" class="ghost">'+(DE?"Schließen":"Close")
+  +"</button></div>";
+ document.body.appendChild(d);
+ d.querySelector("button").addEventListener("click",function(){
+  d.remove();URL.revokeObjectURL(url);});
+ d.addEventListener("click",function(e){
+  if(e.target===d){d.remove();URL.revokeObjectURL(url);}});
+}
+window.__floraMakeCardImage=function(){
+ var info=detailInfo()||{name:DE?"Sonnenblume":"Sunflower",
+  latin:"Helianthus annuus",src:"",slug:"helianthus-annuus"};
+ return makeCardImage(info);};
+window.shareCard=async function(){
+ var info=detailInfo()||{name:DE?"Sonnenblume":"Sunflower",
+  latin:"Helianthus annuus",src:"",slug:"helianthus-annuus"};
+ var fileName="florabinder-"+slugOf(info)+".png";
+ try{
+  var blob=await makeCardImage(info);
+  if(!blob)throw new Error("no blob");
+  var file=new File([blob],fileName,{type:"image/png"});
+  var data={title:"FloraBinder",
+   text:(DE?"Meine FloraBinder-Karte: ":"My FloraBinder card: ")
+    +info.name+(info.latin?" ("+info.latin+")":""),
+   files:[file]};
+  if(navigator.share&&navigator.canShare&&navigator.canShare(data)){
+   await navigator.share(data);return;}
+  showFallback(blob,URL.createObjectURL(blob),info,fileName);
+ }catch(e){
+  if(e&&e.name==="AbortError")return;
+  try{var b2=await makeCardImage(info);
+   showFallback(b2,URL.createObjectURL(b2),info,fileName);}
+  catch(e2){if(typeof window.toast==="function")
+   window.toast(DE?"Bild konnte nicht erstellt werden."
+                   :"Could not create the image.");}
+ }
+};
+/* ---------- 2. GPS nur mit Fundort-Zustimmung ---------- */
+var gpsBypass=false;
+function locationConsent(){
+ try{var c=JSON.parse(localStorage.getItem("flora-consent-v1")||"null");
+  return !!(c&&c.location);}catch(e){return false;}}
+document.addEventListener("click",function(ev){
+ if(gpsBypass)return;
+ var btn=ev.target.closest?ev.target.closest(".kfh-gps"):null;
+ if(!btn||locationConsent())return;
+ ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
+ if(typeof window.floraOpenConsent!=="function")return;
+ window.floraOpenConsent();
+ var h=document.querySelector(".consent-overlay.open h2");
+ if(h)h.textContent=DE?"Fundort-Zustimmung":"Find-location consent";
+ /* Nach dem Schliessen des Sheets: nur weiter, wenn Standort-Haken
+    wirklich gesetzt und gespeichert wurde. */
+ var tries=0;
+ var iv=setInterval(function(){
+  tries++;
+  var overlay=document.querySelector(".consent-overlay");
+  var open=overlay&&overlay.classList.contains("open");
+  if(!open||tries>240){
+   clearInterval(iv);
+   if(locationConsent()){
+    var b=document.querySelector(".kfh-gps");
+    if(b){gpsBypass=true;b.click();gpsBypass=false;}
+   }
+  }
+ },250);
+},true);
+})();
+</script>
+<!-- flora-offene-punkte-2027-01-02 END -->
+
 </body></html>
